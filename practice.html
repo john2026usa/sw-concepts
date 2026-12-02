@@ -141,6 +141,7 @@ const D = {"title":"社工師歷屆試題複習","subjects":[{"id":"practice","n
 const PER_PAGE = 12;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $ = id => document.getElementById(id);
+const fmt = n => Number(n).toLocaleString('en-US');   // 1234 -> 1,234
 const content=$('content'), nav=$('nav'), main=$('main'), list=$('list'), search=$('search');
 const SUBJ = Object.fromEntries(D.subjects.map(s=>[s.id,s]));
 const HOME = D.kind==='home';
@@ -202,17 +203,17 @@ function home(){
   let h = `<div class="home"><div class="title">${esc(D.title)}${filtLabel()}</div>
   <p class="intro">收集並整理歷屆國家考試試題，把出現相同概念、法規的題目彙整在一起：可以針對同一概念練習不同考法，也能從出題數量看出考試趨勢與常考的理論，集中學習。先在上方選擇科目，再從左側選單（手機為「☰ 選單」）點選概念或法規。</p>
   <div class="filter">${filterHTML()}</div>
-  <div class="stats"><div><b>${P.length}</b>份試卷</div><div><b>${E}</b>申論題</div><div><b>${M}</b>測驗題</div></div>
+  <div class="stats"><div><b>${fmt(P.length)}</b>份試卷</div><div><b>${fmt(E)}</b>申論題</div><div><b>${fmt(M)}</b>測驗題</div></div>
   <h2>各科收錄題數與常考概念</h2><div class="cards">`;
   for (const s of D.subjects){
     const sq = Q.filter(a=>a[0]===s.id), se = sq.filter(a=>a[3]).length;
     if (s.has && !sq.length) continue;   // no questions under the filters: hide the card
     h += `<div class="card"><h3><a href="${pageLink(s.id,'')}">${esc(s.name)}</a></h3>`;
     if (!s.has){ h += `<div class="building">${building()}</div></div>`; continue; }
-    h += `<div class="cnt">申論 ${se}・測驗 ${sq.length-se}</div>`;
+    h += `<div class="cnt">申論 ${fmt(se)}・測驗 ${fmt(sq.length-se)}</div>`;
     const top = sec => D.items.filter(it=>it.sec===sec).map(it=>({it, k:(it.cnt[s.id]||[]).filter(keepYT).length})).filter(x=>x.k)
       .sort((a,b)=>b.k-a.k || a.it.name.localeCompare(b.it.name)).slice(0, 5);
-    const ol = (label, t) => t.length ? `<div class="sub">${label}</div><ol>` + t.map(x=>`<li><a href="${pageLink(s.id, x.it.name)}">${esc(x.it.name)}</a><span class="n">${x.k}</span></li>`).join('') + '</ol>' : '';
+    const ol = (label, t) => t.length ? `<div class="sub">${label}</div><ol>` + t.map(x=>`<li><a href="${pageLink(s.id, x.it.name)}">${esc(x.it.name)}</a><span class="n">${fmt(x.k)}</span></li>`).join('') + '</ol>' : '';
     const lists = ol('常考概念', top('概念')) + (s.id==='policy' ? ol('常考法規', top('福利法規')) : '');
     h += lists || '<div class="building">（篩選條件下無題目）</div>';
     h += '</div>';
@@ -224,10 +225,10 @@ function home(){
   for (const s of has){
     const c = years.map(y=>Q.filter(a=>a[0]===s.id && a[1]===y).length);
     if (!c.some(Boolean)) continue;   // hide subjects with no questions under the filters
-    h += `<tr><td><a href="${pageLink(s.id,'')}">${esc(s.name)}</a></td>${c.map(n=>`<td>${n}</td>`).join('')}<td><b>${c.reduce((a,b)=>a+b,0)}</b></td></tr>`;
+    h += `<tr><td><a href="${pageLink(s.id,'')}">${esc(s.name)}</a></td>${c.map(n=>`<td>${fmt(n)}</td>`).join('')}<td><b>${fmt(c.reduce((a,b)=>a+b,0))}</b></td></tr>`;
   }
   const tot = years.map(y=>Q.filter(a=>a[1]===y).length);
-  h += `<tr><td><b>合計</b></td>${tot.map(n=>`<td><b>${n}</b></td>`).join('')}<td><b>${tot.reduce((a,b)=>a+b,0)}</b></td></tr></tbody></table></div>
+  h += `<tr><td><b>合計</b></td>${tot.map(n=>`<td><b>${fmt(n)}</b></td>`).join('')}<td><b>${fmt(tot.reduce((a,b)=>a+b,0))}</b></td></tr></tbody></table></div>
   ${legend}<p class="foot">題數是試卷中的題目數。概念與法規的題數分別計算，同一題可能出現在多個概念或法規中。最後更新日：${D.updated}</p></div>`;
   content.innerHTML = h; document.title = D.title;
 }
@@ -243,10 +244,10 @@ function renderList(){
     if (items[0].sec !== lastSec){ lastSec = items[0].sec; h += `<div class="sec">${esc(lastSec)}</div>`; }
     const open = f ? true : openCats.has(c);
     const total = items.reduce((s,n)=>s+count(n),0);
-    h += `<button class="cat${open?' open':''}" data-cat="${esc(c)}"><span><span class="arrow">▸</span>${esc(items[0].label)}</span><span class="n">${total}</span></button><div class="items">`;
+    h += `<button class="cat${open?' open':''}" data-cat="${esc(c)}"><span><span class="arrow">▸</span>${esc(items[0].label)}</span><span class="n">${fmt(total)}</span></button><div class="items">`;
     for (const n of items){ const k=count(n);
       if (!k && n.name!==S.name) continue;   // hide items with no questions under the filters (groups stay)
-      h += `<a href="${hashOf({name:n.name, tab:'', p:1})}" class="${n.name===S.name?'active ':''}${k?'':'dim'}"><span>${esc(n.name)}</span><span class="n">${k}</span></a>`; }
+      h += `<a href="${hashOf({name:n.name, tab:'', p:1})}" class="${n.name===S.name?'active ':''}${k?'':'dim'}"><span>${esc(n.name)}</span><span class="n">${fmt(k)}</span></a>`; }
     h += '</div>';
   }
   list.innerHTML = h || '<p class="none" style="padding:0 10px">找不到符合的概念或法規</p>';
@@ -263,21 +264,21 @@ function pager(page, pages, total){
   for (let i=1;i<=pages;i++) h += `<button data-p="${i}" class="${i===page?'on':''}">${i}</button>`;
   h += `<button data-p="${page+1}" ${page>=pages?'disabled':''}>下一頁 ›</button>`;
   const a=(page-1)*PER_PAGE+1, b=Math.min(page*PER_PAGE,total);
-  return h + `<div class="info">第 ${a}–${b} 題，共 ${total} 題</div></div>`;
+  return h + `<div class="info">第 ${fmt(a)}–${fmt(b)} 題，共 ${fmt(total)} 題</div></div>`;
 }
 function subjectHome(){
   const Q = D.allq.filter(a=>keep({y:a[1], t:a[2]})), E = Q.filter(a=>a[3]).length;
   const nL = D.items.some(n=>n.sec==='福利法規');
   content.innerHTML = `<div class="title">${esc(D.name)}${filtLabel()}</div>
   <p class="intro">從左側選單點選類別展開，再選一個${nL?'概念或法規':'概念'}，就能看到本科歷屆試題中出現它的申論題與測驗題，依年份由新到舊排列。選單下方可以依題目來源與年份篩選，篩選條件換頁時會保留。</p>
-  <div class="stats"><div><b>${E}</b>申論題</div><div><b>${Q.length-E}</b>測驗題</div></div>
+  <div class="stats"><div><b>${fmt(E)}</b>申論題</div><div><b>${fmt(Q.length-E)}</b>測驗題</div></div>
   ${legend}<p class="foot">本頁只列本科試卷的題目；同一概念在其他科目的題目，請看概念頁上的「其他科目也考」。</p>`;
   document.title = D.name + '｜' + D.title;
 }
 function also(n){
   const parts = D.subjects.filter(s=>s.id!==D.cur && n.other[s.id]).map(s=>({s, k:n.other[s.id].filter(keepYT).length})).filter(x=>x.k);
   if (!parts.length) return '';
-  return '<p class="also">其他科目也考：' + parts.map(x=>`<a href="${pageLink(x.s.id, n.name)}">${esc(x.s.name)} ${x.k} 題</a>`).join('、') + '</p>';
+  return '<p class="also">其他科目也考：' + parts.map(x=>`<a href="${pageLink(x.s.id, n.name)}">${esc(x.s.name)} ${fmt(x.k)} 題</a>`).join('、') + '</p>';
 }
 function show(){
   readHash(); header();
@@ -291,7 +292,7 @@ function show(){
   let h = `<div class="title">${esc(n.name)}${filtLabel()}</div><div class="meta">${esc(n.sec==='福利法規' ? '福利法規・'+n.label : n.label)}</div>`;
   if (n.aliases.length) h += '<div class="aliases">' + n.aliases.map(a=>`<span>${esc(a)}</span>`).join('') + '</div>';
   h += also(n);
-  h += `<div class="tabs"><button data-tab="e" class="${tab==='e'?'on':''}">申論題<small>${E.length}</small></button><button data-tab="mc" class="${tab==='mc'?'on':''}">測驗題<small>${M.length}</small></button></div>`;
+  h += `<div class="tabs"><button data-tab="e" class="${tab==='e'?'on':''}">申論題<small>${fmt(E.length)}</small></button><button data-tab="mc" class="${tab==='mc'?'on':''}">測驗題<small>${fmt(M.length)}</small></button></div>`;
   if (tab==='e'){
     h += E.length ? E.map((x,i)=>q(x,i+1,false)).join('') : '<p class="none">（無）</p>';
   } else {
