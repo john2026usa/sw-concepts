@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>直接服務、實務與案例｜社工師歷屆試題複習</title>
+<style>
+:root{--bg:#faf9f6;--panel:#fff;--ink:#1f2328;--muted:#6b7280;--line:#e5e2dc;--accent:#2f6f5e;--accent-soft:#e6f0ec;--tag:#f1efe9;--side:300px;--head:100px;
+--sw-bg:#fcefc2;--sw-ink:#7a5600;--pub-bg:#fbdde7;--pub-ink:#9b2c55;--oth-bg:#eeedea;--oth-ink:#6b7280}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--panel:#1d2024;--ink:#e7e5e0;--muted:#9aa0a6;--line:#2e3237;--accent:#7cc4ad;--accent-soft:#1f3530;--tag:#262a2f;
+--sw-bg:#3d3214;--sw-ink:#f3d37a;--pub-bg:#3e1f2b;--pub-ink:#f2a5bf;--oth-bg:#2a2d31;--oth-ink:#9aa0a6}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:16px}
+a{color:var(--accent)}
+header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;height:56px;padding:0 20px}
+.bar a{color:var(--ink);text-decoration:none}
+.bar h1{font-size:18px;margin:0;font-weight:600;letter-spacing:.04em}
+#menuBtn{display:none;border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:4px 10px;font-size:15px;cursor:pointer}
+.subjects{display:flex;gap:4px;height:44px;padding:0 14px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.subjects::-webkit-scrollbar{display:none}
+.subjects a{display:flex;align-items:center;padding:0 12px;color:var(--muted);text-decoration:none;font-size:15px;border-bottom:2px solid transparent}
+.subjects a:hover{color:var(--ink)}
+.subjects a.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+.subjects a.empty{opacity:.55}
+.layout{display:flex;height:calc(100% - var(--head))}
+nav{width:var(--side);flex:none;display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--panel)}
+.navtop{padding:16px 12px 6px}
+#search{width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:15px}
+#list{flex:1;overflow-y:auto;padding:0 12px 16px}
+.sec{font-size:12px;color:var(--muted);letter-spacing:.08em;margin:16px 10px 0;padding-top:10px;border-top:1px dashed var(--line)}
+.sec:first-child{border-top:0;margin-top:6px;padding-top:0}
+.cat{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:8px 10px;margin-top:4px;border-radius:8px;cursor:pointer;text-align:left}
+.cat:hover{background:var(--tag)}
+.cat .arrow{display:inline-block;width:1em;color:var(--muted);transition:transform .15s}
+.cat.open .arrow{transform:rotate(90deg)}
+.cat .n{font-weight:400}
+.items{display:none;padding-left:10px}
+.cat.open + .items{display:block}
+#list a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+#list a:hover{background:var(--tag)}
+#list a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+#list a.dim{color:var(--muted);opacity:.55}
+.n{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.filter{border-top:1px solid var(--line);padding:10px 12px 14px}
+.filter .group+.group{margin-top:10px}
+.filter .label{font-size:12px;color:var(--muted);margin:0 0 8px 2px}
+.filter .btns{display:flex;gap:6px;flex-wrap:wrap}
+.filter button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:3px 12px;font-size:14px;cursor:pointer}
+.filter button.on[data-y],.filter button.on[data-f=all]{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:600}
+.filter button.on[data-f=sw]{background:var(--sw-bg);color:var(--sw-ink);border-color:transparent;font-weight:600}
+.filter button.on[data-f=pub]{background:var(--pub-bg);color:var(--pub-ink);border-color:transparent;font-weight:600}
+.home .filter{border:1px solid var(--line);border-radius:12px;background:var(--panel);display:flex;gap:24px;flex-wrap:wrap;padding:12px 16px;margin:18px 0}
+.home .filter .group+.group{margin-top:0}
+main{flex:1;overflow-y:auto;padding:32px 40px 80px}
+.wrap{max-width:820px;margin:0 auto}
+.home .wrap{max-width:980px}
+.title{font-size:28px;margin:0 0 4px;font-weight:700}
+.meta{color:var(--muted);font-size:14px;margin-bottom:6px}
+.chip{display:inline-block;font-size:12px;border-radius:6px;padding:0 8px;margin-left:6px;vertical-align:2px}
+.chip.sw{background:var(--sw-bg);color:var(--sw-ink)}.chip.pub{background:var(--pub-bg);color:var(--pub-ink)}
+.aliases{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.aliases span{background:var(--tag);border-radius:999px;padding:1px 10px;font-size:13px;color:var(--muted)}
+.also{font-size:14px;color:var(--muted);margin:6px 0 0}
+.also a{margin-left:4px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:24px 0 18px}
+.tabs button{border:0;background:none;color:var(--muted);font:inherit;font-size:16px;padding:8px 16px;margin-bottom:-2px;border-bottom:2px solid transparent;cursor:pointer}
+.tabs button.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+.tabs button small{font-size:13px;margin-left:4px}
+.pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:20px 0}
+.pager button{min-width:36px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:4px 10px;font-size:14px;cursor:pointer}
+.pager button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pager button:disabled{opacity:.4;cursor:default}
+.pager .info{width:100%;text-align:center;font-size:13px;color:var(--muted)}
+h2{font-size:18px;margin:36px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--accent)}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:14px}
+.src{display:inline-block;font-size:12px;border-radius:6px;padding:1px 8px;margin-bottom:6px}
+.src.sw{background:var(--sw-bg);color:var(--sw-ink)}
+.src.pub{background:var(--pub-bg);color:var(--pub-ink)}
+.src.other{background:var(--oth-bg);color:var(--oth-ink)}
+.stem{white-space:pre-wrap}
+.stem b{color:var(--muted);margin-right:4px}
+.opts{list-style:none;margin:8px 0 0;padding:0}
+.opts li{padding:2px 0 2px 1.6em;text-indent:-1.6em}
+.none{color:var(--muted)}
+.intro{color:var(--muted)}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin:20px 0}
+.stats div{font-size:13px;color:var(--muted)}
+.stats b{display:block;font-size:26px;color:var(--ink);font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.card h3{margin:0 0 4px;font-size:17px}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--accent)}
+.card .cnt{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card ol{margin:10px 0 0;padding-left:1.4em;font-size:15px}
+.card ol li{padding:1px 0}
+.card ol a{color:var(--ink);text-decoration:none}
+.card ol a:hover{color:var(--accent)}
+.card ol .n{margin-left:6px}
+.card .sub{font-size:12px;color:var(--muted);margin:10px 0 -6px;letter-spacing:.06em}
+.building{color:var(--muted);font-size:14px;margin-top:8px}
+.notice{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--muted)}
+table.years{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.years th,table.years td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+table.years th:first-child,table.years td:first-child{text-align:left}
+table.years thead th{color:var(--muted);font-weight:600;font-size:13px}
+table.years tr:last-child td{border-bottom:0}
+.tscroll{overflow-x:auto}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.foot{margin-top:36px;font-size:13px;color:var(--muted)}
+body.nonav nav{display:none}
+body.nonav #menuBtn{display:none!important}
+@media (max-width:820px){
+ #menuBtn{display:block}
+ .bar{padding:0 14px}
+ nav{position:fixed;top:var(--head);bottom:0;left:0;z-index:10;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 24px rgba(0,0,0,.15)}
+ nav.open{transform:none}
+ main{padding:20px 16px 60px}
+ .title{font-size:24px}
+ .stats{gap:20px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="bar"><button id="menuBtn" aria-label="選單">☰ 選單</button><a id="homeLink" href="index.html"><h1 id="siteTitle"></h1></a></div>
+ <div class="subjects" id="subjects"></div>
+</header>
+<div class="layout">
+<nav id="nav">
+ <div class="navtop"><input id="search" type="search" placeholder="搜尋概念、法規或別名"></div>
+ <div id="list"></div>
+ <div class="filter" id="sideFilter"></div>
+</nav>
+<main id="main"><div class="wrap" id="content"></div></main>
+</div>
+<script>
+const D = {"title":"社工師歷屆試題複習","subjects":[{"id":"policy","name":"社會政策及福利法規","has":true},{"id":"sw","name":"社會工作","has":true},{"id":"practice","name":"直接服務、實務與案例","has":true},{"id":"hbse","name":"人類行為與社會環境","has":true},{"id":"research","name":"社會工作研究方法","has":false},{"id":"admin","name":"社會工作管理","has":false}],"years":[115,114,113,112],"updated":"02-12-2026","kind":"subject","cur":"practice","name":"直接服務、實務與案例","cats":["社會政策理論","社會工作實施理論","人類行為與社會環境理論","國際公約","國內法律"],"items":[{"name":"社會排除","cat":"社會政策理論","label":"社會政策理論","sec":"概念","aliases":["社會包容","social exclusion","social inclusion","社會融合"],"other":{"policy":[[113,"other"],[115,"sw"],[114,"sw"],[113,"sw"],[112,"sw"],[112,"other"],[112,"other"],[112,"other"]],"sw":[[115,"other"],[114,"sw"],[113,"sw"],[112,"sw"],[112,"other"]],"hbse":[[113,"sw"],[112,"sw"]]},"essays":[],"mcs":[{"q":"關於立基於資產的社區發展模式中，所面對的挑戰，下列何者錯誤？","src":"112 社工師第2次 直接服務(33)","t":"sw","y":112,"opts":["A. 外部專家僅在初始階段扮演促進者的角色，且不斷擴大資產連結的功能，但仍難以避免誘發依賴","B. 這是一種包容性的過程，但仍會面臨社區中存在的等級、社經地位的差異或社會排除群體的情況","C. 資產是社區驅動的主力，因此領導者有無能力加以有效運作，非為核心問題","D. 外部環境條件不可忽略，外部環境將影響社區實現其潛力"]}]},{"name":"需求理論","cat":"社會政策理論","label":"社會政策理論","sec":"概念","aliases":["Bradshaw","Gough","布雷蕭","規範性需求","感受性需求","感覺性需求","表達性需求","比較性需求"],"other":{"policy":[[114,"other"],[115,"sw"],[115,"other"],[115,"other"],[114,"sw"],[114,"other"],[113,"sw"],[113,"other"],[112,"sw"],[112,"sw"],[112,"other"],[112,"other"]],"hbse":[[114,"sw"]],"sw":[[113,"other"],[112,"other"]]},"essays":[],"mcs":[{"q":"關於任務中心模式（Task-Centered Model）應用於非自願服務對象的優點，下列敘述何者正確？","src":"113 社工師第1次 直接服務(3)","t":"sw","y":113,"opts":["A. 可擴大標的問題的範圍","B. 可評估對於轉介者表達性需求的重視","C. 可淡化服務對象對於問題的認知","D. 可關注在可行目標，而非不可控之目標"]}]},{"name":"增強權能","cat":"社會工作實施理論","label":"社會工作實施理論","sec":"概念","aliases":["充權","增權","培力","賦權","empowerment","增能","權能增強"],"other":{"policy":[[115,"other"],[114,"other"],[115,"sw"],[112,"sw"],[112,"other"]],"sw":[[115,"other"],[114,"other"],[113,"other"],[112,"sw"],[112,"other"],[115,"sw"],[115,"sw"],[115,"sw"],[115,"sw"],[115,"other"],[114,"sw"],[114,"sw"],[114,"sw"],[114,"sw"],[114,"sw"],[114,"sw"],[114,"other"],[114,"other"],[114,"other"],[113,"sw"],[113,"sw"],[113,"sw"],[113,"sw"],[113,"sw"],[113,"sw"],[113,"sw"],[113,"sw"],[113,"other"],[113,"other"],[112,"sw"],[112,"sw"],[112,"sw"],[112,"sw"],[112,"sw"],[112,"sw"],[112,"sw"],[112,"other"],[112,"other"],[112,"other"],[112,"other"],[112,"other"]],"hbse":[[114,"sw"],[113,"sw"]]},"essays":[{"q":"社區居民普遍老化且受教育程度低，社區發展協會欲推廣「老人憂鬱症預防宣導」的方案，請問社區培力原則為何？並進一步探討該如何達成其工作目標？（25分）","src":"114 社工師第2次 直接服務(二)","t":"sw","y":114},{"q":"充權在社區的實踐策略中，主要在協助社區促進自信、融入、合作、組織與影響。在社區充權上，社區工作者需著重的角色與任務為何？試申論之。（25分）","src":"113 社工師第2次 直接服務(二)","t":"sw","y":113},{"q":"社會工作專業發展趨勢強調要增權（empowerment）服務對象。試說明增權之意義、社會工作者（在增權服務對象）的主要角色，以及專業關係性質為何？（25分）","src":"112 原民三 社會工作 社工方法與實務(一)","t":"other","y":112}],"mcs":[{"q":"有關左派基變觀點中充權的觀點敘述，下列何者錯誤？","src":"115 社工師第1次 直接服務(12)","t":"sw","y":115,"opts":["A. 充權的觀點主要源自於全民運動、婦女運動、第三世界解放運動及服務使用者抗爭運動","B. 市場模式會弭平社會階級差距與分配","C. 被充權者經常被視為個人的缺失或能力不足","D. 目標策略使受壓迫者或團體去挑戰不正義"]},{"q":"關於社會計畫模式的特性，下列何者錯誤？","src":"115 社工師第1次 直接服務(33)","t":"sw","y":115,"opts":["A. 社會計畫模式是指社區中存在實質的社會問題，需要專家來協助","B. 常見的專家包括社區規劃師、社區培力講師、社區總體營造顧問、社會工作師及公共衛生專家等","C. 「為社區居民意見工作」為此模式主張的工作技術","D. 外力技術援助是一種知道怎麼做（know how）的引進，不表示社區完全失去自主性"]},{"q":"2010年後我國政府推動各縣市設立社區培力中心，下列何者不是該中心的主要任務和運作方式？","src":"114 社工師第1次 直接服務(40)","t":"sw","y":114,"opts":["A. 運用專業人力","B. 對社區發展組織進行輔導","C. 分為公設民營與公設公營兩類","D. 在各縣市命名不一，如社區培力中心、社區資源中心、社區願景中心等"]},{"q":"有關Papell與Rothman提出的團體工作社會目標模式的敘述，下列何者錯誤？","src":"113 社工師第1次 直接服務(17)","t":"sw","y":113,"opts":["A. 重視團體成員的自治權","B. 核心概念是社會意識、社會責任","C. 團體工作者最重要的角色是協調者","D. 認為團體工作的功能是促成社會改變和充權受壓迫的群體"]},{"q":"社區培力中心是臺灣自2014年以來開始的一項政策方案，關於社區培力中心的敘述，下列何者錯誤？","src":"113 社工師第1次 直接服務(30)","t":"sw","y":113,"opts":["A. 為地方政府鼓勵社區發展協會設置的培力中心","B. 引進專業社工人力對有發展性的社區發展協會進行專業性的輔導","C. 對基層社區之社區工作專業化的推進，有一定程度的貢獻","D. 提供社區工作專業人員專業職務的培力"]},{"q":"有關充權、結構和敘事三個理論觀點的限制，下列何者正確？","src":"112 社工師第1次 直接服務(21)","t":"sw","y":112,"opts":["A. 這些理論主要運用在普遍化的經驗中","B. 敘事和建構理論對近親性侵害的受害者幫助有限","C. 以社會建構方式將問題內在化，可能對某些因違反社會規範而須強制處遇的團體成員沒有什麼幫助","D. 這些理論主要是強調成員的特殊故事和社會建構的事實"]},{"q":"社區中弱勢族群藉由民主審議機制共同投入社區議題的決策，此作法最符合社區發展中的那一個原則？","src":"112 社工師第1次 直接服務(30)","t":"sw","y":112,"opts":["A. 合作","B. 自決","C. 培力","D. 參與"]},{"q":"Weil & Gamble（1995）提出政治與社會行動模式，下列何者為該模式推動的原則？","src":"112 社工師第1次 直接服務(31)","t":"sw","y":112,"opts":["A. 引導人民聚焦於一個特定理由，去改變人民的行為與態度，促進充權","B. 引領到社區資產地圖與能力的建構上","C. 運用專業的技術介入方案設計，以回應社區需求","D. 運用權勢與充權的觀點，轉移權力關係與資源，藉以反映制度的改變"]},{"q":"下列何者不是社區組織與其他組織之間的互動型態或互動層次？","src":"112 社工師第1次 直接服務(35)","t":"sw","y":112,"opts":["A. 夥伴","B. 聯盟","C. 協商","D. 充權"]},{"q":"以社區組織層面為核心的「社區培力」（empowerment），何者為優先的工作方針？①以弱勢個案需求為焦點 ②強調共同工作及學習 ③伴隨服務資源一同發展 ④重視平等及民主價值","src":"112 社工師第2次 直接服務(38)","t":"sw","y":112,"opts":["A. ①②③","B. ①③④","C. ②③④","D. ①②④"]}]},{"name":"復原力","cat":"社會工作實施理論","label":"社會工作實施理論","sec":"概念","aliases":["resilience"],"other":{"sw":[[115,"other"],[112,"sw"],[115,"sw"],[114,"sw"],[114,"sw"],[113,"sw"],[112,"sw"],[112,"sw"]],"hbse":[[114,"sw"]]},"essays":[{"q":"試從生態系統的多層次架構，探討復原力觀點如何應用在生態系統的各個層次中？（20分）","src":"115 社工師第1次 直接服務(一)","t":"sw","y":115},{"q":"請運用復原力/韌性觀點（resilience perspective），分析目睹家庭暴力兒童所處的逆境脈絡及其可能面臨的風險因素；並說明實務工作者可如何強化個人、家庭與社會環境層次的保護因子，以協助目睹家庭暴力兒童維持或恢復良好發展？（25分）","src":"115 家事調查官 家庭社工(二)","t":"other","y":115},{"q":"災後社區重建不僅是家園的修復，更是社會關係與生活意義的重塑與積極復元歷程。請試述何謂「集體創傷」？社會工作者在增強「社區復原力」過程中，有何任務角色？（25分）","src":"114 升等考 社會工作 社工實務(二)","t":"other","y":114},{"q":"在災變事件中，社會的脆弱性往往與社會弱勢重疊。請以一個實際案例（如獨居老人、身心障礙者、原住民族群或移工）為例，說明社會工作者如何在災後重建過程中運用文化敏感度與社區工作方法，提升該脆弱群體的復原力與參與權。（25分）","src":"114 原民三 社會工作 社工方法與實務(一)","t":"other","y":114},{"q":"請敘明復原力（Resilience）及其內涵，並請舉一個案例探討社會工作者如何應用復原力的概念來進行處遇工作。（25分）","src":"112 社工師第1次 直接服務(一)","t":"sw","y":112}],"mcs":[{"q":"社會工作者欲強化老年服務對象的復原力，下列作法何者錯誤？","src":"114 社工師第1次 直接服務(4)","t":"sw","y":114,"opts":["A. 辨識服務對象的個人資產與優勢","B. 盤點可能支持或削弱復原力的生活情境","C. 基於服務對象能力的改變，重新評估復原力","D. 協助服務對象掌握已經失去控制的領域"]},{"q":"社會工作者主要的介入特色是「簡要」與「時限」，屬於短期處遇的一種，係屬下列何者？","src":"114 社工師第2次 直接服務(4)","t":"sw","y":114,"opts":["A. 生態系統取向","B. 任務中心模式","C. 復原力取向","D. 自我肯定模式"]},{"q":"有關系統性復原力（systemic resilience）的原則，下列敘述何者錯誤？","src":"114 社工師第2次 直接服務(6)","t":"sw","y":114,"opts":["A. 系統的變化與擾動會使個體朝向預期改變的方向前進","B. 逆境下能調整或學習新的方式運作，稱之為「調適」","C. 系統中的網絡間越能合作，就越能解決複雜問題","D. 一個復原力系統包括多元變異性、重複性與參與"]},{"q":"具創傷知情的團體工作目的在營造安全環境，與成員一起合作達成有意義的目標，下列作法何者不適用於團體初期階段？","src":"113 社工師第2次 直接服務(23)","t":"sw","y":113,"opts":["A. 理解到早年經驗暴力攻擊的成員，對參與團體感到疑慮和警戒","B. 練習不同意見表達，適應團體差異性","C. 以正向積極方式鼓勵成員分享，建立復原力特質","D. 辨識成員能力與處境、瞭解曾做的努力"]}]},{"name":"生態系統觀點","cat":"社會工作實施理論","label":"社會工作實施理論","sec":"概念","aliases":["生態系統理論","生態理論","生態觀點","生活模式","Bronfenbrenner","ecological systems theory","生態系統"],"other":{"hbse":[[114,"sw"],[114,"sw"],[113,"sw"],[113,"sw"],[113,"sw"],[113,"sw"],[113,"sw"],[113,"sw"],[112,"sw"]],"policy":[[113,"other"],[113,"sw"],[112,"other"]],"sw":[[113,"other"],[112,"other"],[115,"sw"],[115,"sw"],[115,"sw"],[115,"other"],[114,"sw"],[114,"sw"],[114,"sw"],[114,"other"],[114,"other"],[114,"other"],[112,"sw"],[112,"sw"],[112,"sw"],[112,"other"]]},"essays":[{"q":"試從生態系統的多層次架構，探討復原力觀點如何應用在生態系統的各個層次中？（20分）","src":"115 社工師第1次 直接服務(一)","t":"sw","y":115},{"q":"試從生態系統理論，說明社會工作者如何協助藥物濫用者及其家庭？（30分）","src":"112 退除役三 社會行政 社工方法與實務(一)","t":"other","y":112}],"mcs":[{"q":"依據學者Gitterman & Germain，有關生態觀點中的「生活模型」及其所稱「生活中的問題」敘述，下列何者錯誤？","src":"114 社工師第1次 直接服務(6)","t":"sw","y":114,"opts":["A. 生活中的問題指的是人與環境交流過程中，因失衡所引發的壓力或危機感","B. 生活中的問題與生活轉變或創傷帶來的生活壓力事件、環境壓力、人際失功能有關","C. 生活模型挑戰了社會系統中的權力和知識霸權","D. 生活模型主張社會工作專業功能應兼具直接服務與鉅視介入兩個層次"]},{"q":"社會工作者主要的介入特色是「簡要」與「時限」，屬於短期處遇的一種，係屬下列何者？","src":"114 社工師第2次 直接服務(4)","t":"sw","y":114,"opts":["A. 生態系統取向","B. 任務中心模式","C. 復原力取向","D. 自我肯定模式"]},{"q":"系統理論和生態理論運用在社區工作時，最不會關注那一個面向？","src":"114 社工師第2次 直接服務(30)","t":"sw","y":114,"opts":["A. 促進社區獲得資源與能力，因應外在環境的壓力","B. 提升社區居民或服務對象壓力管理的能力，以保持與外在環境良好的關係","C. 權力的主題，以保持對權力平衡的敏感度","D. 居民與個體受外在環境的影響，改變居民的能力相當重要"]},{"q":"有關生態系統觀點如何解讀個體和家庭所經歷的「問題」，下列敘述何者錯誤？","src":"113 社工師第2次 直接服務(6)","t":"sw","y":113,"opts":["A. 問題的產生乃因環境資源不足或障礙","B. 問題的產生是因為系統大於部分之總和","C. 問題的產生源自於多系統互動交流的結果","D. 問題的產生需從微視、中介及鉅視面加以考量"]},{"q":"有關生態系統觀點對於團體的觀點，下列敘述何者錯誤？","src":"113 社工師第2次 直接服務(17)","t":"sw","y":113,"opts":["A. 在規劃團體方案時，需考量團體所處社會文化的影響","B. 當團體工作面臨困境時，可以試著從個人、團體、組織、社區、社會任何一個系統介入，以促發各系統的改變","C. 生態系統理論較不重視團體成員的性別、年齡等個別因素","D. 生態系統理論認為不同層次的系統都是團體賴以生存的生態圈，任何一個層次的系統出現問題，都會影響團體的運作"]},{"q":"有關生態觀點的敘述，下列何者正確？","src":"112 社工師第1次 直接服務(6)","t":"sw","y":112,"opts":["A. 棲息地（habitues）指的是個人在所屬社會所占的地位和角色","B. 立基點（niche）是指有機體在特定文化脈絡中的成長環境","C. 人有能力經由依附連結關係，形成最佳人際關聯","D. 立基點（niche）提供社工員分析人與環境交互影響的架構"]},{"q":"關於生態系統觀點，下列何者錯誤？","src":"112 社工師第2次 直接服務(5)","t":"sw","y":112,"opts":["A. 提供社會工作者「人在環境中」視角","B. 關心人與環境間的適配程度","C. 認為系統的目標與結構均可改變","D. 調整內外在壓力，以維持靜態平衡"]}]},{"name":"危機介入","cat":"社會工作實施理論","label":"社會工作實施理論","sec":"概念","aliases":["危機干預","危機處遇","crisis intervention"],"other":{"sw":[[113,"other"],[112,"other"],[114,"other"],[114,"other"],[113,"sw"],[113,"sw"],[113,"sw"],[113,"other"],[112,"sw"],[112,"other"],[112,"other"]]},"essays":[],"mcs":[{"q":"社會個案工作者運用危機干預的工作方法，協助服務對象度過挫折與失序的狀態。對於危機干預的敘述，下列何者錯誤？","src":"115 社工師第1次 直接服務(5)","t":"sw","y":115,"opts":["A. 危機的發生主要是服務對象慣有的運作方式，不足以因應問題情境","B. 危機干預具有特定與時限性的目標，因此不需要進行追蹤輔導","C. 危機干預需透過評估方能瞭解服務對象的壓力源，以及壓力對服務對象的意義","D. 危機干預的功能在於協助服務對象解決問題，並發現自己的問題處理模式"]},{"q":"有關危機介入取向的基本假設，下列敘述何者錯誤？","src":"114 社工師第2次 直接服務(3)","t":"sw","y":114,"opts":["A. 人在身處危機時不一定會立即求助","B. 人傾向尋求平衡，在危機狀態下亦是如此","C. 人經歷危機的期程大致相同","D. 危機因應要同時考慮個人能力與環境資源"]},{"q":"下列何者為危機介入的首要前提？","src":"113 社工師第2次 直接服務(3)","t":"sw","y":113,"opts":["A. 盤點服務對象的優勢","B. 確認服務對象的安全","C. 協助服務對象進行探索","D. 拓展服務對象的社會資源"]},{"q":"有關危機干預模式的敘述，下列何者正確？","src":"112 社工師第1次 直接服務(5)","t":"sw","y":112,"opts":["A. 當個體身心狀態出現失衡時，就是出現危機","B. 干預的基本目標是協助減輕症狀而非解決問題","C. 生育、喬遷新居或是戀愛相關問題不屬危機干預範圍","D. 通常危機狀態在沒有外力介入下，需8～12週才會停止"]},{"q":"社會工作者在服務受暴婦女時，抱持「發掘及運用案主本身具備的能力來解決問題」及「對案主抱持信任，從案主身上看到可能性」之信念來介入。請問這位社會工作者採用的是下列那一種觀點或取向？","src":"112 社工師第1次 直接服務(7)","t":"sw","y":112,"opts":["A. 任務中心取向","B. 危機干預取向","C. 優勢觀點","D. 系統觀點"]},{"q":"有關「危機干預」與「任務中心」模式的敘述，下列何者正確？","src":"112 社工師第2次 直接服務(1)","t":"sw","y":112,"opts":["A. 兩者都是在協助案主處理危機問題","B. 任務中心會教導案主容忍負向情緒","C. 任務中心提供服務上著重明確目標","D. 危機干預模式強調案主任務的使用"]},{"q":"依據學者Roberts和Yeager 2009年的觀點，在災區為受災者搭建臨時祭祀處，提供香、紙錢等有助其安定感的物品，是危機干預模式中那個階段的工作要點？","src":"112 社工師第2次 直接服務(6)","t":"sw","y":112,"opts":["A. 檢視問題範圍","B. 快速建立關係","C. 進行完善心理社會評量","D. 執行行動計畫恢復認知功能"]}]},{"name":"任務中心取向","cat":"社會工作實施理論","label":"社會工作實施理論","sec":"概念","aliases":["任務中心模式","任務為中心","task-centered approach","任務中心"],"other":{"sw":[[115,"sw"],[113,"other"],[113,"other"],[115,"sw"],[114,"sw"],[114,"sw"],[114,"other"],[113,"sw"],[113,"sw"],[113,"sw"],[113,"sw"],[112,"other"]]},"essays":[],"mcs":[{"q":"任務中心模式會將服務對象的問題分類，其中，若服務對象感到對事件的不知所措，或對於事件在自己能力控制之外，因而產生焦慮、緊張、沮喪、挫折等現象，係屬下列何種問題類型？","src":"115 社工師第1次 直接服務(3)","t":"sw","y":115,"opts":["A. 社會資源不足","B. 與正式組織的衝突","C. 反應性情緒壓力","D. 社會關係不滿"]},{"q":"社會工作者主要的介入特色是「簡要」與「時限」，屬於短期處遇的一種，係屬下列何者？","src":"114 社工師第2次 直接服務(4)","t":"sw","y":114,"opts":["A. 生態系統取向","B. 任務中心模式","C. 復原力取向","D. 自我肯定模式"]},{"q":"關於任務中心模式（Task-Centered Model）應用於非自願服務對象的優點，下列敘述何者正確？","src":"113 社工師第1次 直接服務(3)","t":"sw","y":113,"opts":["A. 可擴大標的問題的範圍","B. 可評估對於轉介者表達性需求的重視","C. 可淡化服務對象對於問題的認知","D. 可關注在可行目標，而非不可控之目標"]},{"q":"社會工作者在服務受暴婦女時，抱持「發掘及運用案主本身具備的能力來解決問題」及「對案主抱持信任，從案主身上看到可能性」之信念來介入。請問這位社會工作者採用的是下列那一種觀點或取向？","src":"112 社工師第1次 直接服務(7)","t":"sw","y":112,"opts":["A. 任務中心取向","B. 危機干預取向","C. 優勢觀點","D. 系統觀點"]},{"q":"有關「危機干預」與「任務中心」模式的敘述，下列何者正確？","src":"112 社工師第2次 直接服務(1)","t":"sw","y":112,"opts":["A. 兩者都是在協助案主處理危機問題","B. 任務中心會教導案主容忍負向情緒","C. 任務中心提供服務上著重明確目標","D. 危機干預模式強調案主任務的使用"]}]},{"name":"優勢觀點","cat":"社會工作實施理論","label":"社會工作實施理論","sec":"概念","aliases":["優勢取向","strengths perspective"],"other":{"sw":[[115,"other"],[114,"other"],[115,"sw"],[115,"sw"],[115,"sw"],[114,"other"],[114,"other"],[113,"sw"],[113,"sw"],[113,"other"],[112,"sw"],[112,"sw"],[112,"other"]],"hbse":[[113,"sw"]]},"essays":[{"q":"32歲的張太太是位帶著9歲女兒的單親媽媽。孩子學費及家庭生活開支全靠她在民宿擔任清潔工的微薄收入。在新冠肺炎疫情下，她失業了。她試著找一份新工作，但學歷不夠高，當初因為在大四那一年意外懷孕而未能完成學業，又沒有什麼特殊技能。眼看著房租和孩子下個月課後照顧班的費用就要交不出來，她只能成天憂心，心情鬱悶無助。有時甚至想一死了之，但又捨不得孩子，她覺得她快崩潰了。針對上述案例，請說明「優勢觀點（strength perspective）」要旨後，盤點其優勢，提出處遇對策？又此一觀點限制何在？（25分）","src":"112 社工師第2次 直接服務(一)","t":"sw","y":112},{"q":"請問優勢觀點社會工作取向的原則與實務運用有何特色？如果你是一名家庭社會工作者，你會如何運用上述優勢觀點協助服務對象在建立「重組家庭」時，因應家中可能有的挑戰？（25分）","src":"112 地特 公職社工 社工實務(一)","t":"pub","y":112}],"mcs":[{"q":"社會工作者在服務受暴婦女時，抱持「發掘及運用案主本身具備的能力來解決問題」及「對案主抱持信任，從案主身上看到可能性」之信念來介入。請問這位社會工作者採用的是下列那一種觀點或取向？","src":"112 社工師第1次 直接服務(7)","t":"sw","y":112,"opts":["A. 任務中心取向","B. 危機干預取向","C. 優勢觀點","D. 系統觀點"]},{"q":"找優點是運用優勢觀點的重要技能，依據學者Rapp和Goscha的觀點，選出其所稱四大優點類型的正確組合：①個人特質／特性 ②組織管理 ③技巧／才能 ④環境優點 ⑤興趣／抱負","src":"112 社工師第2次 直接服務(4)","t":"sw","y":112,"opts":["A. ①②③④","B. ①③④⑤","C. ①②④⑤","D. ②③④⑤"]}]},{"name":"綜融社會工作","cat":"社會工作實施理論","label":"社會工作實施理論","sec":"概念","aliases":["綜融取向","generalist practice","綜融"],"other":{"sw":[[114,"sw"],[113,"sw"],[115,"sw"],[115,"other"],[114,"sw"],[114,"sw"],[114,"other"],[113,"sw"],[113,"sw"],[112,"sw"]]},"essays":[{"q":"社會個案工作是社會工作者運用專業技巧，透過協助個案恢復或增強其社會功能，解決其所面臨的個人或家庭問題之工作方法。\n(一) 請說明社會個案工作在實務上所具備的特性。（10分）\n(二) 請舉例說明何謂綜融性的社會個案工作。（15分）","src":"115 原民三 社會工作 社工方法與實務(一)","t":"other","y":115},{"q":"隨著高齡人口的比例增加，近年來社會孤立與孤獨議題逐漸受到重視，研究指出，孤獨將對人類的生理與心理健康產生多種負面影響，並進一步加重社會健康與照護的成本。請以綜融性社會工作方法，針對孤獨高齡者發展個別化的服務。（25分）","src":"113 高考 公職社工 社工實務(二)","t":"pub","y":113}],"mcs":[{"q":"對於綜融性（generic）個案工作的實施，下列組合何者正確？①個案工作的焦點是在社會功能的恢復，工作方法採取折衷方式 ②Mary Richmond認為服務對象問題源於個人因素 ③個案工作是一個社會工作者指導服務對象努力的過程 ④個案工作者需具備同理心、尊重和真誠三種特質","src":"113 社工師第2次 直接服務(2)","t":"sw","y":113,"opts":["A. ①②","B. ②③","C. ③④","D. ①④"]},{"q":"有關綜融取向社會工作以及其對個案工作的影響，下列敘述何者正確？①受到折衷學派社工理論的影響 ②將社工員視為案主的一個引導者 ③認為案主是以被壓迫來交換資源 ④認為案主自己必須先有意識覺醒","src":"112 社工師第1次 直接服務(1)","t":"sw","y":112,"opts":["A. ①②","B. ②③","C. ③④","D. ①④"]}]},{"name":"問題解決學派","cat":"社會工作實施理論","label":"社會工作實施理論","sec":"概念","aliases":["Perlman","4P","problem-solving approach","問題解決模式","問題解決取向"],"other":{"sw":[[114,"sw"],[114,"sw"],[114,"sw"],[114,"other"],[113,"sw"],[112,"sw"]]},"essays":[],"mcs":[{"q":"有關問題解決學派（problem solving approach）中所指的「4Ps」，下列何者錯誤？","src":"115 社工師第1次 直接服務(10)","t":"sw","y":115,"opts":["A. 求助者（person）","B. 問題（problem）","C. 社會福利機構（place）","D. 問題解決方案（project）"]},{"q":"問題解決學派社會工作於1950年代由波爾蒙（H. Perlman）創始，此學派的論述下列何者錯誤？","src":"114 社工師第1次 直接服務(2)","t":"sw","y":114,"opts":["A. 認為案主的問題來自角色執行的困難與焦慮","B. 主張案主問題的原因來自於動機、能力與機會的不足","C. 相信案主雙重矛盾的溝通方式造成角色扮演的不安","D. 假設人類生活是一連串問題解決的過程"]},{"q":"關於社會個案工作理論的發展，下列何者正確？","src":"113 社工師第1次 直接服務(2)","t":"sw","y":113,"opts":["A. 波爾蒙（H. Perlman）的問題解決學派認為人的問題來自主流文化的壓迫","B. 心理社會學派的郝力士（F. Hollis）主張整合精神分析與認知理論，形成一套解決問題的程序","C. 學習理論說明人的行為是學習與模仿來的，受環境及潛意識的影響很大","D. 功能學派始於對危機處理的研究和應用，是有一定時限的工作方法"]}]},{"name":"系統理論","cat":"社會工作實施理論","label":"社會工作實施理論","sec":"概念","aliases":["系統觀點","systems theory"],"other":{"sw":[[115,"sw"],[115,"other"],[114,"sw"],[114,"other"],[113,"sw"],[113,"sw"],[113,"sw"],[112,"sw"]],"hbse":[[114,"sw"],[113,"sw"],[113,"sw"],[112,"sw"]]},"essays":[],"mcs":[{"q":"系統理論是社會團體工作的重要理論基礎，有關系統理論的敘述，何者正確？①對團體的觀察需包括外在環境與內在功能 ②團體為一個有機體、一個整體 ③團體在適應外在環境與注意內在的整合間搖擺，形成靜態性的平衡 ④團體會影響團體成員的行為，團體成員較難影響團體","src":"114 社工師第1次 直接服務(18)","t":"sw","y":114,"opts":["A. ②③","B. ①②","C. ①③","D. ②④"]},{"q":"系統理論和生態理論運用在社區工作時，最不會關注那一個面向？","src":"114 社工師第2次 直接服務(30)","t":"sw","y":114,"opts":["A. 促進社區獲得資源與能力，因應外在環境的壓力","B. 提升社區居民或服務對象壓力管理的能力，以保持與外在環境良好的關係","C. 權力的主題，以保持對權力平衡的敏感度","D. 居民與個體受外在環境的影響，改變居民的能力相當重要"]},{"q":"社會工作者在服務受暴婦女時，抱持「發掘及運用案主本身具備的能力來解決問題」及「對案主抱持信任，從案主身上看到可能性」之信念來介入。請問這位社會工作者採用的是下列那一種觀點或取向？","src":"112 社工師第1次 直接服務(7)","t":"sw","y":112,"opts":["A. 任務中心取向","B. 危機干預取向","C. 優勢觀點","D. 系統觀點"]}]},{"name":"多元文化觀點","cat":"社會工作實施理論","label":"社會工作實施理論","sec":"概念","aliases":["文化能力","多元文化社會工作","cultural competence","文化勝任"],"other":{"sw":[[115,"other"],[115,"other"],[113,"other"],[112,"other"],[114,"sw"],[113,"sw"],[113,"other"],[112,"sw"]],"policy":[[114,"other"]],"hbse":[[113,"sw"]]},"essays":[{"q":"何謂「文化能力」（cultural competence）？社會工作者如何培養自己的文化能力？試申論之。（25分）","src":"113 社工師第2次 直接服務(一)","t":"sw","y":113}],"mcs":[{"q":"有關社會個案工作者在進行評量（assessment）時需具備「多元文化的能力」，下列何者錯誤？","src":"112 社工師第2次 直接服務(9)","t":"sw","y":112,"opts":["A. 社會工作者對自己所持觀點、對待案家方式和前述二者如何受到自身文化影響的覺察是培養多元文化能力起點","B. 具備多元文化能力的工作者，除了會挑戰自身文化價值外，同時對他人行為表現和處境會抱持較高的彈性","C. 培養多元文化能力的阻礙，往往不是來自個人，而是來自組織、政策和制度","D. 多元文化能力的培養旨在促使不同形態或不同特質文化之間的相互融合"]}]},{"name":"認知行為理論","cat":"社會工作實施理論","label":"社會工作實施理論","sec":"概念","aliases":["cognitive behavioral theory","認知行為"],"other":{"sw":[[115,"sw"],[114,"sw"],[114,"sw"],[114,"sw"],[113,"sw"],[113,"sw"],[112,"sw"]]},"essays":[],"mcs":[{"q":"有關應用「認知行為理論」的限制，下列敘述何者正確？","src":"113 社工師第1次 直接服務(6)","t":"sw","y":113,"opts":["A. 重視系統化、操作化和客觀化，導致介入和處遇的方式顯得過程保守和僵化","B. 認為問題出在由認知、行為和環境三者交互而來，造成處遇上無法釐清的困難","C. 能將不同年齡層或罹患心智疾病的個案視為一個有自主能力的個體來進行處遇","D. 認為必須具備四個P的要素，person、problem、place和process，方能進行處遇"]},{"q":"假使成員A有某種行為出現，而成員B予以正向的回應，會使A繼續此種行為；同樣的，假使團體工作者的某項特別行為獲得團體成員負向的回饋，工作者未來將會減少此種行為。請問前述情況可以用下列何者解釋？","src":"112 社工師第1次 直接服務(20)","t":"sw","y":112,"opts":["A. 認知行為理論","B. 社會學習理論","C. 操作制約","D. 古典制約"]}]},{"name":"創傷知情","cat":"社會工作實施理論","label":"社會工作實施理論","sec":"概念","aliases":["創傷知情照顧","trauma-informed care"],"other":{"sw":[[115,"sw"],[113,"sw"]]},"essays":[],"mcs":[{"q":"具創傷知情的團體工作目的在營造安全環境，與成員一起合作達成有意義的目標，下列作法何者不適用於團體初期階段？","src":"113 社工師第2次 直接服務(23)","t":"sw","y":113,"opts":["A. 理解到早年經驗暴力攻擊的成員，對參與團體感到疑慮和警戒","B. 練習不同意見表達，適應團體差異性","C. 以正向積極方式鼓勵成員分享，建立復原力特質","D. 辨識成員能力與處境、瞭解曾做的努力"]}]},{"name":"女性主義","cat":"社會工作實施理論","label":"社會工作實施理論","sec":"概念","aliases":["女性主義社會工作","feminism"],"other":{"policy":[[112,"other"],[115,"sw"],[115,"sw"],[114,"sw"],[114,"other"],[113,"other"]],"sw":[[115,"sw"],[115,"sw"],[114,"sw"],[114,"sw"],[114,"sw"],[113,"sw"],[113,"sw"],[113,"other"],[112,"sw"],[112,"sw"],[112,"sw"],[112,"other"]],"hbse":[[114,"sw"],[114,"sw"],[113,"sw"],[113,"sw"],[112,"sw"]]},"essays":[],"mcs":[{"q":"在Popple（1995）所提出的女性主義與社會工作模式中，社區工作者的主要角色與職責，包含下列何者？①行動者 ②使能者 ③促進者 ④教育者","src":"113 社工師第1次 直接服務(32)","t":"sw","y":113,"opts":["A. ①②③","B. ②③④","C. ①②④","D. ①③④"]}]},{"name":"家庭系統理論","cat":"社會工作實施理論","label":"社會工作實施理論","sec":"概念","aliases":["家庭系統","family systems theory"],"other":{"sw":[[115,"sw"],[114,"sw"],[112,"other"],[114,"sw"],[113,"other"],[112,"sw"]],"hbse":[[114,"sw"],[113,"sw"],[113,"sw"],[113,"sw"],[112,"sw"],[112,"sw"],[112,"sw"],[112,"sw"]]},"essays":[],"mcs":[{"q":"有關家庭系統評估面向的敘述，下列何者正確？①要能夠呈現家庭環境脈絡 ②家庭是個人的次級團體（secondary group） ③要能分析家庭系統與次系統 ④能說明家庭的關係與凝聚力","src":"112 社工師第1次 直接服務(10)","t":"sw","y":112,"opts":["A. ①②③","B. ①②④","C. ②③④","D. ①③④"]}]},{"name":"心理暨社會學派","cat":"社會工作實施理論","label":"社會工作實施理論","sec":"概念","aliases":["心理社會學派","psychosocial approach","心理暨社會"],"other":{"sw":[[113,"sw"],[115,"sw"],[115,"other"],[115,"other"],[114,"sw"],[114,"sw"],[113,"sw"],[113,"sw"],[112,"sw"],[112,"sw"],[112,"sw"]]},"essays":[],"mcs":[{"q":"關於社會個案工作理論的發展，下列何者正確？","src":"113 社工師第1次 直接服務(2)","t":"sw","y":113,"opts":["A. 波爾蒙（H. Perlman）的問題解決學派認為人的問題來自主流文化的壓迫","B. 心理社會學派的郝力士（F. Hollis）主張整合精神分析與認知理論，形成一套解決問題的程序","C. 學習理論說明人的行為是學習與模仿來的，受環境及潛意識的影響很大","D. 功能學派始於對危機處理的研究和應用，是有一定時限的工作方法"]}]},{"name":"社會學習理論","cat":"社會工作實施理論","label":"社會工作實施理論","sec":"概念","aliases":["Bandura","班都拉","social learning theory","觀察學習"],"other":{"hbse":[[114,"sw"],[114,"sw"],[113,"sw"],[112,"sw"]],"sw":[[114,"sw"],[113,"sw"],[112,"sw"]]},"essays":[],"mcs":[{"q":"假使成員A有某種行為出現，而成員B予以正向的回應，會使A繼續此種行為；同樣的，假使團體工作者的某項特別行為獲得團體成員負向的回饋，工作者未來將會減少此種行為。請問前述情況可以用下列何者解釋？","src":"112 社工師第1次 直接服務(20)","t":"sw","y":112,"opts":["A. 認知行為理論","B. 社會學習理論","C. 操作制約","D. 古典制約"]}]},{"name":"社會建構主義","cat":"社會工作實施理論","label":"社會工作實施理論","sec":"概念","aliases":["social constructivism","社會建構"],"other":{"sw":[[113,"sw"],[112,"sw"]],"hbse":[[112,"sw"]]},"essays":[],"mcs":[{"q":"有關充權、結構和敘事三個理論觀點的限制，下列何者正確？","src":"112 社工師第1次 直接服務(21)","t":"sw","y":112,"opts":["A. 這些理論主要運用在普遍化的經驗中","B. 敘事和建構理論對近親性侵害的受害者幫助有限","C. 以社會建構方式將問題內在化，可能對某些因違反社會規範而須強制處遇的團體成員沒有什麼幫助","D. 這些理論主要是強調成員的特殊故事和社會建構的事實"]}]},{"name":"依附理論","cat":"人類行為與社會環境理論","label":"人類行為與社會環境理論","sec":"概念","aliases":["依附","attachment theory"],"other":{"hbse":[[113,"sw"],[112,"other"],[114,"sw"],[114,"sw"],[114,"sw"],[113,"sw"],[112,"sw"],[112,"sw"]],"sw":[[112,"sw"],[112,"other"]]},"essays":[{"q":"在青少年團體工作中，團體凝聚力（group cohesion）被視為影響團體動力與成效的重要因素。然而，團體帶領人在不同階段推動團體過程時，亦常面臨各種倫理挑戰。請舉一個青少年團體工作案例（如情緒支持團體、目睹家庭暴力兒少團體、學校輔導性團體等），並加以說明：\n(一) 團體帶領人可運用那些具體技巧（如遊戲、角色扮演、同儕支持）來增強該青少年團體的凝聚力？（10分）\n(二) 在該團體發展的不同階段（準備期、中期、結束期），帶領人可能會遭遇那些倫理困境（如保密原則、權力與角色界線、依附與分離議題），以及可能的因應方式。（15分）","src":"114 原民三 社會工作 社工方法與實務(二)","t":"other","y":114}],"mcs":[{"q":"有關生態觀點的敘述，下列何者正確？","src":"112 社工師第1次 直接服務(6)","t":"sw","y":112,"opts":["A. 棲息地（habitues）指的是個人在所屬社會所占的地位和角色","B. 立基點（niche）是指有機體在特定文化脈絡中的成長環境","C. 人有能力經由依附連結關係，形成最佳人際關聯","D. 立基點（niche）提供社工員分析人與環境交互影響的架構"]},{"q":"有關結案後續追蹤階段作法，下列何者錯誤？","src":"112 社工師第2次 直接服務(10)","t":"sw","y":112,"opts":["A. 有助於確認處遇成效，鼓勵案主繼續努力","B. 工作者與案主會談互動上採取正式的形式","C. 提供短暫額外的協助，幫助案主面對仍有困難的部分","D. 執行過程要對案主因接觸帶來持續性依附關係保持警覺"]}]},{"name":"Erikson心理社會發展理論","cat":"人類行為與社會環境理論","label":"人類行為與社會環境理論","sec":"概念","aliases":["Erikson","艾瑞克森","艾力克森","艾瑞克遜","心理社會發展"],"other":{"hbse":[[113,"sw"],[112,"sw"],[112,"other"],[114,"sw"],[114,"sw"],[114,"sw"],[114,"sw"],[113,"sw"],[113,"sw"],[113,"sw"],[113,"sw"],[113,"sw"],[112,"sw"],[112,"sw"],[112,"sw"],[112,"sw"],[112,"sw"],[112,"sw"],[112,"sw"],[112,"sw"]],"sw":[[112,"other"],[112,"other"]]},"essays":[],"mcs":[{"q":"傳統倫理道德大多偏向用男性道德觀點推理，缺乏女性的聲音，下列那位的理論觀點中比較有女性的「聲音」？","src":"114 社工師第1次 直接服務(15)","t":"sw","y":114,"opts":["A. Carol Gilligan","B. Lawrence Kohlberg","C. John Rawls","D. Erik Erikson"]}]},{"name":"Kohlberg道德發展理論","cat":"人類行為與社會環境理論","label":"人類行為與社會環境理論","sec":"概念","aliases":["Kohlberg","郭爾堡","柯爾堡","柯柏格","柯爾伯格"],"other":{"hbse":[[112,"sw"],[112,"sw"],[114,"sw"],[114,"sw"],[114,"sw"],[113,"sw"],[113,"sw"],[112,"sw"],[112,"sw"],[112,"sw"]]},"essays":[],"mcs":[{"q":"傳統倫理道德大多偏向用男性道德觀點推理，缺乏女性的聲音，下列那位的理論觀點中比較有女性的「聲音」？","src":"114 社工師第1次 直接服務(15)","t":"sw","y":114,"opts":["A. Carol Gilligan","B. Lawrence Kohlberg","C. John Rawls","D. Erik Erikson"]}]},{"name":"功能論","cat":"人類行為與社會環境理論","label":"人類行為與社會環境理論","sec":"概念","aliases":["結構功能論","functionalism"],"other":{"sw":[[112,"other"],[114,"other"],[112,"sw"],[112,"other"],[112,"other"]],"policy":[[115,"sw"]],"hbse":[[114,"sw"],[114,"sw"],[114,"sw"],[113,"sw"],[113,"sw"],[113,"sw"],[113,"sw"],[112,"sw"],[112,"sw"],[112,"sw"]]},"essays":[],"mcs":[{"q":"社會工作者運用資源時，事先經過資源預估（assessment）才提供個案相關服務，使資源的運用符合效益與效率。這樣的資源運用方式屬於那一種理論取向？","src":"112 社工師第1次 直接服務(12)","t":"sw","y":112,"opts":["A. 差別潛力的功能論","B. 優先順序的行動論","C. 教育動員的過程論","D. 系統運用的結合論"]}]},{"name":"符號互動論","cat":"人類行為與社會環境理論","label":"人類行為與社會環境理論","sec":"概念","aliases":["symbolic interactionism","符號互動"],"other":{"hbse":[[114,"sw"],[114,"sw"],[113,"sw"],[113,"sw"],[113,"sw"],[113,"sw"],[112,"sw"],[112,"sw"],[112,"sw"]],"sw":[[114,"other"],[112,"other"]]},"essays":[],"mcs":[{"q":"有關「符號互動論」的敘述，下列何者錯誤？①又稱互動論，為社會心理學理論的一支，其最早是黎文（Kurt Lewin, 1946）在芝加哥大學提出這個理論的概念，又稱「芝加哥社會心理學派」 ②符號互動論的基本假設之一是隱含著人類不是典型地對刺激做反應，而是對刺激賦予意義且依此意義產生行動 ③參考團體在符號互動論中的地位相當重要，也對團體工作產生很大的影響 ④符號互動論的主要理論概念是社會過程、社會結構和自我身分","src":"112 社工師第2次 直接服務(19)","t":"sw","y":112,"opts":["A. ②③","B. ③④","C. ①④","D. ①②"]}]},{"name":"精神分析理論","cat":"人類行為與社會環境理論","label":"人類行為與社會環境理論","sec":"概念","aliases":["Freud","佛洛伊德","防衛機轉","精神分析"],"other":{"hbse":[[114,"other"],[112,"sw"],[114,"sw"],[114,"sw"],[114,"sw"],[114,"sw"],[113,"sw"],[113,"sw"],[113,"sw"],[112,"sw"],[112,"sw"],[112,"sw"],[112,"sw"]],"sw":[[115,"other"],[114,"sw"],[114,"other"],[113,"sw"],[112,"other"],[112,"other"],[112,"other"]]},"essays":[],"mcs":[{"q":"關於社會個案工作理論的發展，下列何者正確？","src":"113 社工師第1次 直接服務(2)","t":"sw","y":113,"opts":["A. 波爾蒙（H. Perlman）的問題解決學派認為人的問題來自主流文化的壓迫","B. 心理社會學派的郝力士（F. Hollis）主張整合精神分析與認知理論，形成一套解決問題的程序","C. 學習理論說明人的行為是學習與模仿來的，受環境及潛意識的影響很大","D. 功能學派始於對危機處理的研究和應用，是有一定時限的工作方法"]}]},{"name":"兒童權利公約","cat":"國際公約","label":"國際公約","sec":"福利法規","aliases":["兒童權利公約施行法","CRC","Convention on the Rights of the Child"],"other":{"policy":[[114,"other"],[113,"pub"],[112,"other"],[112,"other"],[115,"sw"],[115,"other"],[115,"other"],[114,"sw"],[114,"other"],[114,"other"],[113,"other"],[113,"other"],[113,"other"],[112,"other"],[112,"other"],[112,"other"]],"sw":[[115,"sw"],[115,"other"],[113,"other"],[112,"sw"],[112,"other"]]},"essays":[{"q":"請說明聯合國兒童權利公約中兒少意見被聆聽權利的意涵？如何將此內涵融入兒童及家庭福利服務？（25分）","src":"113 地特 公職社工 社工實務(二)","t":"pub","y":113}],"mcs":[]},{"name":"身心障礙者權利公約","cat":"國際公約","label":"國際公約","sec":"福利法規","aliases":["身心障礙者權利公約施行法","國際身心障礙者權益公約","CRPD","Convention on the Rights of Persons with Disabilities"],"other":{"policy":[[114,"other"],[113,"other"],[112,"pub"],[112,"other"],[112,"other"],[115,"sw"],[115,"other"],[114,"sw"],[114,"other"],[114,"other"],[113,"sw"],[112,"other"]],"sw":[[112,"other"],[113,"sw"],[113,"sw"],[112,"sw"],[112,"other"]]},"essays":[{"q":"區公所的社會課是社會工作服務非常重要的第一線，服務老人、身心障礙者、貧困者等人口群。請說明：（25分）\n(一) 服務這三種人口群的主要法令名稱。\n(二) 針對身心障礙者權益，另外有CRPD入法，請說明何謂CRPD？\n(三) 要確認身心障礙者的身分，依據「國際健康功能與身心障礙分類系統（International Classification of Functioning, Disability and Health，簡稱ICF）」為鑑定的依據，請說明何謂ICF？","src":"112 地特四 社會工作 社工實務概要(一)","t":"other","y":112}],"mcs":[]},{"name":"兒童及少年福利與權益保障法","cat":"國內法律","label":"國內法律","sec":"福利法規","aliases":["兒童及少年福利與權益保障法施行細則","兒童及少年福利法","兒童福利法","少年福利法","兒少年福利法","兒少權法","兒少福利法","兒童及少年收出養資訊管理及使用辦法"],"other":{"policy":[[114,"other"],[113,"pub"],[112,"other"],[112,"other"],[115,"sw"],[115,"sw"],[115,"sw"],[115,"sw"],[115,"other"],[115,"other"],[115,"other"],[115,"other"],[115,"other"],[114,"sw"],[114,"sw"],[114,"sw"],[114,"sw"],[114,"sw"],[114,"sw"],[114,"other"],[114,"other"],[114,"other"],[114,"other"],[114,"other"],[114,"other"],[114,"other"],[114,"other"],[113,"sw"],[113,"sw"],[113,"sw"],[113,"sw"],[113,"other"],[113,"other"],[113,"other"],[113,"other"],[113,"other"],[113,"other"],[113,"other"],[113,"other"],[113,"other"],[113,"other"],[113,"other"],[112,"sw"],[112,"sw"],[112,"sw"],[112,"other"],[112,"other"],[112,"other"],[112,"other"],[112,"other"],[112,"other"],[112,"other"],[112,"other"],[112,"other"],[112,"other"],[112,"other"]],"sw":[[115,"other"],[115,"other"],[114,"sw"],[114,"other"],[113,"sw"],[113,"sw"],[112,"sw"],[112,"other"],[112,"other"],[112,"other"]]},"essays":[],"mcs":[{"q":"臺灣社會個案工作的發展與整個社會工作的發展休戚相關，下列說明何者錯誤？","src":"114 社工師第1次 直接服務(3)","t":"sw","y":114,"opts":["A. 民國53年「基督教兒童福利基金會」開始在各縣市設立家庭扶助中心，以社會個案工作方法扶助貧童","B. 民國62年公布施行的「兒童福利法」除了是第一個以單一對象為主的社會福利法外，也規範了社會工作者的角色","C. 民國76年，內政部將社會工作納入編印的「職業分類典」中，共分為12類，並分別將其從事的任務加以描述","D. 民國86年「社會工作師法」通過，臺灣的社會工作界開始朝專業化前進"]}]},{"name":"原住民法規","cat":"國內法律","label":"國內法律","sec":"福利法規","aliases":["原住民族基本法","原住民族健康法","原住民族工作權保障法"],"other":{"policy":[[115,"other"],[115,"other"],[115,"other"],[113,"other"],[112,"other"],[112,"other"],[112,"other"]],"sw":[[114,"other"]]},"essays":[{"q":"在國際研究中，原住民族與黑人兒童在兒童保護系統中普遍出現「比例過高（over-representation）」的現象，其成因與殖民歷史、貧窮、制度性歧視，以及「風險化（riskification）」等結構因素密切相關，此現象反映了兒少保護制度在介入過程中可能再製不平等，並引發對社會正義與文化敏感度的討論。臺灣近年通過的《原住民族健康法》首次在法律層面提出「文化安全（cultural safety）」的概念，強調在服務與政策設計上應尊重原住民族文化，避免制度性歧視，並提升對多元族群的專業敏感度。請回答以下問題：\n(一) 試闡述「文化安全」的核心概念與理論基礎。（10分）\n(二) 分析如何將「文化安全」理念導入臺灣的兒少保護與福利服務中，以回應制度性歧視並促進文化尊重。請提出具體的專業實務策略與可能的挑戰。（15分）","src":"114 原民三 社會工作 社工方法與實務(四)","t":"other","y":114}],"mcs":[]},{"name":"病人自主權利法","cat":"國內法律","label":"國內法律","sec":"福利法規","aliases":["病人自主法","提供預立醫療照護諮商之醫療機構管理辦法"],"other":{"sw":[[113,"sw"],[114,"other"],[112,"other"]]},"essays":[{"q":"依據病人自主權利法，有關預立醫療決定（Advance Decision）及醫療照護諮商計畫（Advance Care Planning）的意涵為何？社工師在醫療照護諮商計畫團隊中的角色為何？及醫療照護諮商計畫團隊中社工師個人的信念及倫理態度應如何？（25分）","src":"112 退除役三 社會行政 直接服務(四)","t":"other","y":112}],"mcs":[]},{"name":"社會工作師法","cat":"國內法律","label":"國內法律","sec":"福利法規","aliases":["專科社會工作師分科甄審及接受繼續教育辦法","專科社工甄審及教育辦法"],"other":{"policy":[[115,"sw"],[114,"sw"],[114,"sw"],[114,"other"],[113,"sw"],[112,"sw"],[112,"sw"],[112,"other"]],"sw":[[115,"other"],[114,"other"],[114,"other"],[113,"sw"],[113,"other"],[113,"other"],[112,"sw"],[112,"sw"],[112,"other"],[112,"other"],[112,"other"]]},"essays":[],"mcs":[{"q":"臺灣社會個案工作的發展與整個社會工作的發展休戚相關，下列說明何者錯誤？","src":"114 社工師第1次 直接服務(3)","t":"sw","y":114,"opts":["A. 民國53年「基督教兒童福利基金會」開始在各縣市設立家庭扶助中心，以社會個案工作方法扶助貧童","B. 民國62年公布施行的「兒童福利法」除了是第一個以單一對象為主的社會福利法外，也規範了社會工作者的角色","C. 民國76年，內政部將社會工作納入編印的「職業分類典」中，共分為12類，並分別將其從事的任務加以描述","D. 民國86年「社會工作師法」通過，臺灣的社會工作界開始朝專業化前進"]}]}],"allq":[["practice",112,"other",1],["practice",112,"other",1],["practice",112,"other",1],["practice",112,"other",1],["practice",112,"other",1],["practice",112,"other",1],["practice",112,"other",1],["practice",112,"other",1],["practice",112,"pub",1],["practice",112,"pub",1],["practice",112,"pub",1],["practice",112,"pub",1],["practice",112,"other",1],["practice",112,"other",1],["practice",112,"other",1],["practice",112,"other",1],["practice",112,"sw",1],["practice",112,"sw",1],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",1],["practice",112,"sw",1],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"sw",0],["practice",112,"other",1],["practice",112,"other",1],["practice",112,"other",1],["practice",112,"other",1],["practice",112,"other",1],["practice",112,"other",1],["practice",112,"other",1],["practice",112,"pub",1],["practice",112,"pub",1],["practice",112,"pub",1],["practice",112,"pub",1],["practice",113,"pub",1],["practice",113,"pub",1],["practice",113,"pub",1],["practice",113,"pub",1],["practice",113,"other",1],["practice",113,"other",1],["practice",113,"other",1],["practice",113,"other",1],["practice",113,"other",1],["practice",113,"other",1],["practice",113,"other",1],["practice",113,"other",1],["practice",113,"sw",1],["practice",113,"sw",1],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",1],["practice",113,"sw",1],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"sw",0],["practice",113,"pub",1],["practice",113,"pub",1],["practice",113,"pub",1],["practice",113,"pub",1],["practice",114,"other",1],["practice",114,"other",1],["practice",114,"other",1],["practice",114,"other",1],["practice",114,"other",1],["practice",114,"other",1],["practice",114,"other",1],["practice",114,"other",1],["practice",114,"pub",1],["practice",114,"pub",1],["practice",114,"pub",1],["practice",114,"pub",1],["practice",114,"other",1],["practice",114,"other",1],["practice",114,"other",1],["practice",114,"other",1],["practice",114,"sw",1],["practice",114,"sw",1],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",1],["practice",114,"sw",1],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"sw",0],["practice",114,"other",1],["practice",114,"other",1],["practice",114,"other",1],["practice",114,"other",1],["practice",114,"other",1],["practice",114,"other",1],["practice",114,"other",1],["practice",114,"other",1],["practice",114,"pub",1],["practice",114,"pub",1],["practice",114,"pub",1],["practice",114,"pub",1],["practice",115,"other",1],["practice",115,"other",1],["practice",115,"other",1],["practice",115,"other",1],["practice",115,"other",1],["practice",115,"other",1],["practice",115,"other",1],["practice",115,"other",1],["practice",115,"sw",1],["practice",115,"sw",1],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"sw",0],["practice",115,"pub",1],["practice",115,"pub",1],["practice",115,"pub",1],["practice",115,"pub",1]]};
+const PER_PAGE = 12;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $ = id => document.getElementById(id);
+const content=$('content'), nav=$('nav'), main=$('main'), list=$('list'), search=$('search');
+const SUBJ = Object.fromEntries(D.subjects.map(s=>[s.id,s]));
+const HOME = D.kind==='home';
+const EMPTY = !HOME && !D.items.length;
+const openCats = new Set();
+let S = {name:'', f:new Set(), y:new Set(), tab:'', p:1};
+
+function readHash(){
+  const h = decodeURIComponent(location.hash.slice(1)); const i = h.indexOf('?');
+  const qs = new URLSearchParams(i<0 ? '' : h.slice(i+1));
+  const set = (k, ok) => new Set((qs.get(k)||'').split(',').filter(ok));
+  S = {name: HOME ? '' : (i<0 ? h : h.slice(0,i)),
+       f: set('f', x=>x==='sw'||x==='pub'),
+       y: new Set([...set('y', x=>/^\d+$/.test(x))].map(Number)),
+       tab: qs.get('tab')==='mc' ? 'mc' : (qs.get('tab')==='e' ? 'e' : ''),
+       p: Math.max(1, parseInt(qs.get('p'))||1)};
+}
+function hashOf(o, st0){
+  const st = Object.assign({}, st0||S, o); const q = [];
+  if (st.f.size) q.push('f=' + [...st.f].sort().join(','));
+  if (st.y.size) q.push('y=' + [...st.y].sort((a,b)=>b-a).join(','));
+  if (st.name && st.tab) q.push('tab=' + st.tab);
+  if (st.name && st.tab==='mc' && st.p>1) q.push('p=' + st.p);
+  const h = '#' + encodeURIComponent(st.name||'') + (q.length ? '?' + q.join('&') : '');
+  return h === '#' ? '' : h;
+}
+const pageLink = (sid, name) => (sid ? sid + '.html' : 'index.html') + hashOf({name: name||'', tab:'', p:1});
+function go(o){ const h = hashOf(o); if (!h) history.pushState(null,'',location.pathname), show(); else location.hash = h; }
+const keep = x => (!S.f.size || S.f.has(x.t)) && (!S.y.size || S.y.has(x.y));
+const keepYT = a => keep({y:a[0], t:a[1]});
+const count = n => n.essays.filter(keep).length + n.mcs.filter(keep).length;
+
+function header(){
+  $('siteTitle').textContent = D.title;
+  $('homeLink').setAttribute('href', pageLink('', ''));
+  $('subjects').innerHTML = D.subjects.map(s =>
+    `<a href="${pageLink(s.id,'')}" class="${!HOME && s.id===D.cur ? 'on' : ''}${s.has ? '' : ' empty'}">${esc(s.name)}</a>`).join('');
+  const on = $('subjects').querySelector('a.on'); if (on && on.scrollIntoView) on.scrollIntoView({block:'nearest', inline:'nearest'});
+}
+function filterHTML(){
+  return `<div class="group"><div class="label">題目來源</div><div class="btns" id="srcBtns">
+   <button data-f="all" class="${S.f.size?'':'on'}">全部</button><button data-f="sw" class="${S.f.has('sw')?'on':''}">社工師</button><button data-f="pub" class="${S.f.has('pub')?'on':''}">公職社工師</button></div></div>
+   <div class="group"><div class="label">年份</div><div class="btns" id="yearBtns"><button data-y="all" class="${S.y.size?'':'on'}">全部</button>`
+   + D.years.map(y=>`<button data-y="${y}" class="${S.y.has(y)?'on':''}">${y}</button>`).join('') + '</div></div>';
+}
+function filtLabel(){
+  let h = [...S.f].sort().map(x=>`<span class="chip ${x}">${x==='sw'?'社工師':'公職社工師'}</span>`).join('');
+  if (S.y.size) h += `<span class="chip" style="background:var(--tag);color:var(--muted)">${[...S.y].sort((a,b)=>b-a).join('、')} 年</span>`;
+  return h;
+}
+const legend = '<p class="intro">出處標籤顏色：</p><div class="legend"><span class="src sw">社工師</span><span class="src pub">公職社工師</span><span class="src other">其他考試</span></div>';
+const building = () => `建置中，尚無試卷（最後更新日：${D.updated}）`;
+
+/* ---------- overview page ---------- */
+function home(){
+  const Q = D.allq.filter(a=>keep({y:a[1], t:a[2]}));
+  const P = D.papers.filter(a=>keep({y:a[1], t:a[2]}));
+  const E = Q.filter(a=>a[3]).length, M = Q.length - E;
+  let h = `<div class="home"><div class="title">${esc(D.title)}${filtLabel()}</div>
+  <p class="intro">收集並整理歷屆國家考試試題，把出現相同概念、法規的題目彙整在一起：可以針對同一概念練習不同考法，也能從出題數量看出考試趨勢與常考的理論，集中學習。先在上方選擇科目，再從左側選單（手機為「☰ 選單」）點選概念或法規。</p>
+  <div class="filter">${filterHTML()}</div>
+  <div class="stats"><div><b>${P.length}</b>份試卷</div><div><b>${E}</b>申論題</div><div><b>${M}</b>測驗題</div></div>
+  <h2>各科收錄題數與常考概念</h2><div class="cards">`;
+  for (const s of D.subjects){
+    const sq = Q.filter(a=>a[0]===s.id), se = sq.filter(a=>a[3]).length;
+    h += `<div class="card"><h3><a href="${pageLink(s.id,'')}">${esc(s.name)}</a></h3>`;
+    if (!s.has){ h += `<div class="building">${building()}</div></div>`; continue; }
+    h += `<div class="cnt">申論 ${se}・測驗 ${sq.length-se}</div>`;
+    const top = sec => D.items.filter(it=>it.sec===sec).map(it=>({it, k:(it.cnt[s.id]||[]).filter(keepYT).length})).filter(x=>x.k)
+      .sort((a,b)=>b.k-a.k || a.it.name.localeCompare(b.it.name)).slice(0, 5);
+    const ol = (label, t) => t.length ? `<div class="sub">${label}</div><ol>` + t.map(x=>`<li><a href="${pageLink(s.id, x.it.name)}">${esc(x.it.name)}</a><span class="n">${x.k}</span></li>`).join('') + '</ol>' : '';
+    const lists = ol('常考概念', top('概念')) + (s.id==='policy' ? ol('常考法規', top('福利法規')) : '');
+    h += lists || '<div class="building">（篩選條件下無題目）</div>';
+    h += '</div>';
+  }
+  h += '</div>';
+  const years = S.y.size ? D.years.filter(y=>S.y.has(y)) : D.years;
+  const has = D.subjects.filter(s=>s.has);
+  h += `<h2>各年份題數</h2><div class="tscroll"><table class="years"><thead><tr><th>科目</th>${years.map(y=>`<th>${y}</th>`).join('')}<th>合計</th></tr></thead><tbody>`;
+  for (const s of has){
+    const c = years.map(y=>Q.filter(a=>a[0]===s.id && a[1]===y).length);
+    h += `<tr><td><a href="${pageLink(s.id,'')}">${esc(s.name)}</a></td>${c.map(n=>`<td>${n}</td>`).join('')}<td><b>${c.reduce((a,b)=>a+b,0)}</b></td></tr>`;
+  }
+  const tot = years.map(y=>Q.filter(a=>a[1]===y).length);
+  h += `<tr><td><b>合計</b></td>${tot.map(n=>`<td><b>${n}</b></td>`).join('')}<td><b>${tot.reduce((a,b)=>a+b,0)}</b></td></tr></tbody></table></div>
+  ${legend}<p class="foot">題數是試卷中的題目數。概念與法規的題數分別計算，同一題可能出現在多個概念或法規中。最後更新日：${D.updated}</p></div>`;
+  content.innerHTML = h; document.title = D.title;
+}
+
+/* ---------- subject page ---------- */
+function renderList(){
+  const f = search.value.trim().toLowerCase(); let h = '', lastSec = '';
+  const cur = D.items.find(n=>n.name===S.name);
+  if (cur) openCats.add(cur.cat);
+  for (const c of D.cats){
+    const items = D.items.filter(n => n.cat===c && (!f || n.name.toLowerCase().includes(f) || n.aliases.some(a=>a.toLowerCase().includes(f))));
+    if (!items.length) continue;
+    if (items[0].sec !== lastSec){ lastSec = items[0].sec; h += `<div class="sec">${esc(lastSec)}</div>`; }
+    const open = f ? true : openCats.has(c);
+    const total = items.reduce((s,n)=>s+count(n),0);
+    h += `<button class="cat${open?' open':''}" data-cat="${esc(c)}"><span><span class="arrow">▸</span>${esc(items[0].label)}</span><span class="n">${total}</span></button><div class="items">`;
+    for (const n of items){ const k=count(n);
+      h += `<a href="${hashOf({name:n.name, tab:'', p:1})}" class="${n.name===S.name?'active ':''}${k?'':'dim'}"><span>${esc(n.name)}</span><span class="n">${k}</span></a>`; }
+    h += '</div>';
+  }
+  list.innerHTML = h || '<p class="none" style="padding:0 10px">找不到符合的概念或法規</p>';
+  $('sideFilter').innerHTML = filterHTML();
+}
+function q(item, i, opts){
+  let h = `<div class="q">${item.src?`<span class="src ${item.t}">${esc(item.src)}</span>`:''}<div class="stem"><b>${i}.</b>${esc(item.q)}</div>`;
+  if (opts) h += '<ul class="opts">' + item.opts.map(o=>`<li>${esc(o)}</li>`).join('') + '</ul>';
+  return h + '</div>';
+}
+function pager(page, pages, total){
+  if (pages <= 1) return '';
+  let h = `<div class="pager"><button data-p="${page-1}" ${page<=1?'disabled':''}>‹ 上一頁</button>`;
+  for (let i=1;i<=pages;i++) h += `<button data-p="${i}" class="${i===page?'on':''}">${i}</button>`;
+  h += `<button data-p="${page+1}" ${page>=pages?'disabled':''}>下一頁 ›</button>`;
+  const a=(page-1)*PER_PAGE+1, b=Math.min(page*PER_PAGE,total);
+  return h + `<div class="info">第 ${a}–${b} 題，共 ${total} 題</div></div>`;
+}
+function subjectHome(){
+  const Q = D.allq.filter(a=>keep({y:a[1], t:a[2]})), E = Q.filter(a=>a[3]).length;
+  const nC = D.items.filter(n=>n.sec==='概念').length, nL = D.items.length - nC;
+  content.innerHTML = `<div class="title">${esc(D.name)}${filtLabel()}</div>
+  <p class="intro">從左側選單點選類別展開，再選一個${nL?'概念或法規':'概念'}，就能看到本科歷屆試題中出現它的申論題與測驗題，依年份由新到舊排列。選單下方可以依題目來源與年份篩選，篩選條件換頁時會保留。</p>
+  <div class="stats"><div><b>${E}</b>申論題</div><div><b>${Q.length-E}</b>測驗題</div><div><b>${nC}</b>個概念</div>${nL?`<div><b>${nL}</b>個法規檔</div>`:''}</div>
+  ${legend}<p class="foot">本頁只列本科試卷的題目；同一概念在其他科目的題目，請看概念頁上的「其他科目也考」。</p>`;
+  document.title = D.name + '｜' + D.title;
+}
+function also(n){
+  const parts = D.subjects.filter(s=>s.id!==D.cur && n.other[s.id]).map(s=>({s, k:n.other[s.id].filter(keepYT).length})).filter(x=>x.k);
+  if (!parts.length) return '';
+  return '<p class="also">其他科目也考：' + parts.map(x=>`<a href="${pageLink(x.s.id, n.name)}">${esc(x.s.name)} ${x.k} 題</a>`).join('、') + '</p>';
+}
+function show(){
+  readHash(); header();
+  if (HOME){ home(); return; }
+  if (EMPTY){ content.innerHTML = `<div class="title">${esc(D.name)}</div><div class="notice">${building()}</div>`; document.title = D.name + '｜' + D.title; return; }
+  renderList();
+  const n = D.items.find(x => x.name===S.name);
+  if (!n){ subjectHome(); return; }
+  const E = n.essays.filter(keep), M = n.mcs.filter(keep);
+  const tab = S.tab || (E.length || !M.length ? 'e' : 'mc');
+  let h = `<div class="title">${esc(n.name)}${filtLabel()}</div><div class="meta">${esc(n.sec==='福利法規' ? '福利法規・'+n.label : n.label)}</div>`;
+  if (n.aliases.length) h += '<div class="aliases">' + n.aliases.map(a=>`<span>${esc(a)}</span>`).join('') + '</div>';
+  h += also(n);
+  h += `<div class="tabs"><button data-tab="e" class="${tab==='e'?'on':''}">申論題<small>${E.length}</small></button><button data-tab="mc" class="${tab==='mc'?'on':''}">測驗題<small>${M.length}</small></button></div>`;
+  if (tab==='e'){
+    h += E.length ? E.map((x,i)=>q(x,i+1,false)).join('') : '<p class="none">（無）</p>';
+  } else {
+    const pages = Math.max(1, Math.ceil(M.length/PER_PAGE)); const page = Math.min(S.p, pages);
+    const start = (page-1)*PER_PAGE;
+    h += M.length ? M.slice(start, start+PER_PAGE).map((x,i)=>q(x,start+i+1,true)).join('') + pager(page, pages, M.length) : '<p class="none">（無）</p>';
+  }
+  content.innerHTML = h; main.scrollTop = 0;
+  document.title = n.name + '｜' + D.name;
+}
+if (HOME || EMPTY) document.body.classList.add('nonav');
+document.addEventListener('click', e => {
+  const b = e.target.closest('#srcBtns button, #yearBtns button');
+  if (b){
+    if (b.dataset.f){ const f = new Set(S.f); if (b.dataset.f==='all') f.clear(); else (f.has(b.dataset.f) ? f.delete(b.dataset.f) : f.add(b.dataset.f)); go({f, p:1}); }
+    else { const y = new Set(S.y); if (b.dataset.y==='all') y.clear(); else { const v=+b.dataset.y; y.has(v) ? y.delete(v) : y.add(v); } go({y, p:1}); }
+    return;
+  }
+  const c = e.target.closest('#list .cat');
+  if (c){ const k=c.dataset.cat; openCats.has(k)?openCats.delete(k):openCats.add(k); c.classList.toggle('open'); return; }
+  if (e.target.closest('#list a')) nav.classList.remove('open');
+  const t = e.target.closest('.tabs button'); if (t){ go({tab:t.dataset.tab, p:1}); return; }
+  const p = e.target.closest('.pager button'); if (p && !p.disabled) go({tab:'mc', p:+p.dataset.p});
+});
+search.addEventListener('input', renderList);
+$('menuBtn').addEventListener('click', () => nav.classList.toggle('open'));
+window.addEventListener('hashchange', show);
+window.addEventListener('popstate', show);
+show();
+</script>
+</body>
+</html>
