@@ -173,6 +173,7 @@ function go(o){ const h = hashOf(o); if (!h) history.pushState(null,'',location.
 const keep = x => (!S.f.size || S.f.has(x.t)) && (!S.y.size || S.y.has(x.y));
 const keepYT = a => keep({y:a[0], t:a[1]});
 const count = n => n.essays.filter(keep).length + n.mcs.filter(keep).length;
+const uniqueCount = items => new Set(items.flatMap(n => n.essays.filter(keep).map(x=>'e'+x.src).concat(n.mcs.filter(keep).map(x=>'m'+x.src)))).size;
 
 function header(){
   $('siteTitle').textContent = D.title;
@@ -243,7 +244,7 @@ function renderList(){
     if (!items.length) continue;
     if (items[0].sec !== lastSec){ lastSec = items[0].sec; h += `<div class="sec">${esc(lastSec)}</div>`; }
     const open = f ? true : openCats.has(c);
-    const total = items.reduce((s,n)=>s+count(n),0);
+    const total = uniqueCount(items);   // a question in several items of the group is counted once
     h += `<button class="cat${open?' open':''}" data-cat="${esc(c)}"><span><span class="arrow">▸</span>${esc(items[0].label)}</span><span class="n">${fmt(total)}</span></button><div class="items">`;
     for (const n of items){ const k=count(n);
       if (!k && n.name!==S.name) continue;   // hide items with no questions under the filters (groups stay)
