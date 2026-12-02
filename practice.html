@@ -206,6 +206,7 @@ function home(){
   <h2>各科收錄題數與常考概念</h2><div class="cards">`;
   for (const s of D.subjects){
     const sq = Q.filter(a=>a[0]===s.id), se = sq.filter(a=>a[3]).length;
+    if (s.has && !sq.length) continue;   // no questions under the filters: hide the card
     h += `<div class="card"><h3><a href="${pageLink(s.id,'')}">${esc(s.name)}</a></h3>`;
     if (!s.has){ h += `<div class="building">${building()}</div></div>`; continue; }
     h += `<div class="cnt">申論 ${se}・測驗 ${sq.length-se}</div>`;
@@ -222,6 +223,7 @@ function home(){
   h += `<h2>各年份題數</h2><div class="tscroll"><table class="years"><thead><tr><th>科目</th>${years.map(y=>`<th>${y}</th>`).join('')}<th>合計</th></tr></thead><tbody>`;
   for (const s of has){
     const c = years.map(y=>Q.filter(a=>a[0]===s.id && a[1]===y).length);
+    if (!c.some(Boolean)) continue;   // hide subjects with no questions under the filters
     h += `<tr><td><a href="${pageLink(s.id,'')}">${esc(s.name)}</a></td>${c.map(n=>`<td>${n}</td>`).join('')}<td><b>${c.reduce((a,b)=>a+b,0)}</b></td></tr>`;
   }
   const tot = years.map(y=>Q.filter(a=>a[1]===y).length);
@@ -243,6 +245,7 @@ function renderList(){
     const total = items.reduce((s,n)=>s+count(n),0);
     h += `<button class="cat${open?' open':''}" data-cat="${esc(c)}"><span><span class="arrow">▸</span>${esc(items[0].label)}</span><span class="n">${total}</span></button><div class="items">`;
     for (const n of items){ const k=count(n);
+      if (!k && n.name!==S.name) continue;   // hide items with no questions under the filters (groups stay)
       h += `<a href="${hashOf({name:n.name, tab:'', p:1})}" class="${n.name===S.name?'active ':''}${k?'':'dim'}"><span>${esc(n.name)}</span><span class="n">${k}</span></a>`; }
     h += '</div>';
   }
@@ -264,10 +267,10 @@ function pager(page, pages, total){
 }
 function subjectHome(){
   const Q = D.allq.filter(a=>keep({y:a[1], t:a[2]})), E = Q.filter(a=>a[3]).length;
-  const nC = D.items.filter(n=>n.sec==='概念').length, nL = D.items.length - nC;
+  const nL = D.items.some(n=>n.sec==='福利法規');
   content.innerHTML = `<div class="title">${esc(D.name)}${filtLabel()}</div>
   <p class="intro">從左側選單點選類別展開，再選一個${nL?'概念或法規':'概念'}，就能看到本科歷屆試題中出現它的申論題與測驗題，依年份由新到舊排列。選單下方可以依題目來源與年份篩選，篩選條件換頁時會保留。</p>
-  <div class="stats"><div><b>${E}</b>申論題</div><div><b>${Q.length-E}</b>測驗題</div><div><b>${nC}</b>個概念</div>${nL?`<div><b>${nL}</b>個法規檔</div>`:''}</div>
+  <div class="stats"><div><b>${E}</b>申論題</div><div><b>${Q.length-E}</b>測驗題</div></div>
   ${legend}<p class="foot">本頁只列本科試卷的題目；同一概念在其他科目的題目，請看概念頁上的「其他科目也考」。</p>`;
   document.title = D.name + '｜' + D.title;
 }
