@@ -85,6 +85,12 @@ h2{font-size:18px;margin:36px 0 14px;padding-bottom:6px;border-bottom:2px solid 
 .opts li{padding:2px 0 2px 1.6em;text-indent:-1.6em}
 .none{color:var(--muted)}
 .intro{color:var(--muted)}
+.about h3{font-size:16px;margin:20px 0 6px;color:var(--ink)}
+.about p,.about ol,.about ul{color:var(--muted);margin:0 0 8px}
+.about ol,.about ul{padding-left:1.4em}
+.about li{margin:3px 0}
+.about li b{color:var(--ink);font-weight:600}
+hr.sep{border:0;border-top:1px solid var(--line);margin:22px 0 4px}
 .stats{display:flex;gap:28px;flex-wrap:wrap;margin:20px 0}
 .stats div{font-size:13px;color:var(--muted)}
 .stats b{display:block;font-size:26px;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -202,7 +208,23 @@ function home(){
   const P = D.papers.filter(a=>keep({y:a[1], t:a[2]}));
   const E = Q.filter(a=>a[3]).length, M = Q.length - E;
   let h = `<div class="home"><div class="title">${esc(D.title)}${filtLabel()}</div>
-  <p class="intro">收集並整理歷屆國家考試試題，把出現相同概念、法規的題目彙整在一起：可以針對同一概念練習不同考法，也能從出題數量看出考試趨勢與常考的理論，集中學習。先在上方選擇科目，再從左側選單（手機為「☰ 選單」）點選概念或法規。</p>
+  <div class="about">
+  <h3>關於本站</h3>
+  <p>本站彙整民國 ${Math.min(...D.years)} 至 ${Math.max(...D.years)} 年社會工作師及相關國家考試的歷屆試題，以概念與法規為單位歸納。同一概念在不同考試、不同年度的命題方式並列呈現，便於比較考點與作答角度。各概念的收錄題數反映命題頻率，可以作為判斷重點、安排準備時間的依據。</p>
+  <h3>使用方式</h3>
+  <ol>
+  <li><b>選擇科目</b>：由頁首的科目列進入各科頁面。</li>
+  <li><b>查閱題目</b>：在左側選單（手機請點「☰ 選單」）展開類別，點選概念或法規，即可檢視相關的申論題與測驗題，依年份由新到舊排列。</li>
+  <li><b>篩選條件</b>：可依題目來源（社工師、公職社工師）與年份篩選。本頁的統計數字也會隨篩選條件更新。</li>
+  </ol>
+  <h3>收錄說明</h3>
+  <ul>
+  <li><b>歸類方式</b>：題目先依關鍵詞比對，再經人工審核後歸類。同一題可能涉及多個概念，會同時收錄在各相關概念下；首頁的題數統計每題只計一次。</li>
+  <li><b>測驗題選項</b>：目前還沒有附答案，所以選項中出現的概念也一併收錄。補上答案以後，會改成只依正確答案歸類。</li>
+  <li><b>冷門法規</b>：出題少於 3 題的法規合併列在「冷門法規」。</li>
+  </ul>
+  </div>
+  <hr class="sep">
   <div class="filter">${filterHTML()}</div>
   <div class="stats"><div><b>${fmt(P.length)}</b>份試卷</div><div><b>${fmt(E)}</b>申論題</div><div><b>${fmt(M)}</b>測驗題</div></div>
   <h2>各科收錄題數與常考概念</h2><div class="cards">`;
@@ -271,7 +293,7 @@ function subjectHome(){
   const Q = D.allq.filter(a=>keep({y:a[1], t:a[2]})), E = Q.filter(a=>a[3]).length;
   const nL = D.items.some(n=>n.sec==='法規');
   content.innerHTML = `<div class="title">${esc(D.name)}${filtLabel()}</div>
-  <p class="intro">從左側選單點選類別展開，再選一個${nL?'概念或法規':'概念'}，就能看到本科歷屆試題中出現它的申論題與測驗題，依年份由新到舊排列。選單下方可以依題目來源與年份篩選，篩選條件換頁時會保留。</p>
+  <p class="intro">在左側選單（手機請點「☰ 選單」）展開類別，點選${nL?'概念或法規':'概念'}，即可檢視本科歷屆試題中的相關申論題與測驗題，依年份由新到舊排列。選單下方可依題目來源與年份篩選，切換頁面時篩選條件會保留。</p>
   <div class="stats"><div><b>${fmt(E)}</b>申論題</div><div><b>${fmt(Q.length-E)}</b>測驗題</div></div>
   ${legend}<p class="foot">本頁只列本科試卷的題目；同一概念在其他科目的題目，請看概念頁上的「其他科目也考」。</p>`;
   document.title = D.name + '｜' + D.title;
