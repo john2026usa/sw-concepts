@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>社會工作管理｜社工師歷屆試題複習</title>
+<title>社會工作管理｜歷年試題彙總</title>
 <style>
 :root{--bg:#faf9f6;--panel:#fff;--ink:#1f2328;--muted:#6b7280;--line:#e5e2dc;--accent:#2f6f5e;--accent-soft:#e6f0ec;--tag:#f1efe9;--side:300px;--head:100px;
 --sw-bg:#fcefc2;--sw-ink:#7a5600;--pub-bg:#fbdde7;--pub-ink:#9b2c55;--adm-bg:#dcebfa;--adm-ink:#1f5c99;--oth-bg:#eeedea;--oth-ink:#6b7280}
@@ -17,6 +17,7 @@ header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1p
 .bar{display:flex;align-items:center;gap:12px;height:56px;padding:0 20px}
 .bar a{color:var(--ink);text-decoration:none}
 .bar h1{font-size:18px;margin:0;font-weight:600;letter-spacing:.04em}
+.bar h1 .beta{display:inline-block;margin-left:8px;padding:0 7px;border:1px solid var(--accent);border-radius:999px;color:var(--accent);font-size:11px;font-weight:600;letter-spacing:.06em;vertical-align:3px;line-height:1.6}
 #menuBtn{display:none;border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:4px 10px;font-size:15px;cursor:pointer}
 .subjects{display:flex;gap:4px;height:44px;padding:0 14px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 .subjects::-webkit-scrollbar{display:none}
@@ -154,7 +155,7 @@ body.nonav #menuBtn{display:none!important}
 <main id="main"><div class="wrap" id="content"></div></main>
 </div>
 <script>
-const D = {"title":"社工師歷屆試題複習","subjects":[{"id":"practice","name":"社工實務與直接服務","has":true},{"id":"policy","name":"社福政策及法規","has":true},{"id":"sw","name":"社會工作概論","has":true},{"id":"hbse","name":"人類行為與社會環境","has":true},{"id":"research","name":"研究方法","has":false},{"id":"admin","name":"社會工作管理","has":false}],"years":[115,114,113,112],"updated":"02-12-2026","kind":"subject","cur":"admin","name":"社會工作管理","cats":[],"items":[],"allq":[]};
+const D = {"title":"歷年試題彙總","beta":true,"subjects":[{"id":"practice","name":"社工實務與直接服務","has":true},{"id":"policy","name":"社福政策及法規","has":true},{"id":"sw","name":"社會工作概論","has":true},{"id":"hbse","name":"人類行為與社會環境","has":true},{"id":"research","name":"研究方法","has":false},{"id":"admin","name":"社會工作管理","has":false}],"years":[115,114,113,112],"updated":"02-12-2026","kind":"subject","cur":"admin","name":"社會工作管理","cats":[],"items":[],"allq":[]};
 const PER_PAGE = 12;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // display only: a space between Chinese and Latin letters in names and aliases (not in exam text, not next to digits; user 2026-12-02 22:38)
@@ -200,7 +201,7 @@ const count = n => n.essays.filter(keep).length + n.mcs.filter(keep).length;
 const uniqueCount = items => new Set(items.flatMap(n => n.essays.filter(keep).map(x=>'e'+x.src).concat(n.mcs.filter(keep).map(x=>'m'+x.src)))).size;
 
 function header(){
-  $('siteTitle').textContent = D.title;
+  $('siteTitle').innerHTML = esc(D.title) + (D.beta ? '<span class="beta">beta</span>' : '');
   $('homeLink').setAttribute('href', pageLink('', ''));
   $('subjects').innerHTML = D.subjects.map(s =>
     `<a href="${pageLink(s.id,'')}" class="${!HOME && s.id===D.cur ? 'on' : ''}${s.has ? '' : ' empty'}">${esc(s.name)}</a>`).join('');
@@ -226,19 +227,13 @@ function home(){
   const P = D.papers.filter(a=>keep({y:a[1], t:a[2]}));
   const E = Q.filter(a=>a[3]).length, M = Q.length - E;
   let h = `<div class="home"><div class="about">
-  <h3>關於本站</h3>
-  <p>本站彙整民國 ${Math.min(...D.years)} 至 ${Math.max(...D.years)} 年社會工作師及相關國家考試的歷屆試題，以主題、概念與法規為單位歸納。同一概念在不同考試、不同年度的命題方式並列呈現，便於比較考點與作答角度。各概念的收錄題數反映命題頻率，可以作為判斷重點、安排準備時間的依據。</p>
-  <h3>使用方式</h3>
-  <ol>
-  <li><b>選擇科目</b>：由頁首的科目列進入各科頁面。</li>
-  <li><b>查閱題目</b>：在左側選單點選主題、概念或法規，即可檢視相關的申論題與測驗題，依年份由新到舊排列。</li>
-  <li><b>篩選條件</b>：可選擇一種題目來源（社工師、公職社工師、社會行政、其他考試），並依年份篩選。本頁的統計數字與常考清單也會隨篩選條件更新。</li>
-  </ol>
+  <h3>關於本網</h3>
+  <p>本站整理了社工及社會行政類科的歷年試題。考題以主題、概念與法規為單位歸納。並列呈現相似考點在不同考試及年度的命題方式，同時顯示熱門題目的出現頻率，便於考生比較、判斷與安排準備時間。</p>
   <h3>收錄說明</h3>
   <ul>
-  <li><b>歸類方式</b>：題目先依關鍵詞比對，再經人工審核後歸類。同一題可能涉及多個概念，會同時收錄在各相關概念下；首頁的題數統計每題只計一次。</li>
-  <li><b>測驗題選項</b>：目前尚未附答案，測驗題只依題幹歸類；概念只出現在選項中的題目暫不收錄，補上答案以後再依正確答案補回。福利法規不在此限，選項中列出的法規也一併收錄。</li>
-  <li><b>冷門法規</b>：出題少於 3 題的法規合併列在「冷門法規」。</li>
+  <li><b>歸類方式</b>：題目先依關鍵詞比對，經人工審核後歸類。同一題可能涉及多個概念，會同時收錄在各相關概念下；首頁的題數統計每題只計一次。</li>
+  <li><b>測驗題選項</b>：目前尚未附答案，測驗題只依題幹歸類；概念只出現在選項中的題目暫不收錄，補上答案以後再依正確答案補回。</li>
+  <li>本站目前仍在建置初期，題目可能有缺失或分類錯誤。</li>
   </ul>
   </div>
   <hr class="sep">
