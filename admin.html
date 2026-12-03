@@ -242,9 +242,9 @@ function home(){
   </ul>
   </div>
   <hr class="sep">
-  <h2>考試熱門重點</h2>
   <div class="filter">${filterHTML()}</div>
   <div class="stats"><div><b>${fmt(P.length)}</b>份試卷</div><div><b>${fmt(E)}</b>申論題</div><div><b>${fmt(M)}</b>測驗題</div></div>
+  <h2>考試熱門重點</h2>
   <div class="cards">`;
   for (const s of D.subjects){
     const sq = Q.filter(a=>a[0]===s.id), se = sq.filter(a=>a[3]).length;
