@@ -237,7 +237,7 @@ function home(){
   <h3>收錄說明</h3>
   <ul>
   <li><b>歸類方式</b>：題目先依關鍵詞比對，再經人工審核後歸類。同一題可能涉及多個概念，會同時收錄在各相關概念下；首頁的題數統計每題只計一次。</li>
-  <li><b>測驗題選項</b>：目前還沒有附答案，所以選項中出現的概念也一併收錄。補上答案以後，會改成只依正確答案歸類。</li>
+  <li><b>測驗題選項</b>：目前尚未附答案，測驗題只依題幹歸類；概念只出現在選項中的題目暫不收錄，補上答案以後再依正確答案補回。福利法規不在此限，選項中列出的法規也一併收錄。</li>
   <li><b>冷門法規</b>：出題少於 3 題的法規合併列在「冷門法規」。</li>
   </ul>
   </div>
@@ -279,8 +279,7 @@ function renderList(){
     if (!items.length) continue;
     if (items[0].sec !== lastSec){ lastSec = items[0].sec; h += `<div class="sec">${esc(lastSec)}</div>`; }
     if (items[0].sec === '主題'){   // 主題: items listed directly, no group
-      for (const n of items){ const k=count(n);
-        if (!k && n.name!==S.name) continue;
+      for (const n of items){ const k=count(n);   // 主題 items stay visible at 0 (greyed): no group to open (user 2026-12-02 22:54)
         h += `<a href="${hashOf({name:n.name, tab:'', p:1})}" class="${n.name===S.name?'active ':''}${k?'':'dim'}"><span>${nm(n.name)}</span><span class="n">${fmt(k)}</span></a>`; }
       continue;
     }
