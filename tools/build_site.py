@@ -160,6 +160,36 @@ def method_views(items):
         merge.append({'name': g, 'cat': METHOD_CAT, 'sec': '概念', 'aliases': al, 'essays': E, 'mcs': M})
     return split, merge
 
+TRENDS = os.path.join(SW, 'claude', 'trend-index.md')   # 社會趨勢 cards on the home page (user 2026-12-04 14:25; rules: SW/claude/memo-topic-trends.md)
+def read_trends(hitems):
+    """Home-page 社會趨勢 cards (one slide per ### group) from the '## 網站卡片' section of trend-index.md (static, 3–5 cards).
+    Line format: - 標題｜一句說明｜考點、考點 (note names). Each 考點 links to the policy page when it is there,
+    otherwise to the first page that has it; unknown names are dropped."""
+    if not os.path.exists(TRENDS): return None
+    s = open(TRENDS, encoding='utf-8').read()
+    m = re.search(r'(?m)^## 網站卡片.*\n([\s\S]*?)(?=^## |\Z)', s)
+    if not m: return None
+    upd = re.search(r'更新：(\d{4})-(\d{2})-(\d{2})', m.group(1))
+    groups = []   # one slide per '### 組名' (user 2026-12-04 14:30: 政策動向 / 修法動向, 4 cards each)
+    for l in m.group(1).splitlines():
+        if l.startswith('### '): groups.append({'label': l[4:].strip(), 'cards': []}); continue
+        if not l.startswith('- '): continue
+        if not groups: groups.append({'label': '', 'cards': []})
+        cards = groups[-1]['cards']
+        parts = [x.strip() for x in l[2:].split('｜')]
+        title, desc = parts[0], parts[1] if len(parts) > 1 else ''
+        links = []
+        for n in (re.split('[、,，]', parts[2]) if len(parts) > 2 else []):
+            n = SITE_NAME.get(n.strip(), n.strip()); h = hitems.get(n)
+            if not h or not h['cnt']: continue
+            sid = 'policy' if 'policy' in h['cnt'] else next(i for i, _, _ in SUBJECTS if i in h['cnt'])
+            links.append([n, sid])
+        cards.append({'title': title, 'desc': desc, 'links': links})
+    for g in groups:
+        if len(g['cards']) > 4: print(f"warning: 社會趨勢 {g['label']} has {len(g['cards'])} cards (max 4 per page)")
+    if not any(g['cards'] for g in groups): return None
+    return {'updated': f'{upd.group(3)}-{upd.group(2)}-{upd.group(1)}' if upd else '', 'groups': groups}
+
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else REPO
     if out.endswith('.html'): out = os.path.dirname(out)
@@ -210,7 +240,7 @@ def main():
         for it in mode_items:
             h = hitems.setdefault(it['name'], {'name': it['name'], 'sec': it['sec'], 'cnt': {}})
             h['cnt'].update({k: v for k, v in meta(it).items() if (k in SPLIT_PAGES) == split})
-    home = dict(common, kind='home', allq=allq, papers=papers, items=list(hitems.values()))
+    home = dict(common, kind='home', allq=allq, papers=papers, items=list(hitems.values()), trends=read_trends(hitems))
     write(out, 'index.html', TITLE, home)
     report = []
     for sid, sname, folder in SUBJECTS:

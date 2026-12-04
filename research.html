@@ -98,6 +98,19 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:22px 0 4px}
 .stats{display:flex;gap:28px;flex-wrap:wrap;margin:20px 0}
 .stats div{font-size:13px;color:var(--muted)}
 .stats b{display:block;font-size:26px;color:var(--ink);font-variant-numeric:tabular-nums}
+.trend-note{font-size:13px;color:var(--muted);margin:-6px 0 12px}
+.ttabs{margin:4px 0 14px}
+.tslides{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;transition:height .2s}
+.tslides::-webkit-scrollbar{display:none}
+.tslide{flex:0 0 100%;min-width:0;scroll-snap-align:start}
+.trend-empty{border:1px dashed var(--line);border-radius:10px;padding:28px 16px;color:var(--muted);font-size:14px;text-align:center}
+.trends{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;padding:1px}
+.trend{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:12px 16px}
+.trend h3{margin:0 0 6px;font-size:16px;line-height:1.45}
+.trend p{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.trend .links{display:flex;flex-wrap:wrap;gap:6px}
+.trend .links a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:1px 10px;font-size:13px;text-decoration:none}
+.trend .links a:hover{text-decoration:underline}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
 .card h3{margin:0 0 4px;font-size:17px}
@@ -227,6 +240,24 @@ const legendTags = SRCP.map(([k,v])=>`<span class="src ${k}">${v}</span>`).join(
 const legend = '<p class="intro">出處標籤顏色：</p><div class="legend">' + legendTags + '</div>';   // 主頁
 const building = () => `建置中，尚無試卷（最後更新日：${D.updated}）`;
 
+/* ---------- 社會趨勢 (home page; static cards from SW/claude/trend-index.md, user 2026-12-04 14:25) ---------- */
+function trendsHTML(){
+  const T = D.trends; if (!T || !T.groups.length) return '';
+  const card = c => `<div class="trend"><h3>${esc(c.title)}</h3>${c.desc ? `<p>${esc(c.desc)}</p>` : ''}`
+    + (c.links.length ? '<div class="links">' + c.links.map(([n, s]) => `<a href="${pageLink(s, n)}">${nm(n)}</a>`).join('') + '</div>' : '') + '</div>';
+  const G = T.groups;
+  let h = `<h2>社會趨勢</h2><p class="trend-note">依歷年試題、政策文件與新聞整理，供準備申論題參考${T.updated ? `（更新日：${T.updated}）` : ''}</p>`;
+  if (G.length > 1) h += '<div class="tabs ttabs">' + G.map((g, i) => `<button class="${i ? '' : 'on'}" onclick="trendGo(${i})">${esc(g.label)}</button>`).join('') + '</div>';
+  h += '<div class="tslides" onscroll="trendSync(this)">' + G.map(g => '<section class="tslide">'
+    + (g.cards.length ? '<div class="trends">' + g.cards.map(card).join('') + '</div>' : '<div class="trend-empty">建置中，資料蒐集後更新</div>') + '</section>').join('') + '</div>';
+  return h;
+}
+function trendGo(i){ const el = document.querySelector('.tslides'); if (el) el.scrollTo({left: i * el.clientWidth, behavior: 'smooth'}); }
+function trendSync(el){   // swipe or tab: mark the tab and fit the height to the slide in view
+  const i = Math.round(el.scrollLeft / el.clientWidth), sl = el.children[i];
+  document.querySelectorAll('.ttabs button').forEach((b, k) => b.classList.toggle('on', k === i));
+  if (sl) el.style.height = sl.offsetHeight + 'px';
+}
 /* ---------- overview page ---------- */
 function home(){
   const Q = D.allq.filter(a=>keep({y:a[1], t:a[2]}));
@@ -245,7 +276,7 @@ function home(){
   <li><b>歸類方式</b>：題目經關鍵詞比對與人工審核後歸類；一題涉及多個概念時，會同時收在各概念下，主頁統計每題只算一次。測驗題目前尚未附答案，暫依題幹歸類，答案上線後會再補齊。</li>
   </ul>
   <p>本站持續更新中。如果對你的準備有幫助，歡迎分享給一起考試的朋友。</p>
-  </div>
+  </div>${trendsHTML()}
   <hr class="sep">
   <div class="filter">${filterHTML()}</div>
   <div class="stats"><div><b>${fmt(P.length)}</b>份試卷</div><div><b>${fmt(E)}</b>申論題</div><div><b>${fmt(M)}</b>測驗題</div></div>
@@ -385,7 +416,7 @@ document.addEventListener('click', e => {
   const c = e.target.closest('#list .cat');
   if (c){ const k=c.dataset.cat; openCats.has(k)?openCats.delete(k):openCats.add(k); c.classList.toggle('open'); return; }
   if (e.target.closest('#list a')) nav.classList.remove('open');
-  const t = e.target.closest('.tabs button'); if (t){ go({tab:t.dataset.tab, p:1}); return; }
+  const t = e.target.closest('.tabs:not(.ttabs) button');   // .ttabs = 社會趨勢 slides (own onclick) if (t){ go({tab:t.dataset.tab, p:1}); return; }
   const p = e.target.closest('.pager button'); if (p && !p.disabled) go({tab:'mc', p:+p.dataset.p});
 });
 $('menuBtn').addEventListener('click', () => nav.classList.toggle('open'));
