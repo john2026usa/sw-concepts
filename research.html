@@ -125,6 +125,7 @@ table.years th{white-space:nowrap}
 table.years tr:last-child td{border-bottom:0}
 .tscroll{overflow-x:auto}
 .legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.legend.top{margin:2px 0 18px}   /* subject pages: tags right under the title, no label (user 2026-12-04 11:59) */
 .foot{margin-top:36px;font-size:13px;color:var(--muted)}
 body.nonav nav{display:none}
 body.nonav #menuBtn{display:none!important}
@@ -221,7 +222,8 @@ function filtLabel(){
   if (S.y.size) h += `<span class="chip" style="background:var(--tag);color:var(--muted)">${[...S.y].sort((a,b)=>b-a).join('、')} 年</span>`;
   return h;
 }
-const legend = '<p class="intro">出處標籤顏色：</p><div class="legend">' + SRCP.map(([k,v])=>`<span class="src ${k}">${v}</span>`).join('') + '</div>';
+const legendTags = SRCP.map(([k,v])=>`<span class="src ${k}">${v}</span>`).join('');
+const legend = '<p class="intro">出處標籤顏色：</p><div class="legend">' + legendTags + '</div>';   // 主頁
 const building = () => `建置中，尚無試卷（最後更新日：${D.updated}）`;
 
 /* ---------- overview page ---------- */
@@ -309,18 +311,21 @@ function pager(page, pages, total){
   const a=(page-1)*PER_PAGE+1, b=Math.min(page*PER_PAGE,total);
   return h + `<div class="info">第 ${fmt(a)}–${fmt(b)} 題，共 ${fmt(total)} 題</div></div>`;
 }
-// 本科熱門考點: top items of this subject by year, under the side filters (user 2026-12-02 22:38).
+// 近5年考試趨勢 (formerly 本科熱門考點; user 2026-12-04 11:59): top items of this subject in the latest 5 years
+// (all years while there are fewer than 5), under the side filters (user 2026-12-02 22:38). 合計 = the years shown.
 // 社福政策 = policy + law, so it lists 主題/概念 and 法規 separately (half each).
 function hotTable(){
-  const years = S.y.size ? D.years.filter(y=>S.y.has(y)) : D.years;
+  const recent = [...D.years].sort((a,b)=>b-a).slice(0, 5);
+  const years = S.y.size ? recent.filter(y=>S.y.has(y)) : recent;
   const rowsOf = (secs, n) => D.items.filter(it=>secs.includes(it.sec) && it.cat!=='未分類').map(it=>{   // 未分類 is not a 考點
       const xs = it.essays.concat(it.mcs).filter(keep);
-      return {it, per: years.map(y=>xs.filter(x=>x.y===y).length), tot: xs.length}; })
+      const per = years.map(y=>xs.filter(x=>x.y===y).length);
+      return {it, per, tot: per.reduce((a,b)=>a+b, 0)}; })
     .filter(r=>r.tot).sort((a,b)=>b.tot-a.tot || a.it.name.localeCompare(b.it.name)).slice(0, n);
   const groups = D.cur==='policy' ? [['主題與概念', rowsOf(['主題','概念'], 4)], ['法規', rowsOf(['法規'], 4)]]
                                   : [['', rowsOf(['主題','概念','法規'], 8)]];
   if (!groups.some(g=>g[1].length)) return '';
-  let h = `<h2>本科熱門考點</h2><div class="tscroll"><table class="years"><thead><tr><th>${D.items.some(n=>n.sec==='法規')?'主題／概念／法規':'主題／概念'}</th>${years.map(y=>`<th>${y}年</th>`).join('')}<th>合計</th></tr></thead><tbody>`;
+  let h = `<h2>近5年考試趨勢</h2><div class="tscroll"><table class="years"><thead><tr><th>${D.items.some(n=>n.sec==='法規')?'主題／概念／法規':'主題／概念'}</th>${years.map(y=>`<th>${y}年</th>`).join('')}<th>合計</th></tr></thead><tbody>`;
   for (const [label, rows] of groups){
     if (!rows.length) continue;
     if (label) h += `<tr class="grp"><td colspan="${years.length+2}">${label}</td></tr>`;
@@ -333,10 +338,10 @@ function subjectHome(){
   const Q = D.allq.filter(a=>keep({y:a[1], t:a[2]})), E = Q.filter(a=>a[3]).length;
   const nL = D.items.some(n=>n.sec==='法規');
   content.innerHTML = `<div class="title">${esc(D.name)}${filtLabel()}</div>
+  <div class="legend top">${legendTags}</div>
   <p class="intro">在左側選單點選${nL?'主題、概念或法規':'主題或概念'}（${nL?'概念與法規':'概念'}需先展開類別），即可檢視本科歷屆試題中的相關申論題與測驗題，依年份由新到舊排列。選單下方可依題目來源與年份篩選，切換頁面時篩選條件會保留。</p>
   <div class="stats"><div><b>${fmt(E)}</b>申論題</div><div><b>${fmt(Q.length-E)}</b>測驗題</div></div>
-  ${hotTable()}
-  ${legend}<p class="foot">本頁只列本科試卷的題目；同一概念在其他科目的題目，請看概念頁上的「其他科目也考」。</p>`;
+  ${hotTable()}`;
   document.title = D.name + '｜' + D.title;
 }
 function also(n){

@@ -30,6 +30,10 @@ try:
     from extras import PAGE_OVERRIDE   # single questions shown on another subject page (classification lives in the SW vault)
 except ImportError:
     PAGE_OVERRIDE = {}
+try:
+    from new_concepts import RESIDUAL_OF   # method overview note -> its sub-notes (SW vault)
+except ImportError:
+    RESIDUAL_OF = {}
 
 NOTES = os.path.join(SW, 'output', '概念筆記')
 LAWS = os.path.join(SW, 'output', '福利法規')
@@ -47,17 +51,28 @@ SUBJECTS = [
 ]
 # group order in the menu (user 2026-12-02 17:38); add new 類別 here
 # 類別 renamed and 主題 (formerly 國家政策) moved to its own menu section above 概念 (user 2026-12-02 22:13)
-CAT_ORDER = ['主題', '發展史', '政策理論', '福利輸送', '給付與財源', '社會安全制度', '社會救助與脫貧', '社會學理論', '心理學理論', '社會工作理論', '社會工作方法', '價值與倫理', '生命週期發展', '領域', '未分類']   # default order; 類別 renamed 2026-12-04 (理論與觀點 → 社會工作理論, 人類與社會發展理論 → 心理學理論, new 社會學理論; 其他 → automatic 未分類) (user 01:20, 01:27)
+CAT_ORDER = ['主題', '發展史', '政策理論', '福利輸送', '給付與財源', '社會安全制度', '社會救助與脫貧', '社會學理論', '心理學理論', '社會工作理論', '社會工作方法', '個案工作', '團體工作', '社區工作', '家庭社會工作', '價值與倫理', '生命週期發展', '領域', '未分類']   # default order; 類別 renamed 2026-12-04 (理論與觀點 → 社會工作理論, 人類與社會發展理論 → 心理學理論, new 社會學理論; 其他 → automatic 未分類) (user 01:20, 01:27)
 # per-page concept order (user 2026-12-04 01:20, 01:27); 類別 not listed follow in CAT_ORDER order; 未分類 always last
 PAGE_CAT_ORDER = {
-    'practice': ['主題', '發展史', '社會工作理論', '社會學理論', '社會工作方法', '價值與倫理', '領域'],
+    'practice': ['主題', '發展史', '社會工作理論', '社會學理論', '個案工作', '團體工作', '社區工作', '家庭社會工作', '價值與倫理', '領域'],   # 家庭社會工作 after the methods (user 2026-12-04 12:06)   # three methods as groups (user 2026-12-04 11:46)
     'policy':   ['主題', '發展史', '政策理論', '福利輸送', '給付與財源', '社會安全制度', '社會救助與脫貧', '價值與倫理', '領域'],   # 給付與財源 added 2026-12-04 (user 02:28); 社會安全制度 (user 02:34); 社會救助與脫貧 (user 02:42)
-    'sw':       ['主題', '發展史', '社會學理論', '心理學理論', '社會工作理論', '社會工作方法', '價值與倫理', '領域'],
-    'hbse':     ['主題', '社會學理論', '心理學理論', '社會工作理論', '生命週期發展'],
+    'sw':       ['主題', '發展史', '社會學理論', '心理學理論', '社會工作理論', '個案工作', '團體工作', '社區工作', '家庭社會工作', '價值與倫理', '領域'],
+    'hbse':     ['主題', '社會學理論', '心理學理論', '社會工作理論', '生命週期發展', '家庭社會工作'],
 }
 UNCLASSIFIED = '未分類'   # every question of a page that is in no concept or law note (user 2026-12-04 01:20)
 THEME_ORDER = ['社會安全網', '長照十年計畫']   # 主題: fixed order, shown on every page even at 0 (user 2026-12-03 23:19)
 FIXED_ORDER = THEME_ORDER + ['嬰幼兒期', '兒童期', '青少年期', '成年期', '老年期']   # items listed in this order inside their group, not by count; 生命週期發展 by age (user 2026-12-04 02:09)
+# Three social-work methods (user 2026-12-04 11:46). Obsidian keeps fine notes (團體工作 and 社區工作 are overview notes, their
+# sub-notes in RESIDUAL_OF). SPLIT_PAGES show each method as its own group (overview note shown as ○○總論, first in the group);
+# other pages show one group 社會工作方法 with one merged item per method (overview ∪ sub-notes, no duplicates).
+# So 團體工作 (merged page) and 團體工作總論 (split page) have different counts on purpose.
+METHOD_CAT = '社會工作方法'
+METHOD_GROUPS = {'個案工作': ['個案工作', '個案管理'], **{p: [p] + k for p, k in RESIDUAL_OF.items()}}
+SPLIT_PAGES = {'practice', 'sw'}   # 社工實務與直接服務, 社會工作概論: most method questions (2026-12-04: about 150 each)
+OVERVIEW = '總論'
+FIXED_ORDER += ['個案工作'] + [p + OVERVIEW for p in RESIDUAL_OF]   # overview first inside its group
+# short names on the site; Obsidian keeps the full note name, shown on the site as an alias (user 2026-12-04 12:06)
+SITE_NAME = {'婦女與家庭暴力社會工作': '婦女社會工作', '精神醫療與物質濫用社會工作': '心理衛生社會工作'}
 NO_LAW_PAGES = {'practice'}   # no 法規 groups on these pages; their questions are classified by practice concepts (user 2026-12-03 23:11)
 NO_SRC = {sid: ['pub'] for sid in ('sw', 'hbse', 'research')}   # 題目來源 buttons hidden per page: 公職社工師 does not test these subjects (user 2026-12-04 00:19)
 LAW_GROUPS = ['國際公約', '國內法律']
@@ -119,6 +134,32 @@ def parse_note(path, folder_of, sec, group=None):
         essays, mcs = parse_qs(*split_body(body), folder_of)
     return {'name': name, 'cat': cat, 'sec': sec, 'aliases': aliases, 'essays': essays, 'mcs': mcs}
 
+def method_views(items):
+    """-> (items for SPLIT_PAGES, items for the other pages), see METHOD_GROUPS."""
+    member = {m: g for g, ms in METHOD_GROUPS.items() for m in ms}
+    split, merge = [], []
+    for it in items:
+        g = member.get(it['name']) if it['sec'] == '概念' else None
+        if not g:
+            split.append(it); merge.append(it); continue
+        split.append(dict(it, cat=g, name=it['name'] + (OVERVIEW if it['name'] in RESIDUAL_OF else '')))
+    for g, ms in METHOD_GROUPS.items():
+        mem = [it for it in items if it['sec'] == '概念' and it['name'] in ms]
+        if not mem: continue
+        E, M, seen = [], [], set()
+        for it in mem:
+            for x in it['essays'] + it['mcs']:
+                k = (x['src'], 'opts' in x)
+                if k in seen: continue
+                seen.add(k); (M if 'opts' in x else E).append(x)
+        E.sort(key=lambda x: -x['y']); M.sort(key=lambda x: -x['y'])
+        al = []
+        for it in mem:
+            for a in ([it['name']] if it['name'] != g else []) + it['aliases']:
+                if a not in al: al.append(a)
+        merge.append({'name': g, 'cat': METHOD_CAT, 'sec': '概念', 'aliases': al, 'essays': E, 'mcs': M})
+    return split, merge
+
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else REPO
     if out.endswith('.html'): out = os.path.dirname(out)
@@ -140,6 +181,9 @@ def main():
             byid.setdefault(qsid, []).append(q)
     folder_of = lambda src: tag2id.get('【' + src + '】', '')
     items = [parse_note(p, folder_of, '概念') for p in glob.glob(os.path.join(NOTES, '*.md'))]
+    for it in items:   # SITE_NAME: short display name, full name kept as the first alias
+        if it['name'] in SITE_NAME:
+            it['aliases'] = [it['name']] + it['aliases']; it['name'] = SITE_NAME[it['name']]
     for it in items:   # 主題 notes form their own menu section, listed without a group
         if it['cat'] == '主題': it['sec'] = '主題'
     for g in LAW_GROUPS:
@@ -158,16 +202,23 @@ def main():
         return o
     common = {'title': TITLE, 'beta': BETA, 'subjects': subjects, 'years': years, 'updated': updated}
     # overview
-    home = dict(common, kind='home', allq=allq, papers=papers,
-                items=[{'name': it['name'], 'sec': it['sec'], 'cnt': meta(it)} for it in items])
+    split_items, merge_items = method_views(items)
+    method_names = {it['name'] for it in split_items + merge_items if it['cat'] in METHOD_GROUPS or it['cat'] == METHOD_CAT}
+    same_mode = lambda a, b: (a in SPLIT_PAGES) == (b in SPLIT_PAGES)
+    hitems = {}   # overview: each name counts only on the pages where that name is shown
+    for mode_items, split in ((split_items, True), (merge_items, False)):
+        for it in mode_items:
+            h = hitems.setdefault(it['name'], {'name': it['name'], 'sec': it['sec'], 'cnt': {}})
+            h['cnt'].update({k: v for k, v in meta(it).items() if (k in SPLIT_PAGES) == split})
+    home = dict(common, kind='home', allq=allq, papers=papers, items=list(hitems.values()))
     write(out, 'index.html', TITLE, home)
     report = []
     for sid, sname, folder in SUBJECTS:
         page_items = []
-        for it in items:
+        for it in (split_items if sid in SPLIT_PAGES else merge_items):
             E = [x for x in it['essays'] if x['s'] == sid]; M = [x for x in it['mcs'] if x['s'] == sid]
             if not E and not M and it['cat'] != '主題': continue   # 主題 items always listed
-            other = {k: v for k, v in meta(it).items() if k != sid and k}
+            other = {k: v for k, v in meta(it).items() if k != sid and k and (it['name'] not in method_names or same_mode(k, sid))}   # method items link only to pages with the same name
             page_items.append({'name': it['name'], 'cat': it['cat'], 'label': CAT_LABEL.get((sid, it['cat']), it['cat']),
                                'sec': it['sec'], 'aliases': it['aliases'], 'other': other,
                                'essays': [{k: x[k] for k in ('q', 'src', 't', 'y')} for x in E],
