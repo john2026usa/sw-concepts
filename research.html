@@ -125,7 +125,6 @@ table.years th{white-space:nowrap}
 table.years tr:last-child td{border-bottom:0}
 .tscroll{overflow-x:auto}
 .legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-.legend.top{margin:2px 0 18px}   /* subject pages: tags right under the title, no label (user 2026-12-04 11:59) */
 .foot{margin-top:36px;font-size:13px;color:var(--muted)}
 body.nonav nav{display:none}
 body.nonav #menuBtn{display:none!important}
@@ -338,7 +337,6 @@ function subjectHome(){
   const Q = D.allq.filter(a=>keep({y:a[1], t:a[2]})), E = Q.filter(a=>a[3]).length;
   const nL = D.items.some(n=>n.sec==='法規');
   content.innerHTML = `<div class="title">${esc(D.name)}${filtLabel()}</div>
-  <div class="legend top">${legendTags}</div>
   <p class="intro">在左側選單點選${nL?'主題、概念或法規':'主題或概念'}（${nL?'概念與法規':'概念'}需先展開類別），即可檢視本科歷屆試題中的相關申論題與測驗題，依年份由新到舊排列。選單下方可依題目來源與年份篩選，切換頁面時篩選條件會保留。</p>
   <div class="stats"><div><b>${fmt(E)}</b>申論題</div><div><b>${fmt(Q.length-E)}</b>測驗題</div></div>
   ${hotTable()}`;
