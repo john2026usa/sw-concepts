@@ -39,14 +39,14 @@ SUBJECTS = [
     ('sw',       '社會工作概論',         '社會工作'),
     ('hbse',     '人類行為與社會環境',   '人類行為與社會環境'),
     ('research', '研究方法',             '社會工作研究方法'),
-    ('admin',    '社會工作管理',         None),
+    # ('admin', '社會工作管理') removed: no longer an exam subject from 2026 (115年) (user 2026-12-04 00:52)
 ]
 # group order in the menu (user 2026-12-02 17:38); add new 類別 here
 # 類別 renamed and 主題 (formerly 國家政策) moved to its own menu section above 概念 (user 2026-12-02 22:13)
 CAT_ORDER = ['主題', '發展史', '理論與觀點', '社會工作方法', '價值與倫理', '領域', '政策理論', '人類與社會發展理論', '其他']   # 主題 is its own menu section; concept order: basics → methods → fields → other subjects (user 2026-12-04 00:14); 其他 last (user 2026-12-03 22:32)
 THEME_ORDER = ['社會安全網', '長照十年計畫']   # 主題: fixed order, shown on every page even at 0 (user 2026-12-03 23:19)
 NO_LAW_PAGES = {'practice'}   # no 法規 groups on these pages; their questions are classified by practice concepts (user 2026-12-03 23:11)
-NO_SRC = {sid: ['pub'] for sid in ('sw', 'hbse', 'research', 'admin')}   # 題目來源 buttons hidden per page: 公職社工師 does not test these subjects (user 2026-12-04 00:19)
+NO_SRC = {sid: ['pub'] for sid in ('sw', 'hbse', 'research')}   # 題目來源 buttons hidden per page: 公職社工師 does not test these subjects (user 2026-12-04 00:19)
 LAW_GROUPS = ['國際公約', '國內法律']
 CAT_LABEL = {}   # (page id, 類別) -> group name shown on that page; empty = show 類別 as is
 TOP_N = 8   # items per list on the overview cards and in the overview table (user 2026-12-02 22:13)
