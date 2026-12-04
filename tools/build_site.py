@@ -1,0 +1,185 @@
+"""Build the review website (multi-page, self-contained HTML files) from the SW vault.
+Usage (from the sw-review folder):
+    python3 tools/build_site.py                 # writes the pages into this repo
+    python3 tools/build_site.py --sw <SW vault> # if the vault is not at the default path
+Reads output/概念筆記, output/福利法規/<國際公約|國內法律> and references/exam-papers in the SW vault,
+and the exam-paper parser concept.py in <SW>/claude/scripts.
+Writes index.html (overview) and one page per subject (SUBJECTS below). Data is embedded; no other files.
+Design lives in site_template.html (same folder); never edit the generated HTML by hand.
+Moved here from SW/claude/scripts on 2026-12-04 so that site-only changes touch this repo only (user 00:28).
+Site memo and change log: Obsidian/Site (memo-review-site.md, log-site.md).
+"""
+import os, re, sys, glob, json, html, datetime
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)   # sw-review repo root: the pages are written here
+def find_sw():
+    if '--sw' in sys.argv:
+        i = sys.argv.index('--sw'); p = sys.argv[i + 1]; del sys.argv[i:i + 2]
+        return os.path.expanduser(p)
+    for p in (os.environ.get('SW_VAULT', ''),
+              '~/Library/CloudStorage/OneDrive-montgomerycollege.edu/Obsidian/SW',   # user's Mac
+              '~/mnt/SW'):                                                          # Claude's shell on the Mac
+        if p and os.path.isdir(os.path.join(os.path.expanduser(p), 'claude', 'scripts')):
+            return os.path.expanduser(p)
+    sys.exit('SW vault not found; pass --sw <path to Obsidian/SW>')
+SW = find_sw()
+sys.path.insert(0, os.path.join(SW, 'claude', 'scripts'))
+from concept import ROOT, parse, tag
+
+NOTES = os.path.join(SW, 'output', '概念筆記')
+LAWS = os.path.join(SW, 'output', '福利法規')
+TITLE = '歷年試題彙總'   # renamed by user 2026-12-02 23:53; header shows a beta badge (BETA)
+BETA = True
+# (page id, page name, exam-paper folder or None)
+# The order here is the order of the subject bar, the overview cards and the year table.
+SUBJECTS = [
+    ('practice', '社工實務與直接服務',   '社工直接服務與實務'),
+    ('policy',   '社福政策及法規',       '政策及法規'),
+    ('sw',       '社會工作概論',         '社會工作'),
+    ('hbse',     '人類行為與社會環境',   '人類行為與社會環境'),
+    ('research', '研究方法',             '社會工作研究方法'),
+    ('admin',    '社會工作管理',         None),
+]
+# group order in the menu (user 2026-12-02 17:38); add new 類別 here
+# 類別 renamed and 主題 (formerly 國家政策) moved to its own menu section above 概念 (user 2026-12-02 22:13)
+CAT_ORDER = ['主題', '發展史', '理論與觀點', '社會工作方法', '價值與倫理', '領域', '政策理論', '人類與社會發展理論', '其他']   # 主題 is its own menu section; concept order: basics → methods → fields → other subjects (user 2026-12-04 00:14); 其他 last (user 2026-12-03 22:32)
+THEME_ORDER = ['社會安全網', '長照十年計畫']   # 主題: fixed order, shown on every page even at 0 (user 2026-12-03 23:19)
+NO_LAW_PAGES = {'practice'}   # no 法規 groups on these pages; their questions are classified by practice concepts (user 2026-12-03 23:11)
+NO_SRC = {sid: ['pub'] for sid in ('sw', 'hbse', 'research', 'admin')}   # 題目來源 buttons hidden per page: 公職社工師 does not test these subjects (user 2026-12-04 00:19)
+LAW_GROUPS = ['國際公約', '國內法律']
+CAT_LABEL = {}   # (page id, 類別) -> group name shown on that page; empty = show 類別 as is
+TOP_N = 8   # items per list on the overview cards and in the overview table (user 2026-12-02 22:13)
+
+def src_type(src):
+    if '社工師第' in src: return 'sw'
+    if '公職社工' in src: return 'pub'
+    if '社會行政' in src: return 'adm'   # 社會行政 類科 (user 2026-12-02 22:13)
+    return 'other'
+
+def src_year(src):
+    m = re.match(r'(\d{3})', src)
+    return int(m.group(1)) if m else 0
+
+def split_source(text):
+    m = re.search(r'【([^】]*)】\s*$', text)
+    return (text, '') if not m else (text[:m.start()].rstrip(), m.group(1))
+
+def blocks(part):
+    return [b.strip() for b in re.split(r'\n(?=\*\*\d+\.\*\* )', '\n' + part) if b.strip().startswith('**')]
+
+def parse_qs(essay_part, mc_part, folder_of):
+    essays, mcs = [], []
+    for b in blocks(essay_part):
+        stem, src = split_source(re.sub(r'^\*\*\d+\.\*\*\s*', '', b).rstrip())
+        essays.append({'q': stem, 'src': src, 't': src_type(src), 'y': src_year(src), 's': folder_of(src)})
+    for b in blocks(mc_part):
+        lines = re.sub(r'^\*\*\d+\.\*\*\s*', '', b).split('\n')
+        oi = next((i for i, l in enumerate(lines) if re.match(r'^A\. ', l)), len(lines))
+        stem, src = split_source('\n'.join(lines[:oi]).rstrip())
+        opts = [l for l in lines[oi:] if re.match(r'^[A-D]\. ', l)]
+        mcs.append({'q': stem, 'src': src, 't': src_type(src), 'y': src_year(src), 's': folder_of(src), 'opts': opts})
+    return essays, mcs
+
+def split_body(body):
+    """'### 申論題 … --- ### 測驗題 …' -> (essay part, mc part)"""
+    e, m = body.split('### 測驗題', 1)
+    return e.split('### 申論題', 1)[1].rsplit('\n---', 1)[0], m
+
+def parse_note(path, folder_of, sec, group=None):
+    raw = open(path, encoding='utf-8').read()
+    _, fm, body = raw.split('---\n', 2)
+    aliases = re.findall(r'(?m)^  - (.+)$', fm)
+    cat = group or re.search(r'(?m)^類別:\s*(.*)$', fm).group(1).strip()
+    name = os.path.basename(path)[:-3]
+    if re.search(r'(?m)^## ', body):          # 冷門法規.md: one ## section per law -> one item, no duplicates
+        essays, mcs, seen = [], [], set()
+        for part in re.split(r'(?m)^## .*$', body)[1:]:
+            e, m = parse_qs(*split_body(part), folder_of)
+            for x in e + m:
+                k = (x['src'], 'opts' in x)
+                if k in seen: continue
+                seen.add(k); (mcs if 'opts' in x else essays).append(x)
+        key = lambda x: (-x['y'],)
+        essays.sort(key=key); mcs.sort(key=key)
+    else:
+        essays, mcs = parse_qs(*split_body(body), folder_of)
+    return {'name': name, 'cat': cat, 'sec': sec, 'aliases': aliases, 'essays': essays, 'mcs': mcs}
+
+def main():
+    out = sys.argv[1] if len(sys.argv) > 1 else REPO
+    if out.endswith('.html'): out = os.path.dirname(out)
+    os.makedirs(out, exist_ok=True)
+    folder2id = {f: i for i, _, f in SUBJECTS if f}
+    # every question in every paper: tag -> page id
+    tag2id, allq, papers = {}, [], []
+    for f in sorted(glob.glob(ROOT + '/*/*.md')):
+        sid = folder2id.get(os.path.basename(os.path.dirname(f)))
+        if not sid: continue
+        qs = parse(f)
+        if qs:
+            papers.append([sid, qs[0]['y'], src_type(qs[0]['cls'])])
+        for q in qs:
+            tag2id[tag(q)] = sid
+            src = tag(q)[1:-1]
+            allq.append([sid, q['y'], src_type(src), 1 if q['sec'] == 'e' else 0])
+    folder_of = lambda src: tag2id.get('【' + src + '】', '')
+    items = [parse_note(p, folder_of, '概念') for p in glob.glob(os.path.join(NOTES, '*.md'))]
+    for it in items:   # 主題 notes form their own menu section, listed without a group
+        if it['cat'] == '主題': it['sec'] = '主題'
+    for g in LAW_GROUPS:
+        items += [parse_note(p, folder_of, '法規', g) for p in glob.glob(os.path.join(LAWS, g, '*.md'))]   # menu section 法規 (same length as 概念)
+    for it in items:   # drop law-note questions of NO_LAW_PAGES subjects (pages and overview counts)
+        if it['sec'] == '法規':
+            it['essays'] = [x for x in it['essays'] if x['s'] not in NO_LAW_PAGES]
+            it['mcs'] = [x for x in it['mcs'] if x['s'] not in NO_LAW_PAGES]
+    years = sorted({q[1] for q in allq}, reverse=True)
+    updated = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-5))).strftime('%d-%m-%Y')
+    subjects = [{'id': i, 'name': n, 'has': any(q[0] == i for q in allq)} for i, n, _ in SUBJECTS]
+    def meta(it):   # per subject: [[year, type], ...] for counting on other pages
+        o = {}
+        for x in it['essays'] + it['mcs']:
+            o.setdefault(x['s'], []).append([x['y'], x['t']])
+        return o
+    common = {'title': TITLE, 'beta': BETA, 'subjects': subjects, 'years': years, 'updated': updated}
+    # overview
+    home = dict(common, kind='home', allq=allq, papers=papers,
+                items=[{'name': it['name'], 'sec': it['sec'], 'cnt': meta(it)} for it in items])
+    write(out, 'index.html', TITLE, home)
+    report = []
+    for sid, sname, folder in SUBJECTS:
+        page_items = []
+        for it in items:
+            E = [x for x in it['essays'] if x['s'] == sid]; M = [x for x in it['mcs'] if x['s'] == sid]
+            if not E and not M and it['cat'] != '主題': continue   # 主題 items always listed
+            other = {k: v for k, v in meta(it).items() if k != sid and k}
+            page_items.append({'name': it['name'], 'cat': it['cat'], 'label': CAT_LABEL.get((sid, it['cat']), it['cat']),
+                               'sec': it['sec'], 'aliases': it['aliases'], 'other': other,
+                               'essays': [{k: x[k] for k in ('q', 'src', 't', 'y')} for x in E],
+                               'mcs': [{k: x[k] for k in ('q', 'src', 't', 'y', 'opts')} for x in M]})
+        order = CAT_ORDER + LAW_GROUPS
+        page_items.sort(key=lambda n: (order.index(n['cat']) if n['cat'] in order else 99,
+                                       THEME_ORDER.index(n['name']) if n['name'] in THEME_ORDER else 99,
+                                       -(len(n['essays']) + len(n['mcs'])), n['name']))
+        cats = [c for c in order if any(n['cat'] == c for n in page_items)] + \
+               sorted({n['cat'] for n in page_items} - set(order))
+        data = dict(common, kind='subject', cur=sid, name=sname, cats=cats, items=page_items, hide=NO_SRC.get(sid, []),
+                    allq=[q for q in allq if q[0] == sid])
+        write(out, sid + '.html', sname + '｜' + TITLE, data)
+        report.append(f'{sid}.html: {len(page_items)} items, {sum(len(n["essays"]) for n in page_items)} essay + '
+                      f'{sum(len(n["mcs"]) for n in page_items)} MC entries')
+    print(f'index.html: {len(allq)} questions, {len(papers)} papers, {len(items)} items; updated {updated}')
+    print('\n'.join(report))
+
+def write(out, name, title, data):
+    js = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    page = TEMPLATE.replace('__PAGETITLE__', html.escape(title)).replace('__DATA__', js)
+    open(os.path.join(out, name), 'w', encoding='utf-8').write(page)
+
+# Page design (HTML, CSS, JS) lives in site_template.html next to this script.
+# For UI changes, edit that file only; this script fills in __PAGETITLE__, __DATA__, __TOPN__, __HALF__.
+TEMPLATE = open(os.path.join(HERE, 'site_template.html'),
+                encoding='utf-8').read().replace('__TOPN__', str(TOP_N)).replace('__HALF__', str(TOP_N // 2))
+
+if __name__ == '__main__':
+    main()
