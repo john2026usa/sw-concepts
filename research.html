@@ -205,7 +205,8 @@ const uniqueCount = items => new Set(items.flatMap(n => n.essays.filter(keep).ma
 function header(){
   $('siteTitle').innerHTML = esc(D.title) + (D.beta ? '<span class="beta">beta</span>' : '');
   $('homeLink').setAttribute('href', pageLink('', ''));
-  $('subjects').innerHTML = D.subjects.map(s =>
+  $('subjects').innerHTML = `<a href="${pageLink('','')}" class="${HOME ? 'on' : ''}">主頁</a>` +   // 主頁 tab before the subjects (user 2026-12-04 00:41, 00:45)
+    D.subjects.map(s =>
     `<a href="${pageLink(s.id,'')}" class="${!HOME && s.id===D.cur ? 'on' : ''}${s.has ? '' : ' empty'}">${esc(s.name)}</a>`).join('');
   const on = $('subjects').querySelector('a.on'); if (on && on.scrollIntoView) on.scrollIntoView({block:'nearest', inline:'nearest'});
 }
@@ -229,14 +230,18 @@ function home(){
   const P = D.papers.filter(a=>keep({y:a[1], t:a[2]}));
   const E = Q.filter(a=>a[3]).length, M = Q.length - E;
   let h = `<div class="home"><div class="about">
-  <h3>關於本網</h3>
-  <p>本站整理了社工及社會行政類科的歷年試題。考題以主題、概念與法規為單位歸納。並列呈現相似考點在不同考試及年度的命題方式，同時顯示熱門題目的出現頻率，便於考生比較、判斷與安排準備時間。</p>
-  <h3>收錄說明</h3>
+  <h3>關於本站</h3>
+  <p>「歷年試題彙總」彙整社工師、公職社工師與社會行政類科的歷屆試題，目前收錄 ${Math.min(...D.years)}–${Math.max(...D.years)} 年的試卷。</p>
+  <p>題目依主題、概念與法規歸類：同一個考點在不同考試、不同年度怎麼考，一頁就能看完。各科也列出熱門考點與逐年題數，幫助你判斷哪裡值得多花時間。</p>
+  <h3>如何使用</h3>
   <ul>
-  <li><b>歸類方式</b>：題目先依關鍵詞比對，經人工審核後歸類。同一題可能涉及多個概念，會同時收錄在各相關概念下；首頁的題數統計每題只計一次。</li>
-  <li><b>測驗題選項</b>：目前尚未附答案，測驗題只依題幹歸類；概念只出現在選項中的題目暫不收錄，補上答案以後再依正確答案補回。</li>
-  <li>本站目前仍在建置初期，題目可能有缺失或分類錯誤。</li>
+  <li><b>選科目</b>：用上方分頁切換考科，或從下方「考試熱門重點」直接點進概念。</li>
+  <li><b>找考點</b>：在左側選單展開類別，點選概念或法規，申論題與測驗題依年份由新到舊排列。</li>
+  <li><b>篩選</b>：可依題目來源與年份篩選，切換頁面時條件會保留。</li>
+  <li><b>跨科比對</b>：概念頁上的「其他科目也考」，連到同一考點在其他科目的題目。</li>
+  <li><b>歸類方式</b>：題目經關鍵詞比對與人工審核後歸類；一題涉及多個概念時，會同時收在各概念下，主頁統計每題只算一次。測驗題目前尚未附答案，暫依題幹歸類，答案上線後會再補齊。</li>
   </ul>
+  <p>本站持續更新中。如果對你的準備有幫助，歡迎分享給一起考試的朋友。</p>
   </div>
   <hr class="sep">
   <div class="filter">${filterHTML()}</div>
