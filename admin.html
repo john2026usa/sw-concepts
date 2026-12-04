@@ -313,7 +313,7 @@ function hotTable(){
   const groups = D.cur==='policy' ? [['主題與概念', rowsOf(['主題','概念'], 4)], ['法規', rowsOf(['法規'], 4)]]
                                   : [['', rowsOf(['主題','概念','法規'], 8)]];
   if (!groups.some(g=>g[1].length)) return '';
-  let h = `<h2>本科熱門考點</h2><div class="tscroll"><table class="years"><thead><tr><th>主題／概念／法規</th>${years.map(y=>`<th>${y}年</th>`).join('')}<th>合計</th></tr></thead><tbody>`;
+  let h = `<h2>本科熱門考點</h2><div class="tscroll"><table class="years"><thead><tr><th>${D.items.some(n=>n.sec==='法規')?'主題／概念／法規':'主題／概念'}</th>${years.map(y=>`<th>${y}年</th>`).join('')}<th>合計</th></tr></thead><tbody>`;
   for (const [label, rows] of groups){
     if (!rows.length) continue;
     if (label) h += `<tr class="grp"><td colspan="${years.length+2}">${label}</td></tr>`;
@@ -326,7 +326,7 @@ function subjectHome(){
   const Q = D.allq.filter(a=>keep({y:a[1], t:a[2]})), E = Q.filter(a=>a[3]).length;
   const nL = D.items.some(n=>n.sec==='法規');
   content.innerHTML = `<div class="title">${esc(D.name)}${filtLabel()}</div>
-  <p class="intro">在左側選單點選${nL?'主題、概念或法規':'主題或概念'}（概念與法規需先展開類別），即可檢視本科歷屆試題中的相關申論題與測驗題，依年份由新到舊排列。選單下方可依題目來源與年份篩選，切換頁面時篩選條件會保留。</p>
+  <p class="intro">在左側選單點選${nL?'主題、概念或法規':'主題或概念'}（${nL?'概念與法規':'概念'}需先展開類別），即可檢視本科歷屆試題中的相關申論題與測驗題，依年份由新到舊排列。選單下方可依題目來源與年份篩選，切換頁面時篩選條件會保留。</p>
   <div class="stats"><div><b>${fmt(E)}</b>申論題</div><div><b>${fmt(Q.length-E)}</b>測驗題</div></div>
   ${hotTable()}
   ${legend}<p class="foot">本頁只列本科試卷的題目；同一概念在其他科目的題目，請看概念頁上的「其他科目也考」。</p>`;
