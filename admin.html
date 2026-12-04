@@ -155,7 +155,7 @@ body.nonav #menuBtn{display:none!important}
 <main id="main"><div class="wrap" id="content"></div></main>
 </div>
 <script>
-const D = {"title":"歷年試題彙總","beta":true,"subjects":[{"id":"practice","name":"社工實務與直接服務","has":true},{"id":"policy","name":"社福政策及法規","has":true},{"id":"sw","name":"社會工作概論","has":true},{"id":"hbse","name":"人類行為與社會環境","has":true},{"id":"research","name":"研究方法","has":false},{"id":"admin","name":"社會工作管理","has":false}],"years":[115,114,113,112],"updated":"04-12-2026","kind":"subject","cur":"admin","name":"社會工作管理","cats":["主題"],"items":[{"name":"社會安全網","cat":"主題","label":"主題","sec":"主題","aliases":["強化社會安全網計畫","社安網","強化社會安全網計畫第二期","社會安全網計畫2.0","社安網2.0"],"other":{"practice":[[115,"pub"],[115,"pub"],[114,"pub"],[114,"pub"],[114,"other"],[113,"pub"],[113,"pub"],[113,"other"],[113,"other"],[112,"pub"],[112,"pub"],[112,"pub"],[112,"adm"],[112,"other"]],"policy":[[115,"adm"],[114,"pub"],[114,"adm"],[114,"adm"],[114,"adm"],[114,"adm"],[113,"adm"],[112,"pub"],[112,"pub"],[112,"adm"],[112,"adm"],[112,"other"],[112,"adm"],[112,"adm"],[112,"adm"],[112,"adm"]],"sw":[[114,"sw"],[114,"adm"],[114,"adm"],[113,"sw"],[112,"adm"],[114,"sw"],[114,"sw"],[114,"adm"],[112,"sw"],[112,"adm"]]},"essays":[],"mcs":[]},{"name":"長照十年計畫","cat":"主題","label":"主題","sec":"主題","aliases":["長照政策","長照2.0","長照3.0","社區整體照顧服務體系","長照給付及支付","照顧管理中心"],"other":{"policy":[[115,"adm"],[115,"adm"],[115,"adm"],[114,"adm"],[114,"adm"],[114,"adm"],[114,"adm"],[114,"other"],[112,"adm"],[112,"adm"],[112,"other"],[115,"adm"],[114,"adm"],[114,"adm"],[113,"sw"],[113,"adm"],[112,"adm"],[112,"adm"]],"hbse":[[115,"other"],[114,"sw"]],"practice":[[115,"other"],[114,"pub"],[114,"other"]],"sw":[[114,"adm"],[114,"adm"],[114,"adm"],[114,"adm"],[114,"sw"],[113,"sw"],[113,"sw"]]},"essays":[],"mcs":[]}],"allq":[]};
+const D = {"title":"歷年試題彙總","beta":true,"subjects":[{"id":"practice","name":"社工實務與直接服務","has":true},{"id":"policy","name":"社福政策及法規","has":true},{"id":"sw","name":"社會工作概論","has":true},{"id":"hbse","name":"人類行為與社會環境","has":true},{"id":"research","name":"研究方法","has":false},{"id":"admin","name":"社會工作管理","has":false}],"years":[115,114,113,112],"updated":"04-12-2026","kind":"subject","cur":"admin","name":"社會工作管理","cats":["主題"],"items":[{"name":"社會安全網","cat":"主題","label":"主題","sec":"主題","aliases":["強化社會安全網計畫","社安網","強化社會安全網計畫第二期","社會安全網計畫2.0","社安網2.0"],"other":{"practice":[[115,"pub"],[115,"pub"],[114,"pub"],[114,"pub"],[114,"other"],[113,"pub"],[113,"pub"],[113,"other"],[113,"other"],[112,"pub"],[112,"pub"],[112,"pub"],[112,"adm"],[112,"other"]],"policy":[[115,"adm"],[114,"pub"],[114,"adm"],[114,"adm"],[114,"adm"],[114,"adm"],[113,"adm"],[112,"pub"],[112,"pub"],[112,"adm"],[112,"adm"],[112,"other"],[112,"adm"],[112,"adm"],[112,"adm"],[112,"adm"]],"sw":[[114,"sw"],[114,"adm"],[114,"adm"],[113,"sw"],[112,"adm"],[114,"sw"],[114,"sw"],[114,"adm"],[112,"sw"],[112,"adm"]]},"essays":[],"mcs":[]},{"name":"長照十年計畫","cat":"主題","label":"主題","sec":"主題","aliases":["長照政策","長照2.0","長照3.0","社區整體照顧服務體系","長照給付及支付","照顧管理中心"],"other":{"policy":[[115,"adm"],[115,"adm"],[115,"adm"],[114,"adm"],[114,"adm"],[114,"adm"],[114,"adm"],[114,"other"],[112,"adm"],[112,"adm"],[112,"other"],[115,"adm"],[114,"adm"],[114,"adm"],[113,"sw"],[113,"adm"],[112,"adm"],[112,"adm"]],"hbse":[[115,"other"],[114,"sw"]],"practice":[[115,"other"],[114,"pub"],[114,"other"]],"sw":[[114,"adm"],[114,"adm"],[114,"adm"],[114,"adm"],[114,"sw"],[113,"sw"],[113,"sw"]]},"essays":[],"mcs":[]}],"hide":["pub"],"allq":[]};
 const PER_PAGE = 12;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // display only: a space between Chinese and Latin letters in names and aliases (not in exam text, not next to digits; user 2026-12-02 22:38)
@@ -167,6 +167,8 @@ const fmt = n => Number(n).toLocaleString('en-US');   // 1234 -> 1,234
 const content=$('content'), nav=$('nav'), main=$('main'), list=$('list');
 const SRC = [['sw','社工師'],['pub','公職社工師'],['adm','社會行政'],['other','其他考試']];   // order of tags and buttons
 const SRCNAME = Object.fromEntries(SRC);
+const HIDE = new Set(D.hide||[]);   // sources this subject's exam classes never test (build_site.py NO_SRC)
+const SRCP = SRC.filter(([k])=>!HIDE.has(k));   // tags and buttons shown on this page
 let policyTab = '概念';   // overview: 社福政策 card shows 常考概念 or 常考法規
 const SUBJ = Object.fromEntries(D.subjects.map(s=>[s.id,s]));
 const HOME = D.kind==='home';
@@ -179,7 +181,7 @@ function readHash(){
   const qs = new URLSearchParams(i<0 ? '' : h.slice(i+1));
   const set = (k, ok) => new Set((qs.get(k)||'').split(',').filter(ok));
   S = {name: HOME ? '' : (i<0 ? h : h.slice(0,i)),
-       f: new Set([...set('f', x=>x in SRCNAME)].slice(0,1)),   // 題目來源 is single choice (user 2026-12-02 22:38)
+       f: new Set([...set('f', x=>x in SRCNAME && !HIDE.has(x))].slice(0,1)),   // 題目來源 is single choice (user 2026-12-02 22:38)
        y: new Set([...set('y', x=>/^\d+$/.test(x))].map(Number)),
        tab: qs.get('tab')==='mc' ? 'mc' : (qs.get('tab')==='e' ? 'e' : ''),
        p: Math.max(1, parseInt(qs.get('p'))||1)};
@@ -209,7 +211,7 @@ function header(){
 }
 function filterHTML(){
   return `<div class="group"><div class="label">題目來源</div><div class="btns" id="srcBtns">
-   <button data-f="all" class="${S.f.size?'':'on'}">全部</button>${SRC.map(([k,v])=>`<button data-f="${k}" class="${S.f.has(k)?'on':''}">${v}</button>`).join('')}</div></div>
+   <button data-f="all" class="${S.f.size?'':'on'}">全部</button>${SRCP.map(([k,v])=>`<button data-f="${k}" class="${S.f.has(k)?'on':''}">${v}</button>`).join('')}</div></div>
    <div class="group"><div class="label">年份</div><div class="btns" id="yearBtns"><button data-y="all" class="${S.y.size?'':'on'}">全部</button>`
    + D.years.map(y=>`<button data-y="${y}" class="${S.y.has(y)?'on':''}">${y}</button>`).join('') + '</div></div>';
 }
@@ -218,7 +220,7 @@ function filtLabel(){
   if (S.y.size) h += `<span class="chip" style="background:var(--tag);color:var(--muted)">${[...S.y].sort((a,b)=>b-a).join('、')} 年</span>`;
   return h;
 }
-const legend = '<p class="intro">出處標籤顏色：</p><div class="legend"><span class="src sw">社工師</span><span class="src pub">公職社工師</span><span class="src adm">社會行政</span><span class="src other">其他考試</span></div>';
+const legend = '<p class="intro">出處標籤顏色：</p><div class="legend">' + SRCP.map(([k,v])=>`<span class="src ${k}">${v}</span>`).join('') + '</div>';
 const building = () => `建置中，尚無試卷（最後更新日：${D.updated}）`;
 
 /* ---------- overview page ---------- */

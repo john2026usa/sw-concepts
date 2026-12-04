@@ -167,6 +167,8 @@ const fmt = n => Number(n).toLocaleString('en-US');   // 1234 -> 1,234
 const content=$('content'), nav=$('nav'), main=$('main'), list=$('list');
 const SRC = [['sw','社工師'],['pub','公職社工師'],['adm','社會行政'],['other','其他考試']];   // order of tags and buttons
 const SRCNAME = Object.fromEntries(SRC);
+const HIDE = new Set(D.hide||[]);   // sources this subject's exam classes never test (build_site.py NO_SRC)
+const SRCP = SRC.filter(([k])=>!HIDE.has(k));   // tags and buttons shown on this page
 let policyTab = '概念';   // overview: 社福政策 card shows 常考概念 or 常考法規
 const SUBJ = Object.fromEntries(D.subjects.map(s=>[s.id,s]));
 const HOME = D.kind==='home';
@@ -179,7 +181,7 @@ function readHash(){
   const qs = new URLSearchParams(i<0 ? '' : h.slice(i+1));
   const set = (k, ok) => new Set((qs.get(k)||'').split(',').filter(ok));
   S = {name: HOME ? '' : (i<0 ? h : h.slice(0,i)),
-       f: new Set([...set('f', x=>x in SRCNAME)].slice(0,1)),   // 題目來源 is single choice (user 2026-12-02 22:38)
+       f: new Set([...set('f', x=>x in SRCNAME && !HIDE.has(x))].slice(0,1)),   // 題目來源 is single choice (user 2026-12-02 22:38)
        y: new Set([...set('y', x=>/^\d+$/.test(x))].map(Number)),
        tab: qs.get('tab')==='mc' ? 'mc' : (qs.get('tab')==='e' ? 'e' : ''),
        p: Math.max(1, parseInt(qs.get('p'))||1)};
@@ -209,7 +211,7 @@ function header(){
 }
 function filterHTML(){
   return `<div class="group"><div class="label">題目來源</div><div class="btns" id="srcBtns">
-   <button data-f="all" class="${S.f.size?'':'on'}">全部</button>${SRC.map(([k,v])=>`<button data-f="${k}" class="${S.f.has(k)?'on':''}">${v}</button>`).join('')}</div></div>
+   <button data-f="all" class="${S.f.size?'':'on'}">全部</button>${SRCP.map(([k,v])=>`<button data-f="${k}" class="${S.f.has(k)?'on':''}">${v}</button>`).join('')}</div></div>
    <div class="group"><div class="label">年份</div><div class="btns" id="yearBtns"><button data-y="all" class="${S.y.size?'':'on'}">全部</button>`
    + D.years.map(y=>`<button data-y="${y}" class="${S.y.has(y)?'on':''}">${y}</button>`).join('') + '</div></div>';
 }
@@ -218,7 +220,7 @@ function filtLabel(){
   if (S.y.size) h += `<span class="chip" style="background:var(--tag);color:var(--muted)">${[...S.y].sort((a,b)=>b-a).join('、')} 年</span>`;
   return h;
 }
-const legend = '<p class="intro">出處標籤顏色：</p><div class="legend"><span class="src sw">社工師</span><span class="src pub">公職社工師</span><span class="src adm">社會行政</span><span class="src other">其他考試</span></div>';
+const legend = '<p class="intro">出處標籤顏色：</p><div class="legend">' + SRCP.map(([k,v])=>`<span class="src ${k}">${v}</span>`).join('') + '</div>';
 const building = () => `建置中，尚無試卷（最後更新日：${D.updated}）`;
 
 /* ---------- overview page ---------- */
