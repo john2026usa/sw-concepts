@@ -98,8 +98,7 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:22px 0 4px}
 .stats{display:flex;gap:28px;flex-wrap:wrap;margin:20px 0}
 .stats div{font-size:13px;color:var(--muted)}
 .stats b{display:block;font-size:26px;color:var(--ink);font-variant-numeric:tabular-nums}
-.trend-note{font-size:13px;color:var(--muted);margin:-6px 0 12px}
-.ttabs{margin:4px 0 14px}
+.ttabs{margin:24px 0 14px}
 .tslides{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;transition:height .2s}
 .tslides::-webkit-scrollbar{display:none}
 .tslide{flex:0 0 100%;min-width:0;scroll-snap-align:start}
@@ -246,7 +245,7 @@ function trendsHTML(){
   const card = c => `<div class="trend"><h3>${esc(c.title)}</h3>${c.desc ? `<p>${esc(c.desc)}</p>` : ''}`
     + (c.links.length ? '<div class="links">' + c.links.map(([n, s]) => `<a href="${pageLink(s, n)}">${nm(n)}</a>`).join('') + '</div>' : '') + '</div>';
   const G = T.groups;
-  let h = `<h2>社會趨勢</h2><p class="trend-note">依歷年試題、政策文件與新聞整理，供準備申論題參考${T.updated ? `（更新日：${T.updated}）` : ''}</p>`;
+  let h = '';   // no heading or note line (user 2026-12-04 14:35)
   if (G.length > 1) h += '<div class="tabs ttabs">' + G.map((g, i) => `<button class="${i ? '' : 'on'}" onclick="trendGo(${i})">${esc(g.label)}</button>`).join('') + '</div>';
   h += '<div class="tslides" onscroll="trendSync(this)">' + G.map(g => '<section class="tslide">'
     + (g.cards.length ? '<div class="trends">' + g.cards.map(card).join('') + '</div>' : '<div class="trend-empty">建置中，資料蒐集後更新</div>') + '</section>').join('') + '</div>';
