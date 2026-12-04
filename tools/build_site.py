@@ -57,6 +57,7 @@ PAGE_CAT_ORDER = {
 }
 UNCLASSIFIED = '未分類'   # every question of a page that is in no concept or law note (user 2026-12-04 01:20)
 THEME_ORDER = ['社會安全網', '長照十年計畫']   # 主題: fixed order, shown on every page even at 0 (user 2026-12-03 23:19)
+FIXED_ORDER = THEME_ORDER + ['嬰幼兒期', '兒童期', '青少年期', '成年期', '老年期']   # items listed in this order inside their group, not by count; 生命週期發展 by age (user 2026-12-04 02:09)
 NO_LAW_PAGES = {'practice'}   # no 法規 groups on these pages; their questions are classified by practice concepts (user 2026-12-03 23:11)
 NO_SRC = {sid: ['pub'] for sid in ('sw', 'hbse', 'research')}   # 題目來源 buttons hidden per page: 公職社工師 does not test these subjects (user 2026-12-04 00:19)
 LAW_GROUPS = ['國際公約', '國內法律']
@@ -185,7 +186,7 @@ def main():
         listed = PAGE_CAT_ORDER.get(sid, CAT_ORDER)
         order = [c for c in listed if c != UNCLASSIFIED] + [c for c in CAT_ORDER if c not in listed and c != UNCLASSIFIED] + [UNCLASSIFIED] + LAW_GROUPS
         page_items.sort(key=lambda n: (order.index(n['cat']) if n['cat'] in order else 99,
-                                       THEME_ORDER.index(n['name']) if n['name'] in THEME_ORDER else 99,
+                                       FIXED_ORDER.index(n['name']) if n['name'] in FIXED_ORDER else 99,
                                        -(len(n['essays']) + len(n['mcs'])), n['name']))
         cats = [c for c in order if any(n['cat'] == c for n in page_items)] + \
                sorted({n['cat'] for n in page_items} - set(order))
