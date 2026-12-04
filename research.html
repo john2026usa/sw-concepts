@@ -313,7 +313,7 @@ function pager(page, pages, total){
 // 社福政策 = policy + law, so it lists 主題/概念 and 法規 separately (half each).
 function hotTable(){
   const years = S.y.size ? D.years.filter(y=>S.y.has(y)) : D.years;
-  const rowsOf = (secs, n) => D.items.filter(it=>secs.includes(it.sec)).map(it=>{
+  const rowsOf = (secs, n) => D.items.filter(it=>secs.includes(it.sec) && it.cat!=='未分類').map(it=>{   // 未分類 is not a 考點
       const xs = it.essays.concat(it.mcs).filter(keep);
       return {it, per: years.map(y=>xs.filter(x=>x.y===y).length), tot: xs.length}; })
     .filter(r=>r.tot).sort((a,b)=>b.tot-a.tot || a.it.name.localeCompare(b.it.name)).slice(0, n);

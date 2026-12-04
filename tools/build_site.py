@@ -25,7 +25,11 @@ def find_sw():
     sys.exit('SW vault not found; pass --sw <path to Obsidian/SW>')
 SW = find_sw()
 sys.path.insert(0, os.path.join(SW, 'claude', 'scripts'))
-from concept import ROOT, parse, tag
+from concept import ROOT, parse, tag, render_e, render_mc
+try:
+    from extras import PAGE_OVERRIDE   # single questions shown on another subject page (classification lives in the SW vault)
+except ImportError:
+    PAGE_OVERRIDE = {}
 
 NOTES = os.path.join(SW, 'output', '概念筆記')
 LAWS = os.path.join(SW, 'output', '福利法規')
@@ -43,7 +47,15 @@ SUBJECTS = [
 ]
 # group order in the menu (user 2026-12-02 17:38); add new 類別 here
 # 類別 renamed and 主題 (formerly 國家政策) moved to its own menu section above 概念 (user 2026-12-02 22:13)
-CAT_ORDER = ['主題', '發展史', '理論與觀點', '社會工作方法', '價值與倫理', '領域', '政策理論', '人類與社會發展理論', '其他']   # 主題 is its own menu section; concept order: basics → methods → fields → other subjects (user 2026-12-04 00:14); 其他 last (user 2026-12-03 22:32)
+CAT_ORDER = ['主題', '發展史', '政策理論', '福利輸送', '社會學理論', '心理學理論', '社會工作理論', '社會工作方法', '價值與倫理', '生命週期發展', '領域', '未分類']   # default order; 類別 renamed 2026-12-04 (理論與觀點 → 社會工作理論, 人類與社會發展理論 → 心理學理論, new 社會學理論; 其他 → automatic 未分類) (user 01:20, 01:27)
+# per-page concept order (user 2026-12-04 01:20, 01:27); 類別 not listed follow in CAT_ORDER order; 未分類 always last
+PAGE_CAT_ORDER = {
+    'practice': ['主題', '發展史', '社會工作理論', '社會學理論', '社會工作方法', '價值與倫理', '領域'],
+    'policy':   ['主題', '發展史', '政策理論', '福利輸送', '價值與倫理', '領域'],
+    'sw':       ['主題', '發展史', '社會學理論', '心理學理論', '社會工作理論', '社會工作方法', '價值與倫理', '領域'],
+    'hbse':     ['主題', '社會學理論', '心理學理論', '社會工作理論', '生命週期發展'],
+}
+UNCLASSIFIED = '未分類'   # every question of a page that is in no concept or law note (user 2026-12-04 01:20)
 THEME_ORDER = ['社會安全網', '長照十年計畫']   # 主題: fixed order, shown on every page even at 0 (user 2026-12-03 23:19)
 NO_LAW_PAGES = {'practice'}   # no 法規 groups on these pages; their questions are classified by practice concepts (user 2026-12-03 23:11)
 NO_SRC = {sid: ['pub'] for sid in ('sw', 'hbse', 'research')}   # 題目來源 buttons hidden per page: 公職社工師 does not test these subjects (user 2026-12-04 00:19)
@@ -112,7 +124,7 @@ def main():
     os.makedirs(out, exist_ok=True)
     folder2id = {f: i for i, _, f in SUBJECTS if f}
     # every question in every paper: tag -> page id
-    tag2id, allq, papers = {}, [], []
+    tag2id, allq, papers, byid = {}, [], [], {}
     for f in sorted(glob.glob(ROOT + '/*/*.md')):
         sid = folder2id.get(os.path.basename(os.path.dirname(f)))
         if not sid: continue
@@ -120,9 +132,11 @@ def main():
         if qs:
             papers.append([sid, qs[0]['y'], src_type(qs[0]['cls'])])
         for q in qs:
-            tag2id[tag(q)] = sid
+            qsid = folder2id.get(PAGE_OVERRIDE.get(tag(q)), sid)   # PAGE_OVERRIDE: tag -> paper folder of the page to show it on
+            tag2id[tag(q)] = qsid
             src = tag(q)[1:-1]
-            allq.append([sid, q['y'], src_type(src), 1 if q['sec'] == 'e' else 0])
+            allq.append([qsid, q['y'], src_type(src), 1 if q['sec'] == 'e' else 0])
+            byid.setdefault(qsid, []).append(q)
     folder_of = lambda src: tag2id.get('【' + src + '】', '')
     items = [parse_note(p, folder_of, '概念') for p in glob.glob(os.path.join(NOTES, '*.md'))]
     for it in items:   # 主題 notes form their own menu section, listed without a group
@@ -157,7 +171,19 @@ def main():
                                'sec': it['sec'], 'aliases': it['aliases'], 'other': other,
                                'essays': [{k: x[k] for k in ('q', 'src', 't', 'y')} for x in E],
                                'mcs': [{k: x[k] for k in ('q', 'src', 't', 'y', 'opts')} for x in M]})
-        order = CAT_ORDER + LAW_GROUPS
+        covered = {(x['src'], 'opts' in x) for n in page_items for x in n['essays'] + n['mcs']}
+        rest = [q for q in byid.get(sid, []) if (tag(q)[1:-1], q['sec'] == 'mc') not in covered]
+        if rest:   # 未分類: questions of this page in no note, newest first (same order as the notes)
+            E = [q for q in rest if q['sec'] == 'e']; M = [q for q in rest if q['sec'] == 'mc']
+            body = '### 申論題\n\n' + '\n\n'.join(render_e(i, q) for i, q in enumerate(E, 1)) + '\n\n---\n\n### 測驗題\n\n' + \
+                   '\n\n'.join(render_mc(i, q) for i, q in enumerate(M, 1)) + '\n'
+            e, m = parse_qs(*split_body(body), folder_of)
+            e.sort(key=lambda x: -x['y']); m.sort(key=lambda x: -x['y'])
+            page_items.append({'name': UNCLASSIFIED, 'cat': UNCLASSIFIED, 'label': UNCLASSIFIED, 'sec': '概念', 'aliases': [], 'other': {},
+                               'essays': [{k: x[k] for k in ('q', 'src', 't', 'y')} for x in e],
+                               'mcs': [{k: x[k] for k in ('q', 'src', 't', 'y', 'opts')} for x in m]})
+        listed = PAGE_CAT_ORDER.get(sid, CAT_ORDER)
+        order = [c for c in listed if c != UNCLASSIFIED] + [c for c in CAT_ORDER if c not in listed and c != UNCLASSIFIED] + [UNCLASSIFIED] + LAW_GROUPS
         page_items.sort(key=lambda n: (order.index(n['cat']) if n['cat'] in order else 99,
                                        THEME_ORDER.index(n['name']) if n['name'] in THEME_ORDER else 99,
                                        -(len(n['essays']) + len(n['mcs'])), n['name']))
