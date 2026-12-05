@@ -126,6 +126,22 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:22px 0 4px}
 .tslides{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;transition:height .2s}
 .tslides::-webkit-scrollbar{display:none}
 .tslide{flex:0 0 100%;min-width:0;scroll-snap-align:start}
+.tswrap+.tswrap .ttabs{margin-top:30px}
+/* 更新公告／規劃中 (home; data: Obsidian/Site/updates.md; user 2026-12-05 03:06) */
+.news{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:2px 18px;margin:1px}
+.news ul{margin:0;padding:0;list-style:none}
+.news li{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.news li:first-child{border-top:0}
+.news .ago{flex:0 0 5.5em;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.news .ty{flex:0 0 auto;font-size:12px;line-height:1.7;padding:0 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600;white-space:nowrap}
+.news .ty.q{background:#e3eefb;color:#2b5c9e}
+.news .ty.fix{background:#fdeedd;color:#a5521b}
+.tslides.eq{align-items:stretch}.tslides.eq .tslide{display:flex}.tslides.eq .news{flex:1}   /* panels share the tallest height: no blank gap */
+.news .dot{flex:0 0 10px;width:10px;height:10px;border:2px solid var(--muted);border-radius:50%;box-sizing:border-box;align-self:center}
+@media (prefers-color-scheme:dark){.news .ty.q{background:#1f2c3d;color:#8fb8ea}.news .ty.fix{background:#3a2a1c;color:#f0b27a}}
+.news .tx{font-size:15px;line-height:1.6}
+.news .new{margin-left:8px;font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.06em}
+@media (max-width:600px){.news li.n{flex-wrap:wrap;gap:4px 10px}.news .ago{flex-basis:auto}.news li.n .tx{flex-basis:100%}}
 .trend-empty{border:1px dashed var(--line);border-radius:10px;padding:28px 16px;color:var(--muted);font-size:14px;text-align:center}
 .trends{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;padding:1px}
 .trend{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:12px 16px}
@@ -275,18 +291,40 @@ function trendsHTML(){
   const T = D.trends; if (!T || !T.groups.length) return '';
   const card = c => `<div class="trend"><h3>${esc(c.title)}</h3>${c.desc ? `<p title="${esc(c.desc)}">${esc(c.desc)}</p>` : ''}`
     + (c.links.length ? '<div class="links">' + c.links.map(([n, s]) => `<a href="${pageLink(s, n)}">${nm(n)}</a>`).join('') + '</div>' : '') + '</div>';
-  const G = T.groups;
-  let h = '';   // no heading or note line (user 2026-12-04 14:35)
-  if (G.length > 1) h += '<div class="tabs ttabs">' + G.map((g, i) => `<button class="${i ? '' : 'on'}" onclick="trendGo(${i})">${esc(g.label)}</button>`).join('') + '</div>';
-  h += '<div class="tslides" onscroll="trendSync(this)">' + G.map(g => '<section class="tslide">'
-    + '<div class="trends">' + g.cards.slice(0, SLOTS).map(card).join('') + '<div class="trend slot"></div>'.repeat(Math.max(0, SLOTS - g.cards.length)) + '</div>' + '</section>').join('') + '</div>';
-  return h;
+  return slider(T.groups.map(   // no heading or note line (user 2026-12-04 14:35)
+    g => [g.label, '<div class="trends">' + g.cards.slice(0, SLOTS).map(card).join('') + '<div class="trend slot"></div>'.repeat(Math.max(0, SLOTS - g.cards.length)) + '</div>']));
 }
-function trendGo(i){ const el = document.querySelector('.tslides'); if (el) el.scrollTo({left: i * el.clientWidth, behavior: 'smooth'}); }
+// tabs + swipeable slides sharing one space (社會趨勢; 更新公告／規劃中)
+function slider(pages, eq){
+  let h = '<div class="tswrap">';
+  if (pages.length > 1) h += '<div class="tabs ttabs">' + pages.map(([label], i) => `<button class="${i ? '' : 'on'}" onclick="trendGo(this, ${i})">${esc(label)}</button>`).join('') + '</div>';
+  return h + `<div class="tslides${eq ? ' eq' : ''}" onscroll="trendSync(this)">` + pages.map(([, body]) => `<section class="tslide">${body}</section>`).join('') + '</div></div>';
+}
+function trendGo(b, i){ const el = b.closest('.tswrap').querySelector('.tslides'); el.scrollTo({left: i * el.clientWidth, behavior: 'smooth'}); }
 function trendSync(el){   // swipe or tab: mark the tab; the height stays at the tallest page so the content below does not jump (user 2026-12-05 01:15)
   const i = Math.round(el.scrollLeft / el.clientWidth);
-  document.querySelectorAll('.ttabs button').forEach((b, k) => b.classList.toggle('on', k === i));
+  el.closest('.tswrap').querySelectorAll('.ttabs button').forEach((b, k) => b.classList.toggle('on', k === i));
   el.style.height = Math.max(...[...el.children].map(c => c.offsetHeight)) + 'px';
+}
+/* ---------- 更新公告／規劃中 (home; Obsidian/Site/updates.md; user 2026-12-05 03:06) ---------- */
+function ago(iso){   // 幾分鐘前、幾小時前、幾日前、幾週前; older than 4 weeks: the date
+  const t = new Date(iso), m = (Date.now() - t) / 60000;
+  if (m < 60) return Math.max(1, Math.floor(m)) + ' 分鐘前';
+  if (m < 1440) return Math.floor(m / 60) + ' 小時前';
+  const d = Math.floor(m / 1440);
+  if (d < 7) return d + ' 日前';
+  if (d < 28) return Math.floor(d / 7) + ' 週前';
+  return [t.getDate(), t.getMonth() + 1, t.getFullYear()].map(x => String(x).padStart(2, '0')).join('-');
+}
+const NTYPE = {'功能': '', '題目': 'q', '修正': 'fix'};
+function updatesHTML(){
+  const U = D.updates; if (!U) return '';
+  const pages = [];
+  if (U.news.length) pages.push(['更新公告', '<div class="news"><ul>' + U.news.map(n => {
+    const fresh = Date.now() - new Date(n.t) < 7 * 864e5;
+    return `<li class="n"><span class="ago" title="${esc(n.t.slice(0, 16).replace('T', ' '))}">${ago(n.t)}</span><span class="ty ${NTYPE[n.type] ?? ''}">${esc(n.type)}</span><span class="tx">${esc(n.text)}${fresh ? '<span class="new">NEW</span>' : ''}</span></li>`; }).join('') + '</ul></div>']);
+  if (U.plan.length) pages.push(['規劃中', '<div class="news"><ul>' + U.plan.map(p => `<li><span class="dot"></span><span class="tx">${esc(p)}</span></li>`).join('') + '</ul></div>']);
+  return pages.length ? slider(pages, true) : '';
 }
 /* ---------- overview page ---------- */
 function home(){
@@ -295,19 +333,8 @@ function home(){
   const E = Q.filter(a=>a[3]).length, M = Q.length - E;
   let h = `<div class="home"><div class="about">
   <h3>關於本站</h3>
-  <p>「歷年試題彙總」彙整社工師、公職社工師與社會行政類科的歷屆試題，目前收錄 ${Math.min(...D.years)}–${Math.max(...D.years)} 年的試卷。</p>
-  <p>題目依主題、概念與法規歸類：同一個考點在不同考試、不同年度怎麼考，一頁就能看完。各科也列出熱門考點與逐年題數，幫助你判斷哪裡值得多花時間。</p>
-  <h3>如何使用</h3>
-  <ul>
-  <li><b>選科目</b>：用上方分頁切換考科，或從下方「考試熱門重點」直接點進概念。</li>
-  <li><b>找考點</b>：在左側選單展開類別，點選概念或法規，申論題與測驗題依年份由新到舊排列。</li>
-  <li><b>篩選</b>：可依題目來源與年份篩選，切換頁面時條件會保留。</li>
-  <li><b>跨科比對</b>：概念頁上的「其他科目也考」，連到同一考點在其他科目的題目。</li>
-  <li><b>歸類方式</b>：題目經關鍵詞比對與人工審核後歸類；一題涉及多個概念時，會同時收在各概念下，主頁統計每題只算一次。測驗題依題幹與正確答案歸類。</li>
-  <li><b>自我測驗</b>：有答案的測驗題，直接點選項就能作答；科目頁與各概念頁的「隨機出題」每次抽 10 題，答完顯示答對題數與答錯的題目。</li>
-  </ul>
-  <p>本站持續更新中。如果對你的準備有幫助，歡迎分享給一起考試的朋友。</p>
-  </div>${trendsHTML()}
+  <p>專為社工師與社會行政類科設計歷年題庫，暫收錄 ${Math.min(...D.years)}–${Math.max(...D.years)} 年試卷。題目依主題、概念與法規歸類：同一個考點在不同考試、不同年度怎麼考，一頁就能看完。各科也列出熱門考點與逐年題數，幫助你判斷哪裡值得多花時間。</p>
+  </div>${updatesHTML()}${trendsHTML()}
   <hr class="sep">
   <div class="filter">${filterHTML()}</div>
   <div class="stats"><div><b>${fmt(P.length)}</b>份試卷</div><div><b>${fmt(E)}</b>申論題</div><div><b>${fmt(M)}</b>測驗題</div></div>
@@ -419,8 +446,8 @@ function hotTable(){
   }
   return h + '</tbody></table></div>';
 }
-/* ---------- random quiz: 10 answered MC questions from this subject or item, under the filters (user 2026-12-05 02:25) ---------- */
-const QN = 10;
+/* ---------- random quiz: 15 answered MC questions from this subject or item, under the filters (user 2026-12-05 02:25) ---------- */
+const QN = 15;   // user 2026-12-05 02:56 (was 10)
 let QZ = null;   // {key, list, i, right, wrong, picked}
 const answered = x => (D.ans||{})[x.src] && keep(x);
 function quizPool(){
@@ -430,7 +457,7 @@ function quizPool(){
 }
 const quizKey = () => [S.name, [...S.f].join(), [...S.y].sort().join()].join('|');
 function quizBtn(k){
-  return k ? `<div class="qzrow"><button class="qzbtn" data-qz="1">隨機出題</button><span>從${S.name ? '本項' : '本科'} ${fmt(k)} 題有答案的測驗題抽 ${Math.min(QN, k)} 題</span></div>` : '';
+  return k ? `<div class="qzrow"><button class="qzbtn" data-qz="1">隨機出題</button><span>從${S.name ? '本項' : '本科'} ${fmt(k)} 題抽選 ${Math.min(QN, k)} 題</span></div>` : '';
 }
 function quiz(){
   if (!QZ || QZ.key !== quizKey()){
@@ -481,12 +508,12 @@ function show(){
   if (S.qz && (n || !S.name)){ quiz(); return; }
   if (!n){ subjectHome(); return; }
   const E = n.essays.filter(keep), M = n.mcs.filter(keep);
-  const tab = S.tab || (E.length || !M.length ? 'e' : 'mc');
+  const tab = S.tab || (M.length || !E.length ? 'mc' : 'e');   // 測驗題 first and default (user 2026-12-05 02:56)
   let h = `<div class="title">${nm(n.name)}${filtLabel()}</div><div class="meta">${esc(n.sec==='法規' ? '法規・'+n.label : n.label)}</div>${srcBar()}`;
   if (n.aliases.length) h += '<div class="aliases">' + n.aliases.map(a=>`<span>${nm(a)}</span>`).join('') + '</div>';
   h += also(n);
   h += quizBtn(quizPool().length);
-  h += `<div class="tabs"><button data-tab="e" class="${tab==='e'?'on':''}">申論題<small>${fmt(E.length)}</small></button><button data-tab="mc" class="${tab==='mc'?'on':''}">測驗題<small>${fmt(M.length)}</small></button></div>`;
+  h += `<div class="tabs"><button data-tab="mc" class="${tab==='mc'?'on':''}">測驗題<small>${fmt(M.length)}</small></button><button data-tab="e" class="${tab==='e'?'on':''}">申論題<small>${fmt(E.length)}</small></button></div>`;
   if (tab==='e'){
     h += E.length ? E.map((x,i)=>q(x,i+1,false)).join('') : '<p class="none">（無）</p>';
   } else {
