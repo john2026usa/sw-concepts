@@ -373,7 +373,7 @@ function subjectHome(){
   const Q = D.allq.filter(a=>keep({y:a[1], t:a[2]})), E = Q.filter(a=>a[3]).length;
   const nL = D.items.some(n=>n.sec==='法規');
   content.innerHTML = `<div class="title">${esc(D.name)}${filtLabel()}</div>${srcBar()}
-  <p class="intro">在左側選單點選${nL?'主題、概念或法規':'主題或概念'}（${nL?'概念與法規':'概念'}需先展開類別），即可檢視本科歷屆試題中的相關申論題與測驗題，依年份由新到舊排列。標題下方可選題目來源，選單下方可選年份，切換頁面時篩選條件會保留。</p>
+  ${(D.intro||'').split('\n\n').filter(Boolean).map(t=>`<p class="intro">${esc(t)}</p>`).join('')}
   <div class="stats"><div><b>${fmt(E)}</b>申論題</div><div><b>${fmt(Q.length-E)}</b>測驗題</div></div>
   ${hotTable()}`;
   document.title = D.name + '｜' + D.title;
