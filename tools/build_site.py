@@ -180,7 +180,7 @@ def read_trends(hitems):
     m = re.search(r'(?m)^## 網站卡片.*\n([\s\S]*?)(?=^## |\Z)', s)
     if not m: return None
     upd = re.search(r'更新：(\d{4})-(\d{2})-(\d{2})', m.group(1))
-    groups = []   # one slide per '### 組名' (user 2026-12-04 14:30: 政策動向 / 修法動向, 4 cards each)
+    groups = []   # one slide per '### 組名' (user 2026-12-04 14:30: 政策動向 / 修法動向; 6 slots each from 2026-12-05)
     for l in m.group(1).splitlines():
         if l.startswith('### '): groups.append({'label': l[4:].strip(), 'cards': []}); continue
         if not l.startswith('- '): continue
@@ -196,7 +196,7 @@ def read_trends(hitems):
             links.append([n, sid])
         cards.append({'title': title, 'desc': desc, 'links': links})
     for g in groups:
-        if len(g['cards']) > 4: print(f"warning: 社會趨勢 {g['label']} has {len(g['cards'])} cards (max 4 per page)")
+        if len(g['cards']) > 6: print(f"warning: 社會趨勢 {g['label']} has {len(g['cards'])} cards (max 6 per page; user 2026-12-05 01:15)")
     if not any(g['cards'] for g in groups): return None
     return {'updated': f'{upd.group(3)}-{upd.group(2)}-{upd.group(1)}' if upd else '', 'groups': groups}
 

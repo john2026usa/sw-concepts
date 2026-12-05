@@ -111,8 +111,9 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:22px 0 4px}
 .trend-empty{border:1px dashed var(--line);border-radius:10px;padding:28px 16px;color:var(--muted);font-size:14px;text-align:center}
 .trends{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;padding:1px}
 .trend{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:12px 16px}
+.trend.slot{background:none;border:1px dashed var(--line);min-height:96px}   /* empty slot: 6 per page (user 2026-12-05 01:15) */
 .trend h3{margin:0 0 6px;font-size:16px;line-height:1.45}
-.trend p{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.trend p{margin:0 0 10px;font-size:14px;line-height:1.6;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.8em}   /* always 3 lines, longer text ends in … (user 2026-12-05 01:17); full text on hover */
 .trend .links{display:flex;flex-wrap:wrap;gap:6px}
 .trend .links a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:1px 10px;font-size:13px;text-decoration:none}
 .trend .links a:hover{text-decoration:underline}
@@ -250,22 +251,23 @@ const legend = '<p class="intro">出處標籤顏色：</p><div class="legend">' 
 const building = () => `建置中，尚無試卷（最後更新日：${D.updated}）`;
 
 /* ---------- 社會趨勢 (home page; static cards from SW/claude/trend-index.md, user 2026-12-04 14:25) ---------- */
+const SLOTS = 6;   // cards per page; empty slots stay visible so the user can fill them (user 2026-12-05 01:15)
 function trendsHTML(){
   const T = D.trends; if (!T || !T.groups.length) return '';
-  const card = c => `<div class="trend"><h3>${esc(c.title)}</h3>${c.desc ? `<p>${esc(c.desc)}</p>` : ''}`
+  const card = c => `<div class="trend"><h3>${esc(c.title)}</h3>${c.desc ? `<p title="${esc(c.desc)}">${esc(c.desc)}</p>` : ''}`
     + (c.links.length ? '<div class="links">' + c.links.map(([n, s]) => `<a href="${pageLink(s, n)}">${nm(n)}</a>`).join('') + '</div>' : '') + '</div>';
   const G = T.groups;
   let h = '';   // no heading or note line (user 2026-12-04 14:35)
   if (G.length > 1) h += '<div class="tabs ttabs">' + G.map((g, i) => `<button class="${i ? '' : 'on'}" onclick="trendGo(${i})">${esc(g.label)}</button>`).join('') + '</div>';
   h += '<div class="tslides" onscroll="trendSync(this)">' + G.map(g => '<section class="tslide">'
-    + (g.cards.length ? '<div class="trends">' + g.cards.map(card).join('') + '</div>' : '<div class="trend-empty">建置中，資料蒐集後更新</div>') + '</section>').join('') + '</div>';
+    + '<div class="trends">' + g.cards.slice(0, SLOTS).map(card).join('') + '<div class="trend slot"></div>'.repeat(Math.max(0, SLOTS - g.cards.length)) + '</div>' + '</section>').join('') + '</div>';
   return h;
 }
 function trendGo(i){ const el = document.querySelector('.tslides'); if (el) el.scrollTo({left: i * el.clientWidth, behavior: 'smooth'}); }
-function trendSync(el){   // swipe or tab: mark the tab and fit the height to the slide in view
-  const i = Math.round(el.scrollLeft / el.clientWidth), sl = el.children[i];
+function trendSync(el){   // swipe or tab: mark the tab; the height stays at the tallest page so the content below does not jump (user 2026-12-05 01:15)
+  const i = Math.round(el.scrollLeft / el.clientWidth);
   document.querySelectorAll('.ttabs button').forEach((b, k) => b.classList.toggle('on', k === i));
-  if (sl) el.style.height = sl.offsetHeight + 'px';
+  el.style.height = Math.max(...[...el.children].map(c => c.offsetHeight)) + 'px';
 }
 /* ---------- overview page ---------- */
 function home(){
