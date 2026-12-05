@@ -60,7 +60,7 @@ PAGE_CAT_ORDER = {
     'hbse':     ['主題', '社會學理論', '心理學理論', '社會工作理論', '生命週期發展', '家庭社會工作'],
 }
 UNCLASSIFIED = '未分類'   # every question of a page that is in no concept or law note (user 2026-12-04 01:20)
-THEME_ORDER = ['社會安全網', '長照十年計畫']   # 主題: fixed order, shown on every page even at 0 (user 2026-12-03 23:19)
+THEME_ORDER = ['社會安全網', '長照十年計畫', '少子女化對策計畫']   # 主題: fixed order, shown on every page even at 0 (user 2026-12-03 23:19); 少子女化對策計畫 third (user 2026-12-04 22:59)
 FIXED_ORDER = THEME_ORDER + ['嬰幼兒期', '兒童期', '青少年期', '成年期', '老年期']   # items listed in this order inside their group, not by count; 生命週期發展 by age (user 2026-12-04 02:09)
 # Three social-work methods (user 2026-12-04 11:46). Obsidian keeps fine notes (團體工作 and 社區工作 are overview notes, their
 # sub-notes in RESIDUAL_OF). SPLIT_PAGES show each method as its own group (overview note shown as ○○總論, first in the group);
