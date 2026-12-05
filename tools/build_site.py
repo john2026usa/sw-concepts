@@ -25,8 +25,7 @@ def find_sw():
     sys.exit('SW vault not found; pass --sw <path to Obsidian/SW>')
 SW = find_sw()
 sys.path.insert(0, os.path.join(SW, 'claude', 'scripts'))
-from concept import ROOT, HOLD, parse, tag, render_e, render_mc
-from laws import excluded as admin_law   # pure 行政法 questions (essay 1 of the 公職社工 行政法與福利政策 papers): not shown (user 2026-12-05 00:34)
+from concept import ROOT, papers as count_papers, answer_raw, tag, render_e, render_mc   # papers(): which questions count is decided only in concept.py
 try:
     from extras import PAGE_OVERRIDE   # single questions shown on another subject page (classification lives in the SW vault)
 except ImportError:
@@ -52,7 +51,8 @@ SUBJECTS = [
 ]
 # group order in the menu (user 2026-12-02 17:38); add new 類別 here
 # 類別 renamed and 主題 (formerly 國家政策) moved to its own menu section above 概念 (user 2026-12-02 22:13)
-CAT_ORDER = ['主題', '發展史', '政策理論', '福利輸送', '給付與財源', '社會安全制度', '社會救助與脫貧', '社會學理論', '心理學理論', '社會工作理論', '社會工作方法', '個案工作', '團體工作', '社區工作', '家庭社會工作', '社會工作行政', '價值與倫理', '生命週期發展', '領域', '未分類']   # default order; 類別 renamed 2026-12-04 (理論與觀點 → 社會工作理論, 人類與社會發展理論 → 心理學理論, new 社會學理論; 其他 → automatic 未分類) (user 01:20, 01:27)
+from new_concepts import CAT_ORDER as _CO   # 類別 order is defined once, in the SW vault (2026-12-05)
+CAT_ORDER = _CO[:_CO.index('個案工作')] + ['社會工作方法'] + _CO[_CO.index('個案工作'):] + ['未分類']   # + the site's own groups
 # per-page concept order (user 2026-12-04 01:20, 01:27); 類別 not listed follow in CAT_ORDER order; 未分類 always last
 PAGE_CAT_ORDER = {
     'practice': ['主題', '發展史', '社會工作理論', '社會學理論', '個案工作', '團體工作', '社區工作', '家庭社會工作', '社會工作行政', '價值與倫理', '領域'],   # 家庭社會工作 after the methods (user 2026-12-04 12:06); 社會工作行政 next (13:00)   # three methods as groups (user 2026-12-04 11:46)
@@ -201,19 +201,9 @@ def read_trends(hitems):
     return {'updated': f'{upd.group(3)}-{upd.group(2)}-{upd.group(1)}' if upd else '', 'groups': groups}
 
 def load_answers():
-    """tag text -> answer for MC questions whose paper has an answer md (references/exam-answers) and an original
-    question PDF (exam_paper_pdf/question_paper, option order checked by check_option_order.py). Others get no 解答 button."""
-    A, qpdf = {}, os.path.join(os.path.dirname(SW), 'exam_paper_pdf', 'question_paper')
-    for f in sorted(glob.glob(ROOT + '/*/*.md')):
-        folder = os.path.basename(os.path.dirname(f))
-        if folder in HOLD: continue
-        name = os.path.basename(f)[:-3].replace('(C)', '')
-        af = os.path.join(SW, 'references', 'exam-answers', folder, name + 'A.md')
-        if not os.path.exists(af) or not os.path.exists(os.path.join(qpdf, name + '.pdf')): continue
-        ans = dict(re.findall(r'(?m)^(\d+)\. (.+)$', open(af, encoding='utf-8').read().split('---', 2)[2]))
-        for q in parse(f):
-            if q['sec'] == 'mc' and str(q['n']) in ans: A[tag(q)[1:-1]] = ans[str(q['n'])].strip()
-    return A
+    """tag text -> answer line for MC questions with a checked answer (concept.answer_raw: answer md + original
+    question PDF). Others get no 解答 button."""
+    return {tag(q)[1:-1]: answer_raw(q) for _, qs in count_papers() for q in qs if answer_raw(q)}
 
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else REPO
@@ -222,10 +212,9 @@ def main():
     folder2id = {f: i for i, _, f in SUBJECTS if f}
     # every question in every paper: tag -> page id
     tag2id, allq, papers, byid = {}, [], [], {}
-    for f in sorted(glob.glob(ROOT + '/*/*.md')):
+    for f, qs in count_papers():   # HOLD folders and pure 行政法 questions already removed (concept.py)
         sid = folder2id.get(os.path.basename(os.path.dirname(f)))
-        if not sid or os.path.basename(os.path.dirname(f)) in HOLD: continue   # HOLD: folders on hold (研究方法, user 2026-12-04 23:57)
-        qs = [q for q in parse(f) if not admin_law(q)]
+        if not sid: continue
         if qs:
             papers.append([sid, qs[0]['y'], src_type(qs[0]['cls'])])
         for q in qs:
