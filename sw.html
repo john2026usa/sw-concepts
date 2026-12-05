@@ -119,6 +119,10 @@ h2{font-size:18px;margin:36px 0 14px;padding-bottom:6px;border-bottom:2px solid 
 .about li{margin:3px 0}
 .about li b{color:var(--ink);font-weight:600}
 hr.sep{border:0;border-top:1px solid var(--line);margin:22px 0 4px}
+.headline{margin:22px 0 26px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}   /* 收錄題數: whole site, not filtered (user 2026-12-05 11:33) */
+.headline b{font-size:34px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2}
+.headline .lab{font-size:14px;color:var(--ink);font-weight:600}
+.headline .sub{font-size:13px;color:var(--muted)}
 .stats{display:flex;gap:28px;flex-wrap:wrap;margin:20px 0}
 .stats div{font-size:13px;color:var(--muted)}
 .stats b{display:block;font-size:26px;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -230,7 +234,8 @@ const SRCP = SRC.filter(([k])=>!HIDE.has(k));   // tags and buttons shown on thi
 let policyTab = '概念';   // overview: 社福政策 card shows 常考概念 or 常考法規
 const SUBJ = Object.fromEntries(D.subjects.map(s=>[s.id,s]));
 const HOME = D.kind==='home';
-const EMPTY = !HOME && !D.items.length;
+const ABOUT = D.kind==='about';   // 關於我們 page after the subjects (user 2026-12-05 11:29)
+const EMPTY = !HOME && !ABOUT && !D.items.length;
 const openCats = new Set();
 let S = {name:'', f:new Set(), y:new Set(), tab:'', p:1};
 
@@ -238,7 +243,7 @@ function readHash(){
   const h = decodeURIComponent(location.hash.slice(1)); const i = h.indexOf('?');
   const qs = new URLSearchParams(i<0 ? '' : h.slice(i+1));
   const set = (k, ok) => new Set((qs.get(k)||'').split(',').filter(ok));
-  S = {name: HOME ? '' : (i<0 ? h : h.slice(0,i)),
+  S = {name: HOME || ABOUT ? '' : (i<0 ? h : h.slice(0,i)),
        f: new Set([...set('f', x=>x in SRCNAME && !HIDE.has(x))].slice(0,1)),   // 題目來源 is single choice (user 2026-12-02 22:38)
        y: new Set([...set('y', x=>/^\d+$/.test(x))].map(Number)),
        tab: qs.get('tab')==='mc' ? 'mc' : (qs.get('tab')==='e' ? 'e' : ''),
@@ -255,6 +260,7 @@ function hashOf(o, st0){
   return h === '#' ? '' : h;
 }
 const pageLink = (sid, name) => (sid ? sid + '.html' : 'index.html') + hashOf({name: name||'', tab:'', p:1});
+const aboutLink = () => 'about.html' + hashOf({name:'', tab:'', p:1});   // keeps the filters for the way back
 function go(o){ const h = hashOf(o); if (!h) history.pushState(null,'',location.pathname), show(); else location.hash = h; }
 const keep = x => (!S.f.size || S.f.has(x.t)) && (!S.y.size || S.y.has(x.y));
 const keepYT = a => keep({y:a[0], t:a[1]});
@@ -266,7 +272,8 @@ function header(){
   $('homeLink').setAttribute('href', pageLink('', ''));
   $('subjects').innerHTML = `<a href="${pageLink('','')}" class="${HOME ? 'on' : ''}">主頁</a>` +   // 主頁 tab before the subjects (user 2026-12-04 00:41, 00:45)
     D.subjects.map(s =>
-    `<a href="${pageLink(s.id,'')}" class="${!HOME && s.id===D.cur ? 'on' : ''}${s.has ? '' : ' empty'}">${esc(s.name)}</a>`).join('');
+    `<a href="${pageLink(s.id,'')}" class="${!HOME && s.id===D.cur ? 'on' : ''}${s.has ? '' : ' empty'}">${esc(s.name)}</a>`).join('')
+    + `<a href="${aboutLink()}" class="${ABOUT ? 'on' : ''}">關於我們</a>`;
   const on = $('subjects').querySelector('a.on'); if (on && on.scrollIntoView) on.scrollIntoView({block:'nearest', inline:'nearest'});
 }
 const srcBtns = () => `<div class="btns" id="srcBtns"><button data-f="all" class="${S.f.size?'':'on'}">全部</button>${SRCP.map(([k,v])=>`<button data-f="${k}" class="${S.f.has(k)?'on':''}">${v}</button>`).join('')}</div>`;
@@ -317,14 +324,18 @@ function ago(iso){   // 幾分鐘前、幾小時前、幾日前、幾週前; old
   return [t.getDate(), t.getMonth() + 1, t.getFullYear()].map(x => String(x).padStart(2, '0')).join('-');
 }
 const NTYPE = {'功能': '', '題目': 'q', '修正': 'fix'};
-function updatesHTML(){
+function updatesHTML(){   // 更新 then 排期, one above the other on the 關於我們 page (user 2026-12-05 11:29; were swipeable tabs 最新／規劃中 on 主頁)
   const U = D.updates; if (!U) return '';
   const pages = [];
-  if (U.news.length) pages.push(['最新', '<div class="news"><ul>' + U.news.map((n, i) => {   // tab 最新 (user 2026-12-05 03:22)
+  if (U.news.length) pages.push(['更新', '<div class="news"><ul>' + U.news.map((n, i) => {
     const fresh = !i && Date.now() - new Date(n.t) < 7 * 864e5;   // NEW: only the latest entry, within 7 days (user 03:22)
     return `<li class="n"><span class="ago" title="${esc(n.t.slice(0, 16).replace('T', ' '))}">${ago(n.t)}</span><span class="ty ${NTYPE[n.type] ?? ''}">${esc(n.type)}</span><span class="tx">${esc(n.text)}${fresh ? '<span class="new">NEW</span>' : ''}</span></li>`; }).join('') + '</ul></div>']);
-  if (U.plan.length) pages.push(['規劃中', '<div class="news"><ul>' + U.plan.map(p => `<li><span class="dot"></span><span class="tx">${esc(p)}</span></li>`).join('') + '</ul></div>']);
-  return pages.length ? slider(pages, true) : '';
+  if (U.plan.length) pages.push(['排期', '<div class="news"><ul>' + U.plan.map(p => `<li><span class="dot"></span><span class="tx">${esc(p)}</span></li>`).join('') + '</ul></div>']);
+  return pages.map(([label, body]) => `<h2>${label}</h2>${body}`).join('');
+}
+function aboutPage(){
+  content.innerHTML = `<div class="home"><div class="title">關於我們</div>${updatesHTML()}</div>`;
+  document.title = '關於我們｜' + D.title;
 }
 /* ---------- overview page ---------- */
 function home(){
@@ -332,9 +343,17 @@ function home(){
   const P = D.papers.filter(a=>keep({y:a[1], t:a[2]}));
   const E = Q.filter(a=>a[3]).length, M = Q.length - E;
   let h = `<div class="home"><div class="about">
-  <h3>關於本站</h3>
-  <p>專為社工師與社會行政類科設計歷年題庫，暫收錄 ${Math.min(...D.years)}–${Math.max(...D.years)} 年試卷。題目依主題、概念與法規歸類：同一個考點在不同考試、不同年度怎麼考，一頁就能看完。各科也列出熱門考點與逐年題數，幫助你判斷哪裡值得多花時間。</p>
-  </div>${updatesHTML()}${trendsHTML()}
+  <ul>
+  <li>本網為開源題庫專案，提供完全免費、無廣告的學習體驗。</li>
+  <li>適用於備考社工師、社會行政、公職社工師及研究所。</li>
+  <li>收錄題目均來自考選部考畢試題查詢平台。</li>
+  <li>以試題為中心，以概念為基礎。列出熱門考點與歷年趨勢，幫助讀者判斷命題趨勢。</li>
+  <li>附線上隨機測驗功能，克服國家考試的挑戰。</li>
+  <li>本網仍在建置中，部分功能尚未完整。</li>
+  </ul>
+  </div>
+  <div class="headline"><span class="lab">收錄題數</span><b>${fmt(D.allq.length)}</b><span class="sub">${fmt(D.papers.length)} 份試卷・${Math.min(...D.years)}–${Math.max(...D.years)} 年</span></div>
+  ${trendsHTML()}
   <hr class="sep">
   <div class="filter">${filterHTML()}</div>
   <div class="stats"><div><b>${fmt(P.length)}</b>份試卷</div><div><b>${fmt(E)}</b>申論題</div><div><b>${fmt(M)}</b>測驗題</div></div>
@@ -502,6 +521,7 @@ function also(n){
 function show(){
   readHash(); header();
   if (HOME){ home(); return; }
+  if (ABOUT){ aboutPage(); return; }
   if (EMPTY){ content.innerHTML = `<div class="title">${esc(D.name)}</div><div class="notice">${building()}</div>`; document.title = D.name + '｜' + D.title; return; }
   renderList();
   const n = D.items.find(x => x.name===S.name);
@@ -524,7 +544,7 @@ function show(){
   content.innerHTML = h; main.scrollTop = 0;
   document.title = sp(n.name) + '｜' + D.name;
 }
-if (HOME || EMPTY) document.body.classList.add('nonav');
+if (HOME || ABOUT || EMPTY) document.body.classList.add('nonav');
 document.addEventListener('click', e => {
   const ab = e.target.closest('.ansbtn');
   if (ab){

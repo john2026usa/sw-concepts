@@ -200,7 +200,7 @@ def read_trends(hitems):
     if not any(g['cards'] for g in groups): return None
     return {'updated': f'{upd.group(3)}-{upd.group(2)}-{upd.group(1)}' if upd else '', 'groups': groups}
 
-UPDATES = os.path.join(os.path.dirname(SW), 'Site', 'updates.md')   # 更新公告／規劃中 on the home page (user 2026-12-05 03:06)
+UPDATES = os.path.join(os.path.dirname(SW), 'Site', 'updates.md')   # 更新／排期 on the 關於我們 page (user 2026-12-05 03:06; moved from 主頁 11:29)
 def read_updates():
     """Home-page 更新公告 (latest 3; line: - YYYY-MM-DD HH:MM | 類型 | 說明, US Eastern time) and 規劃中 (one item per line)
     from Obsidian/Site/updates.md. Only major site updates go there (rules in that file)."""
@@ -208,7 +208,7 @@ def read_updates():
     from zoneinfo import ZoneInfo
     news, plan, sec = [], [], None
     for l in open(UPDATES, encoding='utf-8'):
-        if l.startswith('## '): sec = {'更新公告': 'news', '規劃中': 'plan'}.get(l[3:].strip()); continue
+        if l.startswith('## '): sec = {'更新': 'news', '更新公告': 'news', '排期': 'plan', '規劃中': 'plan'}.get(l[3:].strip()); continue
         if not l.startswith('- '): continue
         m = re.match(r'- (\d{4}-\d{2}-\d{2} \d{2}:\d{2})\s*\|\s*([^|]+?)\s*\|\s*(.+)', l.strip())
         if sec == 'news' and m:
@@ -273,8 +273,9 @@ def main():
         for it in mode_items:
             h = hitems.setdefault(it['name'], {'name': it['name'], 'sec': it['sec'], 'cnt': {}})
             h['cnt'].update({k: v for k, v in meta(it).items() if (k in SPLIT_PAGES) == split})
-    home = dict(common, kind='home', allq=allq, papers=papers, items=list(hitems.values()), trends=read_trends(hitems), updates=read_updates())
+    home = dict(common, kind='home', allq=allq, papers=papers, items=list(hitems.values()), trends=read_trends(hitems))
     write(out, 'index.html', TITLE, home)
+    write(out, 'about.html', '關於我們｜' + TITLE, dict(common, kind='about', updates=read_updates()))   # user 2026-12-05 11:29
     report = []
     for sid, sname, folder in SUBJECTS:
         page_items = []

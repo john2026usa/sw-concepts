@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>關於我們｜歷年試題彙總</title>
+<style>
+:root{--bg:#faf9f6;--panel:#fff;--ink:#1f2328;--muted:#6b7280;--line:#e5e2dc;--accent:#2f6f5e;--accent-soft:#e6f0ec;--tag:#f1efe9;--side:300px;--head:100px;
+--sw-bg:#fcefc2;--sw-ink:#7a5600;--pub-bg:#fbdde7;--pub-ink:#9b2c55;--adm-bg:#dcebfa;--adm-ink:#1f5c99;--oth-bg:#eeedea;--oth-ink:#6b7280}
+@media (prefers-color-scheme:dark){:root{--bg:#16181b;--panel:#1d2024;--ink:#e7e5e0;--muted:#9aa0a6;--line:#2e3237;--accent:#7cc4ad;--accent-soft:#1f3530;--tag:#262a2f;
+--sw-bg:#3d3214;--sw-ink:#f3d37a;--pub-bg:#3e1f2b;--pub-ink:#f2a5bf;--adm-bg:#1b2d40;--adm-ink:#9cc7f0;--oth-bg:#2a2d31;--oth-ink:#9aa0a6}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:16px}
+a{color:var(--accent)}
+header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;height:56px;padding:0 20px}
+.bar a{color:var(--ink);text-decoration:none}
+.bar h1{font-size:18px;margin:0;font-weight:600;letter-spacing:.04em}
+.bar h1 .beta{display:inline-block;margin-left:8px;padding:0 7px;border:1px solid var(--accent);border-radius:999px;color:var(--accent);font-size:11px;font-weight:600;letter-spacing:.06em;vertical-align:3px;line-height:1.6}
+#menuBtn{display:none;border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:4px 10px;font-size:15px;cursor:pointer}
+.subjects{display:flex;gap:4px;height:44px;padding:0 14px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.subjects::-webkit-scrollbar{display:none}
+.subjects a{display:flex;align-items:center;padding:0 12px;color:var(--muted);text-decoration:none;font-size:15px;border-bottom:2px solid transparent}
+.subjects a:hover{color:var(--ink)}
+.subjects a.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+.subjects a.empty{opacity:.55}
+.layout{display:flex;height:calc(100% - var(--head))}
+nav{width:var(--side);flex:none;display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--panel)}
+#list{flex:1;overflow-y:auto;padding:10px 12px 16px}
+.sec{font-size:12px;color:var(--muted);letter-spacing:.08em;margin:16px 10px 0;padding-top:10px;border-top:1px dashed var(--line)}
+.sec:first-child{border-top:0;margin-top:6px;padding-top:0}
+.cat{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;background:none;color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:8px 10px;margin-top:4px;border-radius:8px;cursor:pointer;text-align:left}
+.cat:hover{background:var(--tag)}
+.cat .arrow{display:inline-block;width:1em;color:var(--muted);transition:transform .15s}
+.cat.open .arrow{transform:rotate(90deg)}
+.cat .n{font-weight:400}
+.items{display:none;padding-left:10px}
+.cat.open + .items{display:block}
+#list a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+#list a:hover{background:var(--tag)}
+#list a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+#list a.dim{color:var(--muted);opacity:.55}
+.n{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.filter{border-top:1px solid var(--line);padding:10px 12px 14px}
+.filter .group+.group{margin-top:10px}
+.filter .label{font-size:12px;color:var(--muted);margin:0 0 8px 2px}
+.filter .btns{display:flex;gap:6px;flex-wrap:wrap}
+.filter button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:3px 12px;font-size:14px;cursor:pointer}
+.filter button.on[data-y],.filter button.on[data-f=all]{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:600}
+.filter button.on[data-f=sw]{background:var(--sw-bg);color:var(--sw-ink);border-color:transparent;font-weight:600}
+.filter button.on[data-f=pub]{background:var(--pub-bg);color:var(--pub-ink);border-color:transparent;font-weight:600}
+.filter button.on[data-f=adm]{background:var(--adm-bg);color:var(--adm-ink);border-color:transparent;font-weight:600}
+.filter button.on[data-f=other]{background:var(--oth-bg);color:var(--ink);border-color:transparent;font-weight:600}
+.home .filter{border:1px solid var(--line);border-radius:12px;background:var(--panel);display:flex;gap:24px;flex-wrap:wrap;padding:12px 16px;margin:18px 0}
+.home .filter .group+.group{margin-top:0}
+.filter.srcbar{border:0;padding:0;margin:4px 0 18px}   /* subject pages: 題目來源 under the title, single choice; 年份 stays in the side menu (user 2026-12-04 12:43) */
+main{flex:1;overflow-y:auto;padding:32px 40px 80px}
+.wrap{max-width:820px;margin:0 auto}
+.home .wrap{max-width:980px}
+.title{font-size:28px;margin:0 0 4px;font-weight:700}
+.meta{color:var(--muted);font-size:14px;margin-bottom:6px}
+.chip{display:inline-block;font-size:12px;border-radius:6px;padding:0 8px;margin-left:6px;vertical-align:2px}
+.chip.sw{background:var(--sw-bg);color:var(--sw-ink)}.chip.pub{background:var(--pub-bg);color:var(--pub-ink)}.chip.adm{background:var(--adm-bg);color:var(--adm-ink)}.chip.other{background:var(--oth-bg);color:var(--oth-ink)}
+.aliases{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.aliases span{background:var(--tag);border-radius:999px;padding:1px 10px;font-size:13px;color:var(--muted)}
+.also{font-size:14px;color:var(--muted);margin:6px 0 0}
+.also a{margin-left:4px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:24px 0 18px}
+.tabs button{border:0;background:none;color:var(--muted);font:inherit;font-size:16px;padding:8px 16px;margin-bottom:-2px;border-bottom:2px solid transparent;cursor:pointer}
+.tabs button.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+.tabs button small{font-size:13px;margin-left:4px}
+.pager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:20px 0}
+.pager button{min-width:36px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:4px 10px;font-size:14px;cursor:pointer}
+.pager button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pager button:disabled{opacity:.4;cursor:default}
+.pager .info{width:100%;text-align:center;font-size:13px;color:var(--muted)}
+h2{font-size:18px;margin:36px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--accent)}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:14px}
+.src{display:inline-block;font-size:12px;border-radius:6px;padding:1px 8px;margin-bottom:6px}
+.src.sw{background:var(--sw-bg);color:var(--sw-ink)}
+.src.pub{background:var(--pub-bg);color:var(--pub-ink)}
+.src.adm{background:var(--adm-bg);color:var(--adm-ink)}
+.src.other{background:var(--oth-bg);color:var(--oth-ink)}
+.stem{white-space:pre-wrap}
+.stem b{color:var(--muted);margin-right:4px}
+.opts{list-style:none;margin:8px 0 0;padding:0}
+.opts li{padding:2px 0 2px 1.6em;text-indent:-1.6em}
+.opts li.ok{color:var(--accent);font-weight:600}
+/* self-test: tap an option to answer; random quiz (user 2026-12-05 02:25) */
+:root{--bad:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bad:#f28b82}}
+.opts.quiz li{cursor:pointer;border-radius:6px}
+.opts.quiz:not(.done) li:hover{background:var(--tag)}
+.opts li.bad{color:var(--bad);font-weight:600}
+.opts li.ok.pick::after,.opts li.bad::after{margin-left:6px;font-weight:600}
+.opts li.ok.pick::after{content:'✓'}
+.opts li.bad::after{content:'✗'}
+.qzrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:14px 0 0;font-size:14px;color:var(--muted)}
+.qzbtn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:999px;padding:3px 16px;font:inherit;font-size:14px;cursor:pointer}
+.qzbtn.ghost{background:none;color:var(--accent)}
+.qzhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:18px 0 6px;font-size:14px;color:var(--muted)}
+.qzprog{height:4px;background:var(--line);border-radius:2px;margin-bottom:18px;overflow:hidden}
+.qzprog i{display:block;height:100%;background:var(--accent)}
+.qznext{margin-top:14px;text-align:right}
+.score{font-size:15px;color:var(--muted);margin:18px 0}
+.score b{font-size:32px;color:var(--ink);margin:0 4px;font-variant-numeric:tabular-nums}
+.ansbtn{margin-top:10px;border:1px solid var(--accent);background:none;color:var(--accent);border-radius:999px;padding:2px 14px;font:inherit;font-size:13px;cursor:pointer}
+.ansbtn.on{background:var(--accent-soft)}
+.ans{margin-top:8px;padding:8px 12px;border-radius:8px;background:var(--accent-soft);font-size:14px}
+.ans b{color:var(--accent)}
+.ans .fix{color:var(--muted);font-size:12px;margin-left:6px}
+.none{color:var(--muted)}
+.intro{color:var(--muted)}
+.about h3{font-size:16px;margin:20px 0 6px;color:var(--ink)}
+.about h3:first-child{margin-top:0}
+.about p,.about ol,.about ul{color:var(--muted);margin:0 0 8px}
+.about ol,.about ul{padding-left:1.4em}
+.about li{margin:3px 0}
+.about li b{color:var(--ink);font-weight:600}
+hr.sep{border:0;border-top:1px solid var(--line);margin:22px 0 4px}
+.headline{margin:22px 0 26px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}   /* 收錄題數: whole site, not filtered (user 2026-12-05 11:33) */
+.headline b{font-size:34px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2}
+.headline .lab{font-size:14px;color:var(--ink);font-weight:600}
+.headline .sub{font-size:13px;color:var(--muted)}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin:20px 0}
+.stats div{font-size:13px;color:var(--muted)}
+.stats b{display:block;font-size:26px;color:var(--ink);font-variant-numeric:tabular-nums}
+.ttabs{margin:24px 0 14px}
+.tslides{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;transition:height .2s}
+.tslides::-webkit-scrollbar{display:none}
+.tslide{flex:0 0 100%;min-width:0;scroll-snap-align:start}
+.tswrap+.tswrap .ttabs{margin-top:30px}
+/* 更新公告／規劃中 (home; data: Obsidian/Site/updates.md; user 2026-12-05 03:06) */
+.news{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:2px 18px;margin:1px}
+.news ul{margin:0;padding:0;list-style:none}
+.news li{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.news li:first-child{border-top:0}
+.news .ago{flex:0 0 5.5em;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.news .ty{flex:0 0 auto;font-size:12px;line-height:1.7;padding:0 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600;white-space:nowrap}
+.news .ty.q{background:#e3eefb;color:#2b5c9e}
+.news .ty.fix{background:#fdeedd;color:#a5521b}
+.tslides.eq{align-items:stretch}.tslides.eq .tslide{display:flex}.tslides.eq .news{flex:1}   /* panels share the tallest height: no blank gap */
+.news .dot{flex:0 0 10px;width:10px;height:10px;border:2px solid var(--muted);border-radius:50%;box-sizing:border-box;align-self:center}
+@media (prefers-color-scheme:dark){.news .ty.q{background:#1f2c3d;color:#8fb8ea}.news .ty.fix{background:#3a2a1c;color:#f0b27a}}
+.news .tx{font-size:15px;line-height:1.6}
+.news .new{margin-left:8px;font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.06em}
+@media (max-width:600px){.news li.n{flex-wrap:wrap;gap:4px 10px}.news .ago{flex-basis:auto}.news li.n .tx{flex-basis:100%}}
+.trend-empty{border:1px dashed var(--line);border-radius:10px;padding:28px 16px;color:var(--muted);font-size:14px;text-align:center}
+.trends{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;padding:1px}
+.trend{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:12px 16px}
+.trend.slot{background:none;border:1px dashed var(--line);min-height:96px}   /* empty slot: 6 per page (user 2026-12-05 01:15) */
+.trend h3{margin:0 0 6px;font-size:16px;line-height:1.45}
+.trend p{margin:0 0 10px;font-size:14px;line-height:1.6;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.8em}   /* always 3 lines, longer text ends in … (user 2026-12-05 01:17); full text on hover */
+.trend .links{display:flex;flex-wrap:wrap;gap:6px}
+.trend .links a{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:1px 10px;font-size:13px;text-decoration:none}
+.trend .links a:hover{text-decoration:underline}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.card h3{margin:0 0 4px;font-size:17px}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--accent)}
+.card .cnt{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.card ol{margin:10px 0 0;padding-left:1.4em;font-size:15px}
+.card ol li{padding:1px 0}
+.card ol a{color:var(--ink);text-decoration:none}
+.card ol a:hover{color:var(--accent)}
+.card ol .n{margin-left:6px}
+.card .sub{font-size:12px;color:var(--muted);margin:10px 0 -6px;letter-spacing:.06em}
+.mtabs{display:flex;gap:2px;margin:8px 0 -4px}
+.mtabs button{border:0;background:none;color:var(--muted);font:inherit;font-size:12px;letter-spacing:.06em;padding:2px 8px 2px 0;cursor:pointer}
+.mtabs button+button{padding-left:8px;border-left:1px solid var(--line)}
+.mtabs button.on{color:var(--accent);font-weight:600}
+table.years td .n{margin-left:6px;white-space:nowrap}
+table.years tr.grp td{background:var(--tag);color:var(--muted);font-size:12px;letter-spacing:.06em;padding:4px 12px;text-align:left}
+.building{color:var(--muted);font-size:14px;margin-top:8px}
+.notice{background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--muted)}
+table.years{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.years th,table.years td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+table.years th:first-child,table.years td:first-child{text-align:left}
+table.years thead th{color:var(--muted);font-weight:600;font-size:13px}
+table.years th{white-space:nowrap}
+table.years tr:last-child td{border-bottom:0}
+.tscroll{overflow-x:auto}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.foot{margin-top:36px;font-size:13px;color:var(--muted)}
+body.nonav nav{display:none}
+body.nonav #menuBtn{display:none!important}
+@media (max-width:820px){
+ #menuBtn{display:block}
+ .bar{padding:0 14px}
+ nav{position:fixed;top:var(--head);bottom:0;left:0;z-index:10;transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 24px rgba(0,0,0,.15)}
+ nav.open{transform:none}
+ main{padding:20px 16px 60px}
+ .title{font-size:24px}
+ .stats{gap:20px}
+ table.years{font-size:14px}
+ table.years th,table.years td{padding:8px 7px}
+ table.years td:first-child{min-width:8.5em}
+}
+@media (max-width:600px){   /* phones: slimmer menu without counts (user 2026-12-04 21:16) */
+ nav{width:min(230px,62vw)}
+ nav .n{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="bar"><button id="menuBtn" aria-label="選單">☰ 選單</button><a id="homeLink" href="index.html"><h1 id="siteTitle"></h1></a></div>
+ <div class="subjects" id="subjects"></div>
+</header>
+<div class="layout">
+<nav id="nav">
+ <div id="list"></div>
+ <div class="filter" id="sideFilter"></div>
+</nav>
+<main id="main"><div class="wrap" id="content"></div></main>
+</div>
+<script>
+const D = {"title":"歷年試題彙總","beta":true,"subjects":[{"id":"practice","name":"社工實務與直接服務","has":true},{"id":"policy","name":"社福政策及法規","has":true},{"id":"sw","name":"社會工作概論","has":true},{"id":"hbse","name":"人類行為與社會環境","has":true},{"id":"research","name":"研究方法","has":false}],"years":[115,114,113,112],"updated":"05-12-2026","kind":"about","updates":{"news":[{"t":"2026-12-05T03:07:00-05:00","type":"功能","text":"新增隨機測驗功能"},{"t":"2026-12-04T13:37:00-05:00","type":"功能","text":"新增政策動向及修法動向"},{"t":"2026-12-04T12:04:00-05:00","type":"維護","text":"分類修正"}],"plan":["新增社會工作研究法題目","新增行政法題目","新增社會學題目"]}};
+const PER_PAGE = 12;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// display only: a space between Chinese and Latin letters in names and aliases (not in exam text, not next to digits; user 2026-12-02 22:38)
+const HAN = '[\\u3400-\\u4dbf\\u4e00-\\u9fff]';
+const sp = s => String(s).replace(new RegExp('('+HAN+')([A-Za-z])','g'),'$1 $2').replace(new RegExp('([A-Za-z])('+HAN+')','g'),'$1 $2');
+const nm = s => esc(sp(s));
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n).toLocaleString('en-US');   // 1234 -> 1,234
+const content=$('content'), nav=$('nav'), main=$('main'), list=$('list');
+const SRC = [['sw','社工師'],['pub','公職社工'],['adm','社會行政'],['other','其他考試']];   // order of tags and buttons; 公職社工 shortened (user 2026-12-04 12:45)
+const SRCNAME = Object.fromEntries(SRC);
+const HIDE = new Set(D.hide||[]);   // sources this subject's exam classes never test (build_site.py NO_SRC)
+const SRCP = SRC.filter(([k])=>!HIDE.has(k));   // tags and buttons shown on this page
+let policyTab = '概念';   // overview: 社福政策 card shows 常考概念 or 常考法規
+const SUBJ = Object.fromEntries(D.subjects.map(s=>[s.id,s]));
+const HOME = D.kind==='home';
+const ABOUT = D.kind==='about';   // 關於我們 page after the subjects (user 2026-12-05 11:29)
+const EMPTY = !HOME && !ABOUT && !D.items.length;
+const openCats = new Set();
+let S = {name:'', f:new Set(), y:new Set(), tab:'', p:1};
+
+function readHash(){
+  const h = decodeURIComponent(location.hash.slice(1)); const i = h.indexOf('?');
+  const qs = new URLSearchParams(i<0 ? '' : h.slice(i+1));
+  const set = (k, ok) => new Set((qs.get(k)||'').split(',').filter(ok));
+  S = {name: HOME || ABOUT ? '' : (i<0 ? h : h.slice(0,i)),
+       f: new Set([...set('f', x=>x in SRCNAME && !HIDE.has(x))].slice(0,1)),   // 題目來源 is single choice (user 2026-12-02 22:38)
+       y: new Set([...set('y', x=>/^\d+$/.test(x))].map(Number)),
+       tab: qs.get('tab')==='mc' ? 'mc' : (qs.get('tab')==='e' ? 'e' : ''),
+       p: Math.max(1, parseInt(qs.get('p'))||1), qz: qs.get('qz')==='1'};
+}
+function hashOf(o, st0){
+  const st = Object.assign({}, st0||S, o); const q = [];
+  if (st.f.size) q.push('f=' + SRC.map(a=>a[0]).filter(x=>st.f.has(x)).join(','));
+  if (st.y.size) q.push('y=' + [...st.y].sort((a,b)=>b-a).join(','));
+  if (st.name && st.tab) q.push('tab=' + st.tab);
+  if (st.name && st.tab==='mc' && st.p>1) q.push('p=' + st.p);
+  if (o.qz) q.push('qz=1');   // random quiz view; dropped by any other link or filter
+  const h = '#' + encodeURIComponent(st.name||'') + (q.length ? '?' + q.join('&') : '');
+  return h === '#' ? '' : h;
+}
+const pageLink = (sid, name) => (sid ? sid + '.html' : 'index.html') + hashOf({name: name||'', tab:'', p:1});
+const aboutLink = () => 'about.html' + hashOf({name:'', tab:'', p:1});   // keeps the filters for the way back
+function go(o){ const h = hashOf(o); if (!h) history.pushState(null,'',location.pathname), show(); else location.hash = h; }
+const keep = x => (!S.f.size || S.f.has(x.t)) && (!S.y.size || S.y.has(x.y));
+const keepYT = a => keep({y:a[0], t:a[1]});
+const count = n => n.essays.filter(keep).length + n.mcs.filter(keep).length;
+const uniqueCount = items => new Set(items.flatMap(n => n.essays.filter(keep).map(x=>'e'+x.src).concat(n.mcs.filter(keep).map(x=>'m'+x.src)))).size;
+
+function header(){
+  $('siteTitle').innerHTML = esc(D.title) + (D.beta ? '<span class="beta">beta</span>' : '');
+  $('homeLink').setAttribute('href', pageLink('', ''));
+  $('subjects').innerHTML = `<a href="${pageLink('','')}" class="${HOME ? 'on' : ''}">主頁</a>` +   // 主頁 tab before the subjects (user 2026-12-04 00:41, 00:45)
+    D.subjects.map(s =>
+    `<a href="${pageLink(s.id,'')}" class="${!HOME && s.id===D.cur ? 'on' : ''}${s.has ? '' : ' empty'}">${esc(s.name)}</a>`).join('')
+    + `<a href="${aboutLink()}" class="${ABOUT ? 'on' : ''}">關於我們</a>`;
+  const on = $('subjects').querySelector('a.on'); if (on && on.scrollIntoView) on.scrollIntoView({block:'nearest', inline:'nearest'});
+}
+const srcBtns = () => `<div class="btns" id="srcBtns"><button data-f="all" class="${S.f.size?'':'on'}">全部</button>${SRCP.map(([k,v])=>`<button data-f="${k}" class="${S.f.has(k)?'on':''}">${v}</button>`).join('')}</div>`;
+const yearHTML = () => `<div class="group"><div class="label">年份</div><div class="btns" id="yearBtns"><button data-y="all" class="${S.y.size?'':'on'}">全部</button>`
+   + D.years.map(y=>`<button data-y="${y}" class="${S.y.has(y)?'on':''}">${y}</button>`).join('') + '</div></div>';
+function filterHTML(){   // 主頁: both filters in one box
+  return `<div class="group"><div class="label">題目來源</div>${srcBtns()}</div>` + yearHTML();
+}
+const srcBar = () => `<div class="filter srcbar">${srcBtns()}</div>`;   // subject pages: under the title
+function filtLabel(){
+  let h = '';   // 題目來源 is shown by the buttons under the title; only 年份 here (user 2026-12-04 12:43)
+  if (S.y.size) h += `<span class="chip" style="background:var(--tag);color:var(--muted)">${[...S.y].sort((a,b)=>b-a).join('、')} 年</span>`;
+  return h;
+}
+const legendTags = SRCP.map(([k,v])=>`<span class="src ${k}">${v}</span>`).join('');
+const legend = '<p class="intro">出處標籤顏色：</p><div class="legend">' + legendTags + '</div>';   // 主頁
+const building = () => `建置中，尚無試卷（最後更新日：${D.updated}）`;
+
+/* ---------- 社會趨勢 (home page; static cards from SW/claude/trend-index.md, user 2026-12-04 14:25) ---------- */
+const SLOTS = 6;   // cards per page; empty slots stay visible so the user can fill them (user 2026-12-05 01:15)
+function trendsHTML(){
+  const T = D.trends; if (!T || !T.groups.length) return '';
+  const card = c => `<div class="trend"><h3>${esc(c.title)}</h3>${c.desc ? `<p title="${esc(c.desc)}">${esc(c.desc)}</p>` : ''}`
+    + (c.links.length ? '<div class="links">' + c.links.map(([n, s]) => `<a href="${pageLink(s, n)}">${nm(n)}</a>`).join('') + '</div>' : '') + '</div>';
+  return slider(T.groups.map(   // no heading or note line (user 2026-12-04 14:35)
+    g => [g.label, '<div class="trends">' + g.cards.slice(0, SLOTS).map(card).join('') + '<div class="trend slot"></div>'.repeat(Math.max(0, SLOTS - g.cards.length)) + '</div>']));
+}
+// tabs + swipeable slides sharing one space (社會趨勢; 更新公告／規劃中)
+function slider(pages, eq){
+  let h = '<div class="tswrap">';
+  if (pages.length > 1) h += '<div class="tabs ttabs">' + pages.map(([label], i) => `<button class="${i ? '' : 'on'}" onclick="trendGo(this, ${i})">${esc(label)}</button>`).join('') + '</div>';
+  return h + `<div class="tslides${eq ? ' eq' : ''}" onscroll="trendSync(this)">` + pages.map(([, body]) => `<section class="tslide">${body}</section>`).join('') + '</div></div>';
+}
+function trendGo(b, i){ const el = b.closest('.tswrap').querySelector('.tslides'); el.scrollTo({left: i * el.clientWidth, behavior: 'smooth'}); }
+function trendSync(el){   // swipe or tab: mark the tab; the height stays at the tallest page so the content below does not jump (user 2026-12-05 01:15)
+  const i = Math.round(el.scrollLeft / el.clientWidth);
+  el.closest('.tswrap').querySelectorAll('.ttabs button').forEach((b, k) => b.classList.toggle('on', k === i));
+  el.style.height = Math.max(...[...el.children].map(c => c.offsetHeight)) + 'px';
+}
+/* ---------- 更新公告／規劃中 (home; Obsidian/Site/updates.md; user 2026-12-05 03:06) ---------- */
+function ago(iso){   // 幾分鐘前、幾小時前、幾日前、幾週前; older than 4 weeks: the date
+  const t = new Date(iso), m = (Date.now() - t) / 60000;
+  if (m < 60) return Math.max(1, Math.floor(m)) + ' 分鐘前';
+  if (m < 1440) return Math.floor(m / 60) + ' 小時前';
+  const d = Math.floor(m / 1440);
+  if (d < 7) return d + ' 日前';
+  if (d < 28) return Math.floor(d / 7) + ' 週前';
+  return [t.getDate(), t.getMonth() + 1, t.getFullYear()].map(x => String(x).padStart(2, '0')).join('-');
+}
+const NTYPE = {'功能': '', '題目': 'q', '修正': 'fix'};
+function updatesHTML(){   // 更新 then 排期, one above the other on the 關於我們 page (user 2026-12-05 11:29; were swipeable tabs 最新／規劃中 on 主頁)
+  const U = D.updates; if (!U) return '';
+  const pages = [];
+  if (U.news.length) pages.push(['更新', '<div class="news"><ul>' + U.news.map((n, i) => {
+    const fresh = !i && Date.now() - new Date(n.t) < 7 * 864e5;   // NEW: only the latest entry, within 7 days (user 03:22)
+    return `<li class="n"><span class="ago" title="${esc(n.t.slice(0, 16).replace('T', ' '))}">${ago(n.t)}</span><span class="ty ${NTYPE[n.type] ?? ''}">${esc(n.type)}</span><span class="tx">${esc(n.text)}${fresh ? '<span class="new">NEW</span>' : ''}</span></li>`; }).join('') + '</ul></div>']);
+  if (U.plan.length) pages.push(['排期', '<div class="news"><ul>' + U.plan.map(p => `<li><span class="dot"></span><span class="tx">${esc(p)}</span></li>`).join('') + '</ul></div>']);
+  return pages.map(([label, body]) => `<h2>${label}</h2>${body}`).join('');
+}
+function aboutPage(){
+  content.innerHTML = `<div class="home"><div class="title">關於我們</div>${updatesHTML()}</div>`;
+  document.title = '關於我們｜' + D.title;
+}
+/* ---------- overview page ---------- */
+function home(){
+  const Q = D.allq.filter(a=>keep({y:a[1], t:a[2]}));
+  const P = D.papers.filter(a=>keep({y:a[1], t:a[2]}));
+  const E = Q.filter(a=>a[3]).length, M = Q.length - E;
+  let h = `<div class="home"><div class="about">
+  <ul>
+  <li>本網為開源題庫專案，提供完全免費、無廣告的學習體驗。</li>
+  <li>適用於備考社工師、社會行政、公職社工師及研究所。</li>
+  <li>收錄題目均來自考選部考畢試題查詢平台。</li>
+  <li>以試題為中心，以概念為基礎。列出熱門考點與歷年趨勢，幫助讀者判斷命題趨勢。</li>
+  <li>附線上隨機測驗功能，克服國家考試的挑戰。</li>
+  <li>本網仍在建置中，部分功能尚未完整。</li>
+  </ul>
+  </div>
+  <div class="headline"><span class="lab">收錄題數</span><b>${fmt(D.allq.length)}</b><span class="sub">${fmt(D.papers.length)} 份試卷・${Math.min(...D.years)}–${Math.max(...D.years)} 年</span></div>
+  ${trendsHTML()}
+  <hr class="sep">
+  <div class="filter">${filterHTML()}</div>
+  <div class="stats"><div><b>${fmt(P.length)}</b>份試卷</div><div><b>${fmt(E)}</b>申論題</div><div><b>${fmt(M)}</b>測驗題</div></div>
+  <h2>考試熱門重點</h2>
+  <div class="cards">`;
+  for (const s of D.subjects){
+    const sq = Q.filter(a=>a[0]===s.id), se = sq.filter(a=>a[3]).length;
+    if (s.has && !sq.length) continue;   // no questions under the filters: hide the card
+    h += `<div class="card"><h3><a href="${pageLink(s.id,'')}">${esc(s.name)}</a></h3>`;
+    if (!s.has){ h += `<div class="building">${building()}</div></div>`; continue; }
+    h += `<div class="cnt">申論 ${fmt(se)}・測驗 ${fmt(sq.length-se)}</div>`;
+    const top = secs => D.items.filter(it=>secs.includes(it.sec)).map(it=>({it, k:(it.cnt[s.id]||[]).filter(keepYT).length})).filter(x=>x.k)
+      .sort((a,b)=>b.k-a.k || a.it.name.localeCompare(b.it.name)).slice(0, 8);
+    const ol = (label, t) => t.length ? `<div class="sub">${label}</div><ol>` + t.map(x=>`<li><a href="${pageLink(s.id, x.it.name)}">${nm(x.it.name)}</a><span class="n">${fmt(x.k)}</span></li>`).join('') + '</ol>' : '';
+    const tc = top(['主題','概念']), tl = s.id==='policy' ? top(['法規']) : [];
+    let lists;
+    if (tl.length && tc.length){   // 社福政策: two small tabs keep the card as long as the others
+      const t = policyTab==='法規' ? tl : tc;
+      lists = `<div class="mtabs"><button data-mt="概念" class="${policyTab==='概念'?'on':''}">常考概念</button><button data-mt="法規" class="${policyTab==='法規'?'on':''}">常考法規</button></div>` + ol('', t).replace('<div class="sub"></div>','');
+    } else lists = ol('常考概念', tc) + ol('常考法規', tl);
+    h += lists || '<div class="building">（篩選條件下無題目）</div>';
+    h += '</div>';
+  }
+  h += `</div>
+  ${legend}<p class="foot">題數是試卷中的題目數。常考清單依各概念、法規的收錄題數排列，同一題可能出現在多個概念或法規中。最後更新日：${D.updated}</p></div>`;
+  content.innerHTML = h; document.title = D.title;
+}
+
+/* ---------- subject page ---------- */
+function renderList(){
+  let h = '', lastSec = '';
+  const cur = D.items.find(n=>n.name===S.name);
+  if (cur) openCats.add(cur.cat);
+  for (const c of D.cats){
+    const items = D.items.filter(n => n.cat===c);
+    if (!items.length) continue;
+    if (items[0].sec !== lastSec){ lastSec = items[0].sec; h += `<div class="sec">${esc(lastSec)}</div>`; }
+    if (items[0].sec === '主題'){   // 主題: items listed directly, no group
+      for (const n of items){ const k=count(n);   // 主題 items stay visible at 0 (greyed): no group to open (user 2026-12-02 22:54)
+        h += `<a href="${hashOf({name:n.name, tab:'', p:1})}" class="${n.name===S.name?'active ':''}${k?'':'dim'}"><span>${nm(n.name)}</span><span class="n">${fmt(k)}</span></a>`; }
+      continue;
+    }
+    const open = openCats.has(c);
+    const total = uniqueCount(items);   // a question in several items of the group is counted once
+    h += `<button class="cat${open?' open':''}" data-cat="${esc(c)}"><span><span class="arrow">▸</span>${esc(items[0].label)}</span><span class="n">${fmt(total)}</span></button><div class="items">`;
+    for (const n of items){ const k=count(n);
+      if (!k && n.name!==S.name) continue;   // hide items with no questions under the filters (groups stay)
+      h += `<a href="${hashOf({name:n.name, tab:'', p:1})}" class="${n.name===S.name?'active ':''}${k?'':'dim'}"><span>${nm(n.name)}</span><span class="n">${fmt(k)}</span></a>`; }
+    h += '</div>';
+  }
+  list.innerHTML = h;
+  $('sideFilter').innerHTML = yearHTML();
+}
+function q(item, i, opts, quiz){
+  let h = `<div class="q">${item.src?`<span class="src ${item.t}">${esc(item.src)}</span>`:''}<div class="stem"><b>${i}.</b>${esc(item.q)}</div>`;
+  if (opts){
+    const a = (D.ans || {})[item.src];   // 解答: only questions with a checked answer (answer stage 2, 2026-12-05)
+    h += `<ul class="opts${a ? ' quiz' : ''}"${a ? ` data-a="${esc(a)}"` : ''}>` + item.opts.map(o=>`<li data-k="${esc(o[0])}">${esc(o)}</li>`).join('') + '</ul>';
+    if (a) h += (quiz ? '' : `<button class="ansbtn" data-a="${esc(a)}">解答</button>`) + '<div class="ans" hidden></div>';   // quiz: the answer shows after a pick
+  }
+  return h + '</div>';
+}
+// mark one question: the pick (✓ or ✗), every correct option, and the answer box
+function mark(qd, pick){
+  const ul = qd.querySelector('.opts'), a = ul.dataset.a, ks = ansKeys(a), box = qd.querySelector('.ans'), ab = qd.querySelector('.ansbtn');
+  ul.classList.add('done');
+  qd.querySelectorAll('.opts li').forEach(li => { li.classList.toggle('ok', ks.includes(li.dataset.k)); li.classList.toggle('pick', li===pick);
+    li.classList.toggle('bad', li===pick && !ks.includes(li.dataset.k)); });
+  box.innerHTML = ansText(a); box.hidden = false;
+  if (ab){ ab.classList.add('on'); ab.textContent = '隱藏解答'; }
+  return !ks.length || ks.includes(pick && pick.dataset.k);   // 一律給分 counts as right
+}
+function unmark(qd){
+  qd.querySelector('.opts').classList.remove('done');
+  qd.querySelectorAll('.opts li').forEach(li => li.classList.remove('ok','bad','pick'));
+}
+const ansKeys = a => /^[A-D]$/.test(a) ? [a] : a.includes('均給分') ? a.split(' ')[0].split('或').filter(x => /^[A-D]$/.test(x)) : [];
+const ansText = a => /^[A-D]$/.test(a) ? `答案：<b>${a}</b>`
+  : a.includes('均給分') ? `答案：<b>${esc(a.replace(/\s*均給分$/, ''))}</b> 均給分<span class="fix">（考選部更正答案）</span>`
+  : `本題<b>${esc(a)}</b><span class="fix">（考選部更正答案）</span>`;
+function pager(page, pages, total){
+  if (pages <= 1) return '';
+  let h = `<div class="pager"><button data-p="${page-1}" ${page<=1?'disabled':''}>‹ 上一頁</button>`;
+  for (let i=1;i<=pages;i++) h += `<button data-p="${i}" class="${i===page?'on':''}">${i}</button>`;
+  h += `<button data-p="${page+1}" ${page>=pages?'disabled':''}>下一頁 ›</button>`;
+  const a=(page-1)*PER_PAGE+1, b=Math.min(page*PER_PAGE,total);
+  return h + `<div class="info">第 ${fmt(a)}–${fmt(b)} 題，共 ${fmt(total)} 題</div></div>`;
+}
+// 近5年考試趨勢 (formerly 本科熱門考點; user 2026-12-04 11:59): top items of this subject in the latest 5 years
+// (all years while there are fewer than 5), under the side filters (user 2026-12-02 22:38). 合計 = the years shown.
+// 社福政策 = policy + law, so it lists 主題/概念 and 法規 separately (half each).
+function hotTable(){
+  const recent = [...D.years].sort((a,b)=>b-a).slice(0, 5);
+  const years = S.y.size ? recent.filter(y=>S.y.has(y)) : recent;
+  const rowsOf = (secs, n) => D.items.filter(it=>secs.includes(it.sec) && it.cat!=='未分類').map(it=>{   // 未分類 is not a 考點
+      const xs = it.essays.concat(it.mcs).filter(keep);
+      const per = years.map(y=>xs.filter(x=>x.y===y).length);
+      return {it, per, tot: per.reduce((a,b)=>a+b, 0)}; })
+    .filter(r=>r.tot).sort((a,b)=>b.tot-a.tot || a.it.name.localeCompare(b.it.name)).slice(0, n);
+  const groups = D.cur==='policy' ? [['主題與概念', rowsOf(['主題','概念'], 4)], ['法規', rowsOf(['法規'], 4)]]
+                                  : [['', rowsOf(['主題','概念','法規'], 8)]];
+  if (!groups.some(g=>g[1].length)) return '';
+  let h = `<h2>近5年考試趨勢</h2><div class="tscroll"><table class="years"><thead><tr><th>${D.items.some(n=>n.sec==='法規')?'主題／概念／法規':'主題／概念'}</th>${years.map(y=>`<th>${y}年</th>`).join('')}<th>合計</th></tr></thead><tbody>`;
+  for (const [label, rows] of groups){
+    if (!rows.length) continue;
+    if (label) h += `<tr class="grp"><td colspan="${years.length+2}">${label}</td></tr>`;
+    for (const r of rows)
+      h += `<tr><td><a href="${hashOf({name:r.it.name, tab:'', p:1})}">${nm(r.it.name)}</a><span class="n">${esc(r.it.sec)}</span></td>${r.per.map(n=>`<td>${fmt(n)}</td>`).join('')}<td><b>${fmt(r.tot)}</b></td></tr>`;
+  }
+  return h + '</tbody></table></div>';
+}
+/* ---------- random quiz: 15 answered MC questions from this subject or item, under the filters (user 2026-12-05 02:25) ---------- */
+const QN = 15;   // user 2026-12-05 02:56 (was 10)
+let QZ = null;   // {key, list, i, right, wrong, picked}
+const answered = x => (D.ans||{})[x.src] && keep(x);
+function quizPool(){
+  const n = D.items.find(x => x.name===S.name);
+  const xs = n ? n.mcs : D.items.flatMap(x => x.mcs);
+  const seen = new Set(); return xs.filter(x => answered(x) && !seen.has(x.src) && seen.add(x.src));
+}
+const quizKey = () => [S.name, [...S.f].join(), [...S.y].sort().join()].join('|');
+function quizBtn(k){
+  return k ? `<div class="qzrow"><button class="qzbtn" data-qz="1">隨機出題</button><span>從${S.name ? '本項' : '本科'} ${fmt(k)} 題抽選 ${Math.min(QN, k)} 題</span></div>` : '';
+}
+function quiz(){
+  if (!QZ || QZ.key !== quizKey()){
+    const p = quizPool();
+    for (let i = p.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
+    QZ = {key: quizKey(), list: p.slice(0, QN), i: 0, right: 0, wrong: [], picked: false};
+  }
+  const scope = S.name ? nm(S.name) : esc(D.name), N = QZ.list.length;
+  let h = `<div class="title">隨機出題${filtLabel()}</div><div class="meta">${scope}${S.f.size ? '・' + esc(SRCNAME[[...S.f][0]]) : ''}</div>`;
+  if (!N){ h += '<p class="none">（篩選條件下沒有可出題的測驗題）</p>'; }
+  else if (QZ.i < N){
+    h += `<div class="qzhead"><span>第 ${QZ.i + 1} / ${N} 題</span><span>答對 ${QZ.right} 題</span></div><div class="qzprog"><i style="width:${QZ.i / N * 100}%"></i></div>`;
+    h += q(QZ.list[QZ.i], QZ.i + 1, true, true);
+    h += `<div class="qznext" ${QZ.picked ? '' : 'hidden'}><button class="qzbtn" data-qnext="1">${QZ.i + 1 < N ? '下一題 ›' : '看結果'}</button></div>`;
+  } else {
+    h += `<div class="score">答對<b>${QZ.right}</b>/ ${N} 題</div>`;
+    if (QZ.wrong.length){
+      h += '<h2>答錯的題目</h2>' + QZ.wrong.map(([x, k]) => q(x, QZ.list.indexOf(x) + 1, true, true)).join('');
+    }
+  }
+  h += `<div class="qzrow" style="margin-top:24px">${N ? '<button class="qzbtn" data-qz="1">再來一次</button>' : ''}<button class="qzbtn ghost" data-qexit="1">返回${S.name ? '本項' : '本科'}</button></div>`;
+  content.innerHTML = h; main.scrollTop = 0;
+  if (QZ.i >= N) content.querySelectorAll('.q').forEach((qd, j) => {   // wrong answers: show the pick and the right option
+    const k = QZ.wrong[j][1]; mark(qd, [...qd.querySelectorAll('.opts li')].find(li => li.dataset.k===k)); });
+  document.title = '隨機出題｜' + D.name;
+}
+function subjectHome(){
+  const Q = D.allq.filter(a=>keep({y:a[1], t:a[2]})), E = Q.filter(a=>a[3]).length;
+  const nL = D.items.some(n=>n.sec==='法規');
+  content.innerHTML = `<div class="title">${esc(D.name)}${filtLabel()}</div>${srcBar()}
+  ${(D.intro||'').split('\n\n').filter(Boolean).map(t=>`<p class="intro">${esc(t)}</p>`).join('')}
+  <div class="stats"><div><b>${fmt(E)}</b>申論題</div><div><b>${fmt(Q.length-E)}</b>測驗題</div></div>
+  ${quizBtn(quizPool().length)}
+  ${hotTable()}`;
+  document.title = D.name + '｜' + D.title;
+}
+function also(n){
+  const parts = D.subjects.filter(s=>s.id!==D.cur && n.other[s.id]).map(s=>({s, k:n.other[s.id].filter(keepYT).length})).filter(x=>x.k);
+  if (!parts.length) return '';
+  return '<p class="also">其他科目也考：' + parts.map(x=>`<a href="${pageLink(x.s.id, n.name)}">${esc(x.s.name)} ${fmt(x.k)} 題</a>`).join('、') + '</p>';
+}
+function show(){
+  readHash(); header();
+  if (HOME){ home(); return; }
+  if (ABOUT){ aboutPage(); return; }
+  if (EMPTY){ content.innerHTML = `<div class="title">${esc(D.name)}</div><div class="notice">${building()}</div>`; document.title = D.name + '｜' + D.title; return; }
+  renderList();
+  const n = D.items.find(x => x.name===S.name);
+  if (S.qz && (n || !S.name)){ quiz(); return; }
+  if (!n){ subjectHome(); return; }
+  const E = n.essays.filter(keep), M = n.mcs.filter(keep);
+  const tab = S.tab || (M.length || !E.length ? 'mc' : 'e');   // 測驗題 first and default (user 2026-12-05 02:56)
+  let h = `<div class="title">${nm(n.name)}${filtLabel()}</div><div class="meta">${esc(n.sec==='法規' ? '法規・'+n.label : n.label)}</div>${srcBar()}`;
+  if (n.aliases.length) h += '<div class="aliases">' + n.aliases.map(a=>`<span>${nm(a)}</span>`).join('') + '</div>';
+  h += also(n);
+  h += quizBtn(quizPool().length);
+  h += `<div class="tabs"><button data-tab="mc" class="${tab==='mc'?'on':''}">測驗題<small>${fmt(M.length)}</small></button><button data-tab="e" class="${tab==='e'?'on':''}">申論題<small>${fmt(E.length)}</small></button></div>`;
+  if (tab==='e'){
+    h += E.length ? E.map((x,i)=>q(x,i+1,false)).join('') : '<p class="none">（無）</p>';
+  } else {
+    const pages = Math.max(1, Math.ceil(M.length/PER_PAGE)); const page = Math.min(S.p, pages);
+    const start = (page-1)*PER_PAGE;
+    h += M.length ? M.slice(start, start+PER_PAGE).map((x,i)=>q(x,start+i+1,true)).join('') + pager(page, pages, M.length) : '<p class="none">（無）</p>';
+  }
+  content.innerHTML = h; main.scrollTop = 0;
+  document.title = sp(n.name) + '｜' + D.name;
+}
+if (HOME || ABOUT || EMPTY) document.body.classList.add('nonav');
+document.addEventListener('click', e => {
+  const ab = e.target.closest('.ansbtn');
+  if (ab){
+    const qd = ab.closest('.q'), box = ab.nextElementSibling;
+    if (box.hidden) mark(qd, null);
+    else { box.hidden = true; ab.classList.remove('on'); ab.textContent = '解答'; unmark(qd); }   // hiding resets the question, so it can be tried again
+    return;
+  }
+  const li = e.target.closest('.opts.quiz:not(.done) li');
+  if (li){
+    const ok = mark(li.closest('.q'), li);
+    if (S.qz && QZ && !QZ.picked){ QZ.picked = true; if (ok) QZ.right++; else QZ.wrong.push([QZ.list[QZ.i], li.dataset.k]);
+      const nx = content.querySelector('.qznext'); if (nx) nx.hidden = false; const hd = content.querySelector('.qzhead span:last-child'); if (hd) hd.textContent = `答對 ${QZ.right} 題`; }
+    return;
+  }
+  if (e.target.closest('[data-qnext]')){ QZ.i++; QZ.picked = false; quiz(); return; }
+  if (e.target.closest('[data-qz]')){ QZ = null; if (S.qz) quiz(); else go({qz:1}); return; }
+  if (e.target.closest('[data-qexit]')){ go({qz:0}); return; }
+  const b = e.target.closest('#srcBtns button, #yearBtns button');
+  if (b){
+    if (b.dataset.f){ go({f: new Set(b.dataset.f==='all' ? [] : [b.dataset.f]), p:1}); }
+    else { const y = new Set(S.y); if (b.dataset.y==='all') y.clear(); else { const v=+b.dataset.y; y.has(v) ? y.delete(v) : y.add(v); } go({y, p:1}); }
+    return;
+  }
+  const mt = e.target.closest('.mtabs button');
+  if (mt){ policyTab = mt.dataset.mt; home(); return; }
+  const c = e.target.closest('#list .cat');
+  if (c){ const k=c.dataset.cat; openCats.has(k)?openCats.delete(k):openCats.add(k); c.classList.toggle('open'); return; }
+  if (e.target.closest('#list a')) nav.classList.remove('open');
+  const t = e.target.closest('.tabs:not(.ttabs) button');   // .ttabs = 社會趨勢 slides (own onclick)
+  if (t){ go({tab:t.dataset.tab, p:1}); return; }   // fixed 2026-12-04: this line had been swallowed by the comment above
+  const p = e.target.closest('.pager button'); if (p && !p.disabled) go({tab:'mc', p:+p.dataset.p});
+});
+$('menuBtn').addEventListener('click', () => nav.classList.toggle('open'));
+window.addEventListener('hashchange', show);
+window.addEventListener('popstate', show);
+show();
+</script>
+</body>
+</html>
