@@ -26,6 +26,7 @@ def find_sw():
 SW = find_sw()
 sys.path.insert(0, os.path.join(SW, 'claude', 'scripts'))
 from concept import ROOT, HOLD, parse, tag, render_e, render_mc
+from laws import excluded as admin_law   # pure 行政法 questions (essay 1 of the 公職社工 行政法與福利政策 papers): not shown (user 2026-12-05 00:34)
 try:
     from extras import PAGE_OVERRIDE   # single questions shown on another subject page (classification lives in the SW vault)
 except ImportError:
@@ -224,7 +225,7 @@ def main():
     for f in sorted(glob.glob(ROOT + '/*/*.md')):
         sid = folder2id.get(os.path.basename(os.path.dirname(f)))
         if not sid or os.path.basename(os.path.dirname(f)) in HOLD: continue   # HOLD: folders on hold (研究方法, user 2026-12-04 23:57)
-        qs = parse(f)
+        qs = [q for q in parse(f) if not admin_law(q)]
         if qs:
             papers.append([sid, qs[0]['y'], src_type(qs[0]['cls'])])
         for q in qs:
