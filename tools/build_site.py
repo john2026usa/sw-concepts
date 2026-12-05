@@ -25,7 +25,7 @@ def find_sw():
     sys.exit('SW vault not found; pass --sw <path to Obsidian/SW>')
 SW = find_sw()
 sys.path.insert(0, os.path.join(SW, 'claude', 'scripts'))
-from concept import ROOT, parse, tag, render_e, render_mc
+from concept import ROOT, HOLD, parse, tag, render_e, render_mc
 try:
     from extras import PAGE_OVERRIDE   # single questions shown on another subject page (classification lives in the SW vault)
 except ImportError:
@@ -199,6 +199,21 @@ def read_trends(hitems):
     if not any(g['cards'] for g in groups): return None
     return {'updated': f'{upd.group(3)}-{upd.group(2)}-{upd.group(1)}' if upd else '', 'groups': groups}
 
+def load_answers():
+    """tag text -> answer for MC questions whose paper has an answer md (references/exam-answers) and an original
+    question PDF (exam_paper_pdf/question_paper, option order checked by check_option_order.py). Others get no 解答 button."""
+    A, qpdf = {}, os.path.join(os.path.dirname(SW), 'exam_paper_pdf', 'question_paper')
+    for f in sorted(glob.glob(ROOT + '/*/*.md')):
+        folder = os.path.basename(os.path.dirname(f))
+        if folder in HOLD: continue
+        name = os.path.basename(f)[:-3].replace('(C)', '')
+        af = os.path.join(SW, 'references', 'exam-answers', folder, name + 'A.md')
+        if not os.path.exists(af) or not os.path.exists(os.path.join(qpdf, name + '.pdf')): continue
+        ans = dict(re.findall(r'(?m)^(\d+)\. (.+)$', open(af, encoding='utf-8').read().split('---', 2)[2]))
+        for q in parse(f):
+            if q['sec'] == 'mc' and str(q['n']) in ans: A[tag(q)[1:-1]] = ans[str(q['n'])].strip()
+    return A
+
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else REPO
     if out.endswith('.html'): out = os.path.dirname(out)
@@ -208,7 +223,7 @@ def main():
     tag2id, allq, papers, byid = {}, [], [], {}
     for f in sorted(glob.glob(ROOT + '/*/*.md')):
         sid = folder2id.get(os.path.basename(os.path.dirname(f)))
-        if not sid: continue
+        if not sid or os.path.basename(os.path.dirname(f)) in HOLD: continue   # HOLD: folders on hold (研究方法, user 2026-12-04 23:57)
         qs = parse(f)
         if qs:
             papers.append([sid, qs[0]['y'], src_type(qs[0]['cls'])])
@@ -239,6 +254,7 @@ def main():
         for x in it['essays'] + it['mcs']:
             o.setdefault(x['s'], []).append([x['y'], x['t']])
         return o
+    ANS = load_answers()   # 解答 button (answer stage 2, user 2026-12-05)
     common = {'title': TITLE, 'beta': BETA, 'subjects': subjects, 'years': years, 'updated': updated}
     # overview
     split_items, merge_items = method_views(items)
@@ -281,11 +297,13 @@ def main():
         cats = [c for c in order if any(n['cat'] == c for n in page_items)] + \
                sorted({n['cat'] for n in page_items} - set(order))
         data = dict(common, kind='subject', cur=sid, name=sname, cats=cats, items=page_items, hide=NO_SRC.get(sid, []), intro=SUBJECT_INTRO.get(sid, ''),
-                    allq=[q for q in allq if q[0] == sid])
+                    allq=[q for q in allq if q[0] == sid],
+                    ans={x['src']: ANS[x['src']] for n in page_items for x in n['mcs'] if x['src'] in ANS})
         write(out, sid + '.html', sname + '｜' + TITLE, data)
         report.append(f'{sid}.html: {len(page_items)} items, {sum(len(n["essays"]) for n in page_items)} essay + '
                       f'{sum(len(n["mcs"]) for n in page_items)} MC entries')
     print(f'index.html: {len(allq)} questions, {len(papers)} papers, {len(items)} items; updated {updated}')
+    print(f'answers: {len(ANS)} MC questions have a 解答 button')
     print('\n'.join(report))
 
 def write(out, name, title, data):

@@ -86,6 +86,12 @@ h2{font-size:18px;margin:36px 0 14px;padding-bottom:6px;border-bottom:2px solid 
 .stem b{color:var(--muted);margin-right:4px}
 .opts{list-style:none;margin:8px 0 0;padding:0}
 .opts li{padding:2px 0 2px 1.6em;text-indent:-1.6em}
+.opts li.ok{color:var(--accent);font-weight:600}
+.ansbtn{margin-top:10px;border:1px solid var(--accent);background:none;color:var(--accent);border-radius:999px;padding:2px 14px;font:inherit;font-size:13px;cursor:pointer}
+.ansbtn.on{background:var(--accent-soft)}
+.ans{margin-top:8px;padding:8px 12px;border-radius:8px;background:var(--accent-soft);font-size:14px}
+.ans b{color:var(--accent)}
+.ans .fix{color:var(--muted);font-size:12px;margin-left:6px}
 .none{color:var(--muted)}
 .intro{color:var(--muted)}
 .about h3{font-size:16px;margin:20px 0 6px;color:var(--ink)}
@@ -335,9 +341,17 @@ function renderList(){
 }
 function q(item, i, opts){
   let h = `<div class="q">${item.src?`<span class="src ${item.t}">${esc(item.src)}</span>`:''}<div class="stem"><b>${i}.</b>${esc(item.q)}</div>`;
-  if (opts) h += '<ul class="opts">' + item.opts.map(o=>`<li>${esc(o)}</li>`).join('') + '</ul>';
+  if (opts){
+    h += '<ul class="opts">' + item.opts.map(o=>`<li data-k="${esc(o[0])}">${esc(o)}</li>`).join('') + '</ul>';
+    const a = (D.ans || {})[item.src];   // 解答: only questions with a checked answer (answer stage 2, 2026-12-05)
+    if (a) h += `<button class="ansbtn" data-a="${esc(a)}">解答</button><div class="ans" hidden></div>`;
+  }
   return h + '</div>';
 }
+const ansKeys = a => /^[A-D]$/.test(a) ? [a] : a.includes('均給分') ? a.split(' ')[0].split('或').filter(x => /^[A-D]$/.test(x)) : [];
+const ansText = a => /^[A-D]$/.test(a) ? `答案：<b>${a}</b>`
+  : a.includes('均給分') ? `答案：<b>${esc(a.replace(/\s*均給分$/, ''))}</b> 均給分<span class="fix">（考選部更正答案）</span>`
+  : `本題<b>${esc(a)}</b><span class="fix">（考選部更正答案）</span>`;
 function pager(page, pages, total){
   if (pages <= 1) return '';
   let h = `<div class="pager"><button data-p="${page-1}" ${page<=1?'disabled':''}>‹ 上一頁</button>`;
@@ -408,6 +422,14 @@ function show(){
 }
 if (HOME || EMPTY) document.body.classList.add('nonav');
 document.addEventListener('click', e => {
+  const ab = e.target.closest('.ansbtn');
+  if (ab){
+    const box = ab.nextElementSibling, show = box.hidden, ks = ansKeys(ab.dataset.a);
+    if (show && !box.innerHTML) box.innerHTML = ansText(ab.dataset.a);
+    box.hidden = !show; ab.classList.toggle('on', show); ab.textContent = show ? '隱藏解答' : '解答';
+    ab.closest('.q').querySelectorAll('.opts li').forEach(li => li.classList.toggle('ok', show && ks.includes(li.dataset.k)));
+    return;
+  }
   const b = e.target.closest('#srcBtns button, #yearBtns button');
   if (b){
     if (b.dataset.f){ go({f: new Set(b.dataset.f==='all' ? [] : [b.dataset.f]), p:1}); }
