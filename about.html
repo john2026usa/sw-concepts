@@ -119,10 +119,9 @@ h2{font-size:18px;margin:36px 0 14px;padding-bottom:6px;border-bottom:2px solid 
 .about li{margin:3px 0}
 .about li b{color:var(--ink);font-weight:600}
 hr.sep{border:0;border-top:1px solid var(--line);margin:22px 0 4px}
-.headline{margin:22px 0 26px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}   /* 收錄題數: whole site, not filtered (user 2026-12-05 11:33) */
+.headline{margin:26px 0 30px;display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:4px 12px}   /* centred (user 11:46) */   /* 收錄題數: whole site, not filtered (user 2026-12-05 11:33) */
 .headline b{font-size:34px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2}
-.headline .lab{font-size:14px;color:var(--ink);font-weight:600}
-.headline .sub{font-size:13px;color:var(--muted)}
+.headline .lab{font-size:18px;color:var(--ink);font-weight:600}   /* smaller than the number (user 11:46) */
 .stats{display:flex;gap:28px;flex-wrap:wrap;margin:20px 0}
 .stats div{font-size:13px;color:var(--muted)}
 .stats b{display:block;font-size:26px;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -132,10 +131,9 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:22px 0 4px}
 .tslide{flex:0 0 100%;min-width:0;scroll-snap-align:start}
 .tswrap+.tswrap .ttabs{margin-top:30px}
 /* 更新公告／規劃中 (home; data: Obsidian/Site/updates.md; user 2026-12-05 03:06) */
-.news{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:2px 18px;margin:1px}
+.news{margin:0}   /* no card: rows on the page background, thin grey lines between them (user 2026-12-05 11:41) */
 .news ul{margin:0;padding:0;list-style:none}
-.news li{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
-.news li:first-child{border-top:0}
+.news li{display:flex;align-items:baseline;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line)}
 .news .ago{flex:0 0 5.5em;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .news .ty{flex:0 0 auto;font-size:12px;line-height:1.7;padding:0 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600;white-space:nowrap}
 .news .ty.q{background:#e3eefb;color:#2b5c9e}
@@ -143,7 +141,7 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:22px 0 4px}
 .tslides.eq{align-items:stretch}.tslides.eq .tslide{display:flex}.tslides.eq .news{flex:1}   /* panels share the tallest height: no blank gap */
 .news .dot{flex:0 0 10px;width:10px;height:10px;border:2px solid var(--muted);border-radius:50%;box-sizing:border-box;align-self:center}
 @media (prefers-color-scheme:dark){.news .ty.q{background:#1f2c3d;color:#8fb8ea}.news .ty.fix{background:#3a2a1c;color:#f0b27a}}
-.news .tx{font-size:15px;line-height:1.6}
+.news .tx{font-size:15px;line-height:1.6;color:var(--ink)}
 .news .new{margin-left:8px;font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.06em}
 @media (max-width:600px){.news li.n{flex-wrap:wrap;gap:4px 10px}.news .ago{flex-basis:auto}.news li.n .tx{flex-basis:100%}}
 .trend-empty{border:1px dashed var(--line);border-radius:10px;padding:28px 16px;color:var(--muted);font-size:14px;text-align:center}
@@ -343,16 +341,10 @@ function home(){
   const P = D.papers.filter(a=>keep({y:a[1], t:a[2]}));
   const E = Q.filter(a=>a[3]).length, M = Q.length - E;
   let h = `<div class="home"><div class="about">
-  <ul>
-  <li>本網為開源題庫專案，提供完全免費、無廣告的學習體驗。</li>
-  <li>適用於備考社工師、社會行政、公職社工師及研究所。</li>
-  <li>收錄題目均來自考選部考畢試題查詢平台。</li>
-  <li>以試題為中心，以概念為基礎。列出熱門考點與歷年趨勢，幫助讀者判斷命題趨勢。</li>
-  <li>附線上隨機測驗功能，克服國家考試的挑戰。</li>
-  <li>本網仍在建置中，部分功能尚未完整。</li>
-  </ul>
+  <p>本網為開源題庫專案，提供完全免費、無廣告的學習體驗，適用於備考社工師、公職社工師、社會行政及研究所的讀者。收錄題目均來自考選部考畢試題查詢平台，目前涵蓋 ${Math.min(...D.years)}–${Math.max(...D.years)} 年的試卷，並依原卷校對，保留試題原貌。</p>
+  <p>以概念為中心、以考題為基礎，將試題依主題、重點及法規分類。迅速掌握相同考點在不同考試、不同年度的呈現方式。各科目並列熱門考點與歷年趨勢，幫助讀者掌握命題方向。測驗題附正確答案與線上隨機測驗功能，幫助讀者克服國家考試的挑戰。本網仍在建置中，部分功能尚未完整，將陸續更新。</p>
   </div>
-  <div class="headline"><span class="lab">收錄題數</span><b>${fmt(D.allq.length)}</b><span class="sub">${fmt(D.papers.length)} 份試卷・${Math.min(...D.years)}–${Math.max(...D.years)} 年</span></div>
+  <div class="headline"><span class="lab">截至目前已收錄</span><b>${fmt(D.allq.length)}</b><span class="lab">考題</span></div>
   ${trendsHTML()}
   <hr class="sep">
   <div class="filter">${filterHTML()}</div>
