@@ -153,6 +153,10 @@ body.nonav #menuBtn{display:none!important}
  table.years th,table.years td{padding:8px 7px}
  table.years td:first-child{min-width:8.5em}
 }
+@media (max-width:600px){   /* phones: slimmer menu without counts (user 2026-12-04 21:16) */
+ nav{width:min(230px,62vw)}
+ nav .n{display:none}
+}
 </style>
 </head>
 <body>
@@ -415,7 +419,8 @@ document.addEventListener('click', e => {
   const c = e.target.closest('#list .cat');
   if (c){ const k=c.dataset.cat; openCats.has(k)?openCats.delete(k):openCats.add(k); c.classList.toggle('open'); return; }
   if (e.target.closest('#list a')) nav.classList.remove('open');
-  const t = e.target.closest('.tabs:not(.ttabs) button');   // .ttabs = 社會趨勢 slides (own onclick) if (t){ go({tab:t.dataset.tab, p:1}); return; }
+  const t = e.target.closest('.tabs:not(.ttabs) button');   // .ttabs = 社會趨勢 slides (own onclick)
+  if (t){ go({tab:t.dataset.tab, p:1}); return; }   // fixed 2026-12-04: this line had been swallowed by the comment above
   const p = e.target.closest('.pager button'); if (p && !p.disabled) go({tab:'mc', p:+p.dataset.p});
 });
 $('menuBtn').addEventListener('click', () => nav.classList.toggle('open'));
