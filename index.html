@@ -320,8 +320,8 @@ const NTYPE = {'功能': '', '題目': 'q', '修正': 'fix'};
 function updatesHTML(){
   const U = D.updates; if (!U) return '';
   const pages = [];
-  if (U.news.length) pages.push(['更新公告', '<div class="news"><ul>' + U.news.map(n => {
-    const fresh = Date.now() - new Date(n.t) < 7 * 864e5;
+  if (U.news.length) pages.push(['最新', '<div class="news"><ul>' + U.news.map((n, i) => {   // tab 最新 (user 2026-12-05 03:22)
+    const fresh = !i && Date.now() - new Date(n.t) < 7 * 864e5;   // NEW: only the latest entry, within 7 days (user 03:22)
     return `<li class="n"><span class="ago" title="${esc(n.t.slice(0, 16).replace('T', ' '))}">${ago(n.t)}</span><span class="ty ${NTYPE[n.type] ?? ''}">${esc(n.type)}</span><span class="tx">${esc(n.text)}${fresh ? '<span class="new">NEW</span>' : ''}</span></li>`; }).join('') + '</ul></div>']);
   if (U.plan.length) pages.push(['規劃中', '<div class="news"><ul>' + U.plan.map(p => `<li><span class="dot"></span><span class="tx">${esc(p)}</span></li>`).join('') + '</ul></div>']);
   return pages.length ? slider(pages, true) : '';
